@@ -328,6 +328,43 @@
            END CDA 207 ANNOUNCEMENT
         ===================================== */
 
+        .campus-immersion-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin: 0 0 28px;
+            padding: 17px 19px;
+            border: 1px solid #dbe5ff;
+            border-radius: 15px;
+            background: linear-gradient(120deg, #f0f5ff, #fff 70%);
+            color: var(--navy);
+            text-decoration: none;
+            transition: border-color .15s, box-shadow .15s, transform .15s;
+        }
+
+        .campus-immersion-link:hover {
+            transform: translateY(-2px);
+            border-color: #b8ccf5;
+            box-shadow: 0 9px 20px #142b4a18;
+        }
+
+        .campus-immersion-link:focus-visible {
+            outline: 3px solid #8bb4ff;
+            outline-offset: 3px;
+        }
+
+        .campus-immersion-link__label {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .campus-immersion-link strong {
+            color: var(--blue);
+            font-size: 14px;
+        }
+
         .section-label {
             margin: 0 0 12px;
             color: #77849a;
@@ -573,6 +610,13 @@
                 padding: 10px;
             }
 
+            .campus-immersion-link {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+                padding: 16px;
+            }
+
             .poster {
                 border-radius: 20px;
             }
@@ -812,6 +856,21 @@
             </section>
 
             <!-- END EXTRA CLASS ANNOUNCEMENT -->
+
+            <a
+                class="campus-immersion-link"
+                href="https://xenith.stciitphybrid.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <span class="campus-immersion-link__label">
+                    Campus Immersion Program
+                </span>
+                <strong>
+                    View programs &amp; register
+                    <span aria-hidden="true">↗</span>
+                </strong>
+            </a>
 
 
             <!-- COMMUNITY FEATURES -->
