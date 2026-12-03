@@ -1,22 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f8fc">
-
-    <meta name="description" content="Campus Bonding 2026 - Connect, Share and Grow with your student community at IIT Patna.">
-
-    <title>Campus Bonding 2026 | Student Community</title>
-
+    <meta name="theme-color" content="#10213d">
+    <meta name="description" content="Pitch your startup idea to IIT Patna Incubation Centre judges. Get real feedback and a chance to take your vision forward.">
+    <title>Ideathon | IIT Patna Incubation Centre</title>
     <style>
         :root {
-            --navy: #142b4a;
-            --blue: #2463eb;
-            --muted: #5c6b80;
-            --line: #e2e9f2;
-            --green: #12804a;
+            color-scheme: light;
+            --navy: #10213d;
+            --blue: #2864e8;
+            --muted: #627087;
+            --line: #e2e8f1;
         }
 
         * {
@@ -24,92 +20,81 @@
         }
 
         body {
-            margin: 0;
-            padding: 24px 14px;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            margin: 0;
+            padding: 28px 16px;
+            display: grid;
+            place-items: center;
             background:
-                radial-gradient(circle at 8% 5%, #e6efff, transparent 28%),
-                radial-gradient(circle at 95% 95%, #e4f6ed, transparent 28%),
-                #f4f7fb;
-            color: #172338;
+                radial-gradient(circle at 8% 8%, #e8efff 0, transparent 30%),
+                radial-gradient(circle at 94% 90%, #e8f5f0 0, transparent 28%),
+                #f5f7fb;
+            color: var(--navy);
             font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
         }
 
-        .poster {
+        .event-card {
             width: min(100%, 760px);
-            background: #fff;
+            overflow: hidden;
             border: 1px solid var(--line);
             border-radius: 26px;
-            overflow: hidden;
-            box-shadow: 0 24px 70px #142b4a18;
+            background: #fff;
+            box-shadow: 0 24px 70px rgb(16 33 61 / 10%);
         }
 
-        .topline {
+        .accent-bar {
             height: 7px;
-            background: linear-gradient(90deg, var(--navy), var(--blue));
+            background: linear-gradient(90deg, var(--navy), var(--blue), #8b5cf6);
         }
 
         .content {
-            padding: clamp(22px, 5vw, 44px);
-        }
-
-        .brandrow {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 28px;
-        }
-
-        .mark {
-            width: 52px;
-            height: 52px;
-            flex: 0 0 52px;
-            display: block;
-            object-fit: contain;
-            border-radius: 50%;
-            background: #fff;
-            border: 1px solid #dce5f2;
-            box-shadow: 0 5px 14px rgba(20, 43, 74, .10);
+            padding: clamp(26px, 6vw, 52px);
         }
 
         .brand {
-            font-size: 11px;
-            letter-spacing: .15em;
-            font-weight: 850;
-            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 48px;
         }
 
-        .edition {
-            margin-left: auto;
-            padding: 8px 11px;
-            border-radius: 999px;
-            background: #f0f5ff;
-            border: 1px solid #d7e4ff;
-            color: var(--blue);
-            font-size: 10px;
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--navy);
+            color: #fff;
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        .brand-name {
+            font-size: 12px;
             font-weight: 850;
-            letter-spacing: .08em;
-            white-space: nowrap;
+            letter-spacing: .12em;
+            line-height: 1.5;
+            text-transform: uppercase;
         }
 
         .eyebrow {
-            margin: 0 0 12px;
+            margin: 0 0 13px;
             color: var(--blue);
             font-size: 12px;
             font-weight: 850;
-            letter-spacing: .16em;
+            letter-spacing: .15em;
             text-transform: uppercase;
         }
 
         h1 {
+            max-width: 620px;
             margin: 0;
             color: var(--navy);
-            font-size: clamp(38px, 8vw, 64px);
+            font-size: clamp(42px, 9vw, 72px);
+            font-weight: 900;
+            letter-spacing: -.06em;
             line-height: .98;
-            letter-spacing: -.055em;
         }
 
         h1 span {
@@ -118,215 +103,41 @@
 
         .intro {
             max-width: 590px;
-            margin: 18px 0 22px;
+            margin: 22px 0 28px;
             color: var(--muted);
-            font-size: clamp(15px, 2.4vw, 18px);
-            line-height: 1.65;
+            font-size: clamp(16px, 2.5vw, 19px);
+            line-height: 1.7;
         }
 
-        .programs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-            margin-bottom: 28px;
-        }
-
-        .chip {
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            background: #fbfcfe;
-            padding: 9px 13px;
-            color: var(--navy);
-            font-size: 12px;
-            font-weight: 800;
-        }
-
-        /* =====================================
-           CDA 207 - FINANCE EXTRA CLASS
-        ===================================== */
-
-        .class-announcement {
-            position: relative;
+        .highlights {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 112px 210px;
-            align-items: center;
-            gap: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
             margin: 0 0 30px;
-            padding: 23px;
-            overflow: hidden;
-            border: 1px solid #dbe5ff;
-            border-radius: 19px;
-            background: linear-gradient(
-                120deg,
-                #f0f5ff 0%,
-                #ffffff 55%,
-                #f4f0ff 100%
-            );
-            box-shadow: 0 9px 25px rgba(20, 43, 74, .06);
         }
 
-        .class-announcement::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(
-                90deg,
-                var(--navy),
-                var(--blue),
-                #8b5cf6
-            );
-        }
-
-        .class-announcement__header {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 9px;
-            margin-bottom: 13px;
-        }
-
-        .class-announcement__badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 7px 11px;
-            border-radius: 999px;
-            background: #e6efff;
-            color: #2059db;
-            font-size: 10px;
-            font-weight: 900;
-            letter-spacing: .09em;
-        }
-
-        .class-announcement__dot {
-            width: 8px;
-            height: 8px;
-            flex: 0 0 8px;
-            border-radius: 50%;
-            background: #2563eb;
-        }
-
-        .class-announcement__course {
-            padding: 7px 11px;
-            border: 1px solid #dce5f5;
-            border-radius: 999px;
-            background: #fff;
-            color: var(--navy);
-            font-size: 11px;
-            font-weight: 850;
-        }
-
-        .class-announcement__title {
-            margin: 0 0 7px;
-            color: var(--navy);
-            font-size: clamp(23px, 4vw, 30px);
-            font-weight: 850;
-            line-height: 1.2;
-            letter-spacing: -.035em;
-        }
-
-        .class-announcement__description {
-            margin: 0;
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.65;
-        }
-
-        .class-announcement__description strong {
-            color: var(--navy);
-            font-weight: 800;
-        }
-
-        .class-announcement__date {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 15px;
-            padding: 9px 11px;
-            border: 1px solid #e0e8f6;
-            border-radius: 10px;
-            background: #fff;
-            color: #354b69;
-            font-size: 12px;
-            font-weight: 750;
-        }
-
-        .class-announcement__date svg {
-            flex-shrink: 0;
-        }
-
-        .class-announcement__timing {
-            min-width: 210px;
-            padding: 21px 17px;
+        .highlight {
+            min-height: 94px;
+            padding: 16px;
+            border: 1px solid var(--line);
             border-radius: 15px;
-            background: linear-gradient(135deg, #17365e, #2563eb);
-            color: #fff;
-            text-align: center;
-            box-shadow: 0 8px 20px rgba(37, 99, 235, .18);
+            background: #fbfcfe;
         }
 
-        .class-announcement__timing-label {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            margin-bottom: 10px;
-            color: #dbeafe;
-            font-size: 10px;
-            font-weight: 850;
-            letter-spacing: .11em;
-        }
-
-        .class-announcement__timing strong {
+        .highlight strong {
             display: block;
-            font-size: 16px;
-            font-weight: 900;
-            line-height: 1.5;
-            white-space: nowrap;
-        }
-
-        .class-announcement__timezone {
-            display: block;
-            margin-top: 8px;
-            color: #dbeafe;
-            font-size: 11px;
-        }
-
-        .class-announcement__faculty {
-            width: 112px;
-            margin: 0;
-            text-align: center;
-        }
-
-        .class-announcement__portrait {
-            width: 112px;
-            height: 112px;
-            display: block;
-            object-fit: cover;
-            object-position: center 18%;
-            border: 4px solid #fff;
-            border-radius: 50%;
-            background: #eef3fb;
-            box-shadow:
-                0 0 0 1px #d8e3f4,
-                0 10px 22px rgba(20, 43, 74, .14);
-        }
-
-        .class-announcement__faculty-name {
-            display: block;
-            margin-top: 9px;
+            margin-bottom: 6px;
             color: var(--navy);
-            font-size: 11px;
-            font-weight: 850;
-            line-height: 1.35;
+            font-size: 13px;
+            line-height: 1.4;
         }
 
-        /* =====================================
-           END CDA 207 ANNOUNCEMENT
-        ===================================== */
+        .highlight span {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.45;
+        }
 
         .campus-immersion-link {
             display: flex;
@@ -365,249 +176,91 @@
             font-size: 14px;
         }
 
-        .section-label {
-            margin: 0 0 12px;
-            color: #77849a;
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .button {
+            min-height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 19px;
+            border: 1px solid transparent;
+            border-radius: 13px;
+            font-size: 14px;
+            font-weight: 800;
+            text-align: center;
+            text-decoration: none;
+            transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button:focus-visible {
+            outline: 3px solid #9bb9ff;
+            outline-offset: 3px;
+        }
+
+        .button-primary {
+            background: var(--blue);
+            color: #fff;
+            box-shadow: 0 8px 18px rgb(40 100 232 / 20%);
+        }
+
+        .button-primary:hover {
+            background: #1d50c4;
+        }
+
+        .button-secondary {
+            border-color: #d7dfeb;
+            background: #fff;
+            color: var(--navy);
+        }
+
+        .button-secondary:hover {
+            background: #f7f9fc;
+        }
+
+        .footer {
+            margin-top: 34px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            color: #8792a3;
             font-size: 11px;
-            font-weight: 900;
-            letter-spacing: .13em;
+            font-weight: 750;
+            letter-spacing: .08em;
             text-transform: uppercase;
         }
 
-        .features {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            margin-bottom: 28px;
-        }
-
-        .feature {
-            display: flex;
-            align-items: flex-start;
-            gap: 11px;
-            padding: 14px;
-            border: 1px solid var(--line);
-            border-radius: 15px;
-            background: #fff;
-            min-height: 78px;
-        }
-
-        .icon {
-            width: 36px;
-            height: 36px;
-            flex: 0 0 36px;
-            display: grid;
-            place-items: center;
-            border-radius: 11px;
-            background: #eff4ff;
-            font-size: 18px;
-        }
-
-        .feature strong {
-            display: block;
-            margin: 1px 0 4px;
-            color: var(--navy);
-            font-size: 13px;
-        }
-
-        .feature small {
-            display: block;
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.45;
-        }
-
-        .actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .btn {
-            min-height: 54px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            padding: 14px 15px;
-            border-radius: 14px;
-            text-decoration: none;
-            text-align: center;
-            font-size: 14px;
-            font-weight: 850;
-            transition: transform .15s, box-shadow .15s;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 9px 20px #142b4a18;
-        }
-
-        .primary {
-            background: var(--blue);
-            color: #fff;
-        }
-
-        .primary:hover {
-            background: #1749bd;
-        }
-
-        .secondary {
-            border: 1px solid #cfd9e8;
-            background: #fff;
-            color: var(--navy);
-        }
-
-        .new-member {
-            display: flex;
-            gap: 13px;
-            align-items: flex-start;
-            margin-top: 17px;
-            padding: 16px;
-            border-radius: 15px;
-            background: #f4f0ff;
-            border: 1px solid #e6dcff;
-            color: #4b3d80;
-        }
-
-        .new-member .icon {
-            background: #e8ddff;
-        }
-
-        .new-member strong {
-            display: block;
-            color: #35236b;
-            margin-bottom: 5px;
-        }
-
-        .new-member p {
-            margin: 0;
-            color: #514a6a;
-            font-size: 13px;
-            line-height: 1.55;
-        }
-
-        .request {
-            margin-top: 12px;
-            padding: 17px;
-            border-radius: 15px;
-            background: #fff4f6;
-            border: 1px solid #ffdee5;
-        }
-
-        .request h2 {
-            margin: 0 0 6px;
-            color: #8d2341;
-            font-size: 16px;
-        }
-
-        .request p {
-            margin: 0 0 13px;
-            color: #604b54;
-            font-size: 13px;
-            line-height: 1.55;
-        }
-
-        .whatsapp {
-            background: #128c53;
-            color: #fff;
-            width: 100%;
-        }
-
-        .whatsapp:hover {
-            background: #0d7544;
-        }
-
-        .note {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            margin-top: 17px;
-            padding: 13px 15px;
-            border-radius: 13px;
-            background: #fff9e8;
-            color: #665324;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .note strong {
-            color: #49390d;
-        }
-
-        .member-note {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 11px;
-            margin-top: 16px;
-            padding: 16px;
-            border-radius: 15px;
-            border: 1px solid #dbe8ff;
-            background: #f1f7ff;
-            color: var(--navy);
-            text-align: center;
-            line-height: 1.5;
-        }
-
-        .member-note .people {
-            font-size: 24px;
-        }
-
-        .member-note strong {
-            color: #1749bd;
-        }
-
-        footer {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 24px;
-            padding-top: 17px;
-            border-top: 1px solid var(--line);
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: .06em;
-            color: #8792a2;
-        }
-
-        /* RESPONSIVE DESIGN */
-
-        @media (max-width: 620px) {
-            .class-announcement {
-                grid-template-columns: 1fr;
-                gap: 17px;
-                padding: 19px;
-            }
-
-            .class-announcement__faculty {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                width: 100%;
-                text-align: center;
-            }
-
-            .class-announcement__portrait {
-                width: 82px;
-                height: 82px;
-                flex: 0 0 82px;
-            }
-
-            .class-announcement__faculty-name {
-                margin-top: 9px;
-                font-size: 12px;
-            }
-
-            .class-announcement__timing {
-                min-width: 0;
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 520px) {
+        @media (max-width: 560px) {
             body {
-                padding: 10px;
+                padding: 12px;
+            }
+
+            .event-card {
+                border-radius: 20px;
+            }
+
+            .content {
+                padding: 25px 20px;
+            }
+
+            .brand {
+                margin-bottom: 38px;
+            }
+
+            .highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .highlight {
+                min-height: 0;
             }
 
             .campus-immersion-link {
@@ -617,245 +270,55 @@
                 padding: 16px;
             }
 
-            .poster {
-                border-radius: 20px;
-            }
-
-            .content {
-                padding: 22px 17px;
-            }
-
-            .brandrow {
-                margin-bottom: 24px;
-            }
-
-            .mark {
-                width: 46px;
-                height: 46px;
-                flex-basis: 46px;
-            }
-
-            .edition {
-                font-size: 9px;
-                padding: 7px 8px;
-            }
-
-            .features {
-                gap: 8px;
-            }
-
-            .feature {
-                display: block;
-                padding: 12px;
-            }
-
-            .feature .icon {
-                margin-bottom: 9px;
-            }
-
             .actions {
-                grid-template-columns: 1fr;
-            }
-
-            .member-note {
-                align-items: flex-start;
-                text-align: left;
-            }
-
-            footer {
                 flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
 </head>
-
 <body>
-
-    <main class="poster">
-
-        <div class="topline"></div>
-
+    <main class="event-card">
+        <div class="accent-bar" aria-hidden="true"></div>
         <div class="content">
-
-            <!-- BRAND HEADER -->
-
-            <header class="brandrow">
-
-                <img
-                    class="mark"
-                    src="campus bonding.png"
-                    alt="Campus Bonding"
-                    width="52"
-                    height="52"
-                >
-
-                <div class="brand">STUDENT COMMUNITY</div>
-
-                <div class="edition">CAMPUS • 2026</div>
-
+            <header class="brand">
+                <div class="brand-mark" aria-hidden="true">I</div>
+                <div class="brand-name">IIT Patna<br>Incubation Centre</div>
             </header>
 
-
-            <!-- MAIN INTRODUCTION -->
-
-            <p class="eyebrow">Connect · Share · Grow</p>
-
-            <h1>
-                CAMPUS<br>
-                <span>BONDING 2026</span>
-            </h1>
-
+            <p class="eyebrow">Startup Idea Pitch</p>
+            <h1>Your idea<br>deserves a <span>stage.</span></h1>
             <p class="intro">
-                Help us make this group more useful for everyone.
-                Tell us your branch and semester, and let us know
-                what content you would like to see.
+                Pitch your startup idea to IIT Patna Incubation Centre (IC) judges.
+                Get real feedback and a real shot at turning your vision into reality.
             </p>
 
-
-            <!-- PROGRAMS -->
-
-            <div class="programs" aria-label="Programs">
-
-                <span class="chip">CSDA</span>
-
-                <span class="chip">AICS</span>
-
-                <span class="chip">Hybrid Programs</span>
-
-            </div>
-
-
-            <!-- ==================================
-                 EXTRA CLASS ANNOUNCEMENT
-            =================================== -->
-
-            <section
-                class="class-announcement"
-                aria-labelledby="class-announcement-title"
-            >
-
-                <div class="class-announcement__content">
-
-                    <div class="class-announcement__header">
-
-                        <span class="class-announcement__badge">
-                            <span
-                                class="class-announcement__dot"
-                                aria-hidden="true"
-                            ></span>
-
-                            EXTRA CLASS ANNOUNCEMENT
-                        </span>
-
-                        <span class="class-announcement__course">
-                            CDA 207
-                        </span>
-
-                    </div>
-
-
-                    <h2
-                        class="class-announcement__title"
-                        id="class-announcement-title"
-                    >
-                        Finance Class
-                    </h2>
-
-
-                    <p class="class-announcement__description">
-                        An additional class scheduled by
-                        <strong>Dr. Rahul Sir</strong>
-                    </p>
-
-
-                    <div class="class-announcement__date">
-
-                        <svg
-                            width="17"
-                            height="17"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <rect
-                                x="3"
-                                y="5"
-                                width="18"
-                                height="16"
-                                rx="2"
-                            />
-
-                            <path d="M16 3v4M8 3v4M3 10h18" />
-
-                        </svg>
-
-                        <time datetime="2026-11-04">
-                            Wednesday, 4 November 2026
-                        </time>
-
-                    </div>
-
+            <section class="highlights" aria-label="What to expect">
+                <div class="highlight">
+                    <strong>Pitch your idea</strong>
+                    <span>Bring your startup vision to the stage.</span>
                 </div>
-
-                <figure class="class-announcement__faculty">
-                    <img
-                        class="class-announcement__portrait"
-                        src="dr rahul.png"
-                        alt="Dr. Rahul"
-                        width="112"
-                        height="112"
-                    >
-                    <figcaption class="class-announcement__faculty-name">
-                        Dr. Rahul Sir
-                    </figcaption>
-                </figure>
-
-                <!-- CLASS TIMING -->
-
-                <div class="class-announcement__timing">
-
-                    <span class="class-announcement__timing-label">
-
-                        <svg
-                            width="15"
-                            height="15"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <circle cx="12" cy="12" r="10" />
-                            <path d="M12 6v6l4 2" />
-                        </svg>
-
-                        CLASS TIMING
-
-                    </span>
-
-
-                    <strong>
-                        <time datetime="19:00">7:00 PM</time>
-                        –
-                        <time datetime="20:00">8:00 PM</time>
-                    </strong>
-
-
-                    <span class="class-announcement__timezone">
-                        Indian Standard Time (IST)
-                    </span>
-
+                <div class="highlight">
+                    <strong>Hear from IC judges</strong>
+                    <span>Get direct, practical feedback.</span>
                 </div>
-
+                <div class="highlight">
+                    <strong>Take the next step</strong>
+                    <span>Explore the potential to turn your idea into reality.</span>
+                </div>
             </section>
-
-            <!-- END EXTRA CLASS ANNOUNCEMENT -->
 
             <a
                 class="campus-immersion-link"
@@ -872,199 +335,27 @@
                 </strong>
             </a>
 
-
-            <!-- COMMUNITY FEATURES -->
-
-            <p class="section-label">What would help you most?</p>
-
-            <div class="features">
-
-                <div class="feature">
-
-                    <div class="icon" aria-hidden="true">📝</div>
-
-                    <div>
-                        <strong>Assignment reminders</strong>
-
-                        <small>
-                            Track deadlines and coursework.
-                        </small>
-                    </div>
-
-                </div>
-
-
-                <div class="feature">
-
-                    <div class="icon" aria-hidden="true">🎟️</div>
-
-                    <div>
-                        <strong>Student discounts</strong>
-
-                        <small>
-                            Find useful offers and student perks.
-                        </small>
-                    </div>
-
-                </div>
-
-
-                <div class="feature">
-
-                    <div class="icon" aria-hidden="true">💳</div>
-
-                    <div>
-                        <strong>Loan queries</strong>
-
-                        <small>
-                            Discuss questions and useful guidance.
-                        </small>
-                    </div>
-
-                </div>
-
-
-                <div class="feature">
-
-                    <div class="icon" aria-hidden="true">📣</div>
-
-                    <div>
-                        <strong>Campus updates</strong>
-
-                        <small>
-                            Get announcements and opportunities.
-                        </small>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- START HERE -->
-
-            <p class="section-label">Start here</p>
-
-            <div class="actions">
-
+            <nav class="actions" aria-label="Ideathon links">
                 <a
-                    class="btn primary"
-                    href="https://docs.google.com/forms/d/e/1FAIpQLSeujVFQTMpC1qyKrSPe0NblEKHznKNSuohlDM2VMHVdUYIfEg/viewform"
+                    class="button button-primary"
+                    href="https://www.stciitphybrid.in/registration/ideathon"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    🗒️ Fill the Form
-
-                    <span aria-hidden="true">↗</span>
+                    Register for Ideathon <span aria-hidden="true">&#8599;</span>
                 </a>
-
-
                 <a
-                    class="btn secondary"
-                    href="https://chat.whatsapp.com/FwtUxWAtuXR1V7ddNbc3k1"
+                    class="button button-secondary"
+                    href="https://www.instagram.com/reel/Dge9f_7BZuX/"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    💬 Join the Group
-
-                    <span aria-hidden="true">↗</span>
+                    Watch the event reel <span aria-hidden="true">&#8599;</span>
                 </a>
+            </nav>
 
-            </div>
-
-
-            <!-- GROUP INSTRUCTION -->
-
-            <div class="note">
-
-                <span aria-hidden="true">👍</span>
-
-                <div>
-                    <strong>After submitting the form,</strong>
-                    please react with 👍 in the group chat.
-                </div>
-
-            </div>
-
-
-            <!-- NEW MEMBER INFORMATION -->
-
-            <section class="new-member">
-
-                <div class="icon" aria-hidden="true">✨</div>
-
-                <div>
-
-                    <strong>For New Members</strong>
-
-                    <p>
-                        Please fill out the form first, then join
-                        the WhatsApp group using the button above.
-                    </p>
-
-                </div>
-
-            </section>
-
-
-            <!-- JOIN REQUEST INFORMATION -->
-
-            <section class="request">
-
-                <h2>After Sending the Join Request</h2>
-
-                <p>
-                    Please WhatsApp the group reviewer, Aditya Kumar,
-                    so he can review and confirm your request.
-                </p>
-
-
-                <a
-                    class="btn whatsapp"
-                    href="https://wa.me/918092347936?text=Hello%20Aditya%20Kumar%2C%20I%20have%20sent%20a%20request%20to%20join%20the%20Campus%20Bonding%202026%20group.%20Please%20review%20my%20request."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-
-                    <span aria-hidden="true">🟢</span>
-
-                    WhatsApp Aditya Kumar · +91 8092347936
-
-                    <span aria-hidden="true">↗</span>
-
-                </a>
-
-            </section>
-
-
-            <!-- COMMUNITY MEMBER NOTE -->
-
-            <div class="member-note">
-
-                <span class="people" aria-hidden="true">👥</span>
-
-                <div>
-                    <strong>
-                        Himanshu West Champaran is also in the group.
-                    </strong>
-                </div>
-
-            </div>
-
-
-            <!-- FOOTER -->
-
-            <footer>
-
-                <span>YOUR VOICE. YOUR COMMUNITY.</span>
-
-                <span>CSDA · AICS · HYBRID PROGRAMS</span>
-
-            </footer>
-
+            <footer class="footer">Think it. Pitch it. Build what’s next.</footer>
         </div>
-
     </main>
-
 </body>
 </html>
