@@ -212,6 +212,32 @@
             margin-bottom: 13px;
         }
 
+        .class-announcement__brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-right: 6px;
+            color: var(--navy);
+        }
+
+        .class-announcement__brand-mark {
+            width: 40px;
+            height: 40px;
+            flex: 0 0 40px;
+            object-fit: contain;
+            border: 1px solid #dce5f2;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(20, 43, 74, .10);
+        }
+
+        .class-announcement__brand-name {
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
         .class-announcement__badge {
             display: inline-flex;
             align-items: center;
@@ -910,16 +936,137 @@
 
         @media (max-width: 900px) {
             .site-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(420px, .8fr);
+            align-items: stretch;
+            gap: 24px;
+            width: min(100%, 1420px);
+        }
+
+        .site-layout > .class-announcement {
+            grid-column: 1 / -1;
+            margin: 0;
+        }
+
+        .site-layout > .poster,
+        .site-layout > .ideathon-column {
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+        }
+
+        .site-layout > .poster {
+            grid-column: 1;
+        }
+
+        .ideathon-column {
+            display: flex;
+            flex-direction: column;
+            align-self: stretch;
+            gap: 18px;
+            min-width: 0;
+        }
+
+        .site-layout .ideathon-page {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: none;
+            margin: 0;
+        }
+
+        .ideathon-media {
+            flex: 1 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+            align-items: start;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .instagram-reel,
+        .xenith-feature {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 9px 25px rgba(20, 43, 74, .07);
+        }
+
+        .instagram-reel {
+            padding: 14px;
+        }
+
+        .instagram-reel__title,
+        .xenith-feature__title {
+            margin: 0 0 10px;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 850;
+            line-height: 1.4;
+        }
+
+        .instagram-reel__embed {
+            min-height: 390px;
+        }
+
+        .instagram-reel__embed .instagram-media {
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
+            border: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .xenith-feature {
+            padding: 14px;
+        }
+
+        .xenith-feature__hint {
+            margin: 0 0 10px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .xenith-feature .xenith-banner {
+            display: block;
+            width: 100%;
+            margin: 0;
+            overflow: hidden;
+            aspect-ratio: 1905 / 912;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+
+        .xenith-feature .xenith-banner img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @media (max-width: 1100px) {
+            .site-layout {
                 grid-template-columns: minmax(0, 1fr);
                 gap: 18px;
             }
 
-            .site-layout > .class-announcement {
+            .site-layout > .class-announcement,
+            .site-layout > .poster,
+            .site-layout > .ideathon-column {
                 grid-column: 1;
             }
+        }
 
-            .site-layout > .xenith-feature {
-                grid-column: 1;
+        @media (max-width: 620px) {
+            .ideathon-media {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .instagram-reel__embed {
+                min-height: 420px;
             }
         }
 
@@ -941,6 +1088,18 @@
             <div class="class-announcement__content">
 
                 <div class="class-announcement__header">
+                    <div class="class-announcement__brand">
+                        <img
+                            class="class-announcement__brand-mark"
+                            src="campus bonding.png"
+                            alt=""
+                            width="44"
+                            height="44"
+                            aria-hidden="true"
+                        >
+                        <span class="class-announcement__brand-name">Campus Bonding</span>
+                    </div>
+
 
                     <span class="class-announcement__badge">
                         <span
@@ -1071,14 +1230,6 @@
             <!-- BRAND HEADER -->
 
             <header class="brandrow">
-
-                <img
-                    class="mark"
-                    src="campus bonding.png"
-                    alt="Campus Bonding"
-                    width="52"
-                    height="52"
-                >
 
                 <div class="brand">STUDENT COMMUNITY</div>
 
@@ -1316,7 +1467,8 @@
 
 
 
-    <section class="ideathon-page" aria-labelledby="ideathon-title">
+    <div class="ideathon-column">
+<section class="ideathon-page" aria-labelledby="ideathon-title">
         <div class="ideathon-page__accent" aria-hidden="true"></div>
         <div class="ideathon-page__content">
             <header class="ideathon-page__brand">
@@ -1371,8 +1523,24 @@
         </div>
     </section>
 
-    <div class="xenith-feature">
-        <p class="xenith-banner__hint">Click on the image below to know more about the events</p>
+    <div class="ideathon-media">
+        <section class="instagram-reel" aria-labelledby="instagram-reel-title">
+            <h3 class="instagram-reel__title" id="instagram-reel-title">Ideathon reel</h3>
+            <div class="instagram-reel__embed">
+                <blockquote
+                    class="instagram-media"
+                    data-instgrm-permalink="https://www.instagram.com/reels/Dge9f_7BZuX/"
+                    data-instgrm-version="14"
+                >
+                    <p>Loading the Instagram reel8 Please enable Instagram embeds to view it here.</p>
+                </blockquote>
+            </div>
+        </section>
+
+        <section class="xenith-feature" aria-labelledby="xenith-feature-title">
+            <h3 class="xenith-feature__title" id="xenith-feature-title">Explore Xenith</h3>
+            <p class="xenith-feature__hint">Click the image to discover events, quests, workshops, and competitions.</p>
+
                     <a
                         class="xenith-banner"
                         href="https://xenith.stciitphybrid.in/"
@@ -1389,9 +1557,14 @@
                             decoding="async"
                         >
                     </a>
+        </section>
     </div>
+</div>
 
     </div>
+
+
+    <script async src="https://www.instagram.com/embed.js"></script>
 
 </body>
 </html>
