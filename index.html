@@ -969,6 +969,18 @@
             min-height: 390px;
         }
 
+        .instagram-reel__embed iframe {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+            border: 0;
+            border-radius: 12px;
+            background: #f4f7fb;
+            aspect-ratio: 9 / 16;
+        }
+
         .instagram-reel__embed .instagram-media {
             width: 100% !important;
             min-width: 0 !important;
@@ -1486,13 +1498,17 @@
         <section class="instagram-reel" aria-labelledby="instagram-reel-title">
             <h3 class="instagram-reel__title" id="instagram-reel-title">Ideathon reel</h3>
             <div class="instagram-reel__embed">
-                <blockquote
-                    class="instagram-media"
-                    data-instgrm-permalink="https://www.instagram.com/reels/Dge9f_7BZuX/"
-                    data-instgrm-version="14"
-                >
-                    <p>Loading the Instagram reel. Please enable Instagram embeds to view it here.</p>
-                </blockquote>
+                <iframe
+                    src="https://www.instagram.com/reel/Dge9f_7BZuX/embed/"
+                    title="Instagram reel from the Ideathon"
+                    width="400"
+                    height="711"
+                    loading="lazy"
+                    fetchpriority="low"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    allowfullscreen
+                ></iframe>
             </div>
         </section>
 
@@ -1523,7 +1539,6 @@
     </div>
 
 
-    <script async src="https://www.instagram.com/embed.js"></script>
 
 </body>
 </html>
