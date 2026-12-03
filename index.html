@@ -866,10 +866,178 @@
             }
         }
 
+
+
+        .site-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
+            align-items: start;
+            gap: 24px;
+            width: min(100%, 1420px);
+        }
+
+        .site-layout > .class-announcement {
+            grid-column: 1 / -1;
+            margin: 0;
+        }
+
+        .site-layout > .poster,
+        .site-layout > .ideathon-page {
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+            margin: 0;
+        }
+
+        @media (max-width: 900px) {
+            .site-layout {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 18px;
+            }
+
+            .site-layout > .class-announcement {
+                grid-column: 1;
+            }
+        }
+
     </style>
 </head>
 
 <body>
+
+    <div class="site-layout">
+        <!-- ==================================
+             EXTRA CLASS ANNOUNCEMENT
+        =================================== -->
+
+        <section
+            class="class-announcement"
+            aria-labelledby="class-announcement-title"
+        >
+
+            <div class="class-announcement__content">
+
+                <div class="class-announcement__header">
+
+                    <span class="class-announcement__badge">
+                        <span
+                            class="class-announcement__dot"
+                            aria-hidden="true"
+                        ></span>
+
+                        EXTRA CLASS ANNOUNCEMENT
+                    </span>
+
+                    <span class="class-announcement__course">
+                        CDA 207
+                    </span>
+
+                </div>
+
+
+                <h2
+                    class="class-announcement__title"
+                    id="class-announcement-title"
+                >
+                    Finance Class
+                </h2>
+
+
+                <p class="class-announcement__description">
+                    An additional class scheduled by
+                    <strong>Dr. Rahul Sir</strong>
+                </p>
+
+
+                <div class="class-announcement__date">
+
+                    <svg
+                        width="17"
+                        height="17"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <rect
+                            x="3"
+                            y="5"
+                            width="18"
+                            height="16"
+                            rx="2"
+                        />
+
+                        <path d="M16 3v4M8 3v4M3 10h18" />
+
+                    </svg>
+
+                    <time datetime="2026-11-04">
+                        Wednesday, 4 November 2026
+                    </time>
+
+                </div>
+
+            </div>
+
+            <figure class="class-announcement__faculty">
+                <img
+                    class="class-announcement__portrait"
+                    src="dr rahul.png"
+                    alt="Dr. Rahul"
+                    width="112"
+                    height="112"
+                >
+                <figcaption class="class-announcement__faculty-name">
+                    Dr. Rahul Sir
+                </figcaption>
+            </figure>
+
+            <!-- CLASS TIMING -->
+
+            <div class="class-announcement__timing">
+
+                <span class="class-announcement__timing-label">
+
+                    <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                    </svg>
+
+                    CLASS TIMING
+
+                </span>
+
+
+                <strong>
+                    <time datetime="19:00">7:00 PM</time>
+                    –
+                    <time datetime="20:00">8:00 PM</time>
+                </strong>
+
+
+                <span class="class-announcement__timezone">
+                    Indian Standard Time (IST)
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- END EXTRA CLASS ANNOUNCEMENT -->
+
 
     <main class="poster">
 
@@ -943,137 +1111,7 @@
             </a>
 
 
-            <!-- ==================================
-                 EXTRA CLASS ANNOUNCEMENT
-            =================================== -->
 
-            <section
-                class="class-announcement"
-                aria-labelledby="class-announcement-title"
-            >
-
-                <div class="class-announcement__content">
-
-                    <div class="class-announcement__header">
-
-                        <span class="class-announcement__badge">
-                            <span
-                                class="class-announcement__dot"
-                                aria-hidden="true"
-                            ></span>
-
-                            EXTRA CLASS ANNOUNCEMENT
-                        </span>
-
-                        <span class="class-announcement__course">
-                            CDA 207
-                        </span>
-
-                    </div>
-
-
-                    <h2
-                        class="class-announcement__title"
-                        id="class-announcement-title"
-                    >
-                        Finance Class
-                    </h2>
-
-
-                    <p class="class-announcement__description">
-                        An additional class scheduled by
-                        <strong>Dr. Rahul Sir</strong>
-                    </p>
-
-
-                    <div class="class-announcement__date">
-
-                        <svg
-                            width="17"
-                            height="17"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <rect
-                                x="3"
-                                y="5"
-                                width="18"
-                                height="16"
-                                rx="2"
-                            />
-
-                            <path d="M16 3v4M8 3v4M3 10h18" />
-
-                        </svg>
-
-                        <time datetime="2026-11-04">
-                            Wednesday, 4 November 2026
-                        </time>
-
-                    </div>
-
-                </div>
-
-                <figure class="class-announcement__faculty">
-                    <img
-                        class="class-announcement__portrait"
-                        src="dr rahul.png"
-                        alt="Dr. Rahul"
-                        width="112"
-                        height="112"
-                    >
-                    <figcaption class="class-announcement__faculty-name">
-                        Dr. Rahul Sir
-                    </figcaption>
-                </figure>
-
-                <!-- CLASS TIMING -->
-
-                <div class="class-announcement__timing">
-
-                    <span class="class-announcement__timing-label">
-
-                        <svg
-                            width="15"
-                            height="15"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <circle cx="12" cy="12" r="10" />
-                            <path d="M12 6v6l4 2" />
-                        </svg>
-
-                        CLASS TIMING
-
-                    </span>
-
-
-                    <strong>
-                        <time datetime="19:00">7:00 PM</time>
-                        –
-                        <time datetime="20:00">8:00 PM</time>
-                    </strong>
-
-
-                    <span class="class-announcement__timezone">
-                        Indian Standard Time (IST)
-                    </span>
-
-                </div>
-
-            </section>
-
-            <!-- END EXTRA CLASS ANNOUNCEMENT -->
 
 
             <!-- COMMUNITY FEATURES -->
@@ -1325,6 +1363,8 @@
             <div class="ideathon-page__footer">Think it. Pitch it. Build what's next.</div>
         </div>
     </section>
+
+    </div>
 
 </body>
 </html>
