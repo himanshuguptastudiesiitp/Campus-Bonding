@@ -28,6 +28,7 @@
             padding: 24px 14px;
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             background:
@@ -645,6 +646,226 @@
                 flex-direction: column;
             }
         }
+
+
+        .ideathon-page {
+            --ideathon-navy: #10213d;
+            --ideathon-blue: #2864e8;
+            --ideathon-muted: #627087;
+            --ideathon-line: #e2e8f1;
+            width: min(100%, 760px);
+            margin: 24px auto 0;
+            overflow: hidden;
+            border: 1px solid var(--ideathon-line);
+            border-radius: 26px;
+            background: #fff;
+            box-shadow: 0 24px 70px rgb(16 33 61 / 10%);
+            color: var(--ideathon-navy);
+        }
+
+        .ideathon-page__accent {
+            height: 7px;
+            background: linear-gradient(90deg, var(--ideathon-navy), var(--ideathon-blue), #8b5cf6);
+        }
+
+        .ideathon-page__content {
+            padding: clamp(26px, 6vw, 52px);
+        }
+
+        .ideathon-page__brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 42px;
+        }
+
+        .ideathon-page__mark {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            flex: 0 0 42px;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--ideathon-navy);
+            color: #fff;
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        .ideathon-page__brand-name {
+            font-size: 12px;
+            font-weight: 850;
+            letter-spacing: .12em;
+            line-height: 1.5;
+            text-transform: uppercase;
+        }
+
+        .ideathon-page__eyebrow {
+            margin: 0 0 13px;
+            color: var(--ideathon-blue);
+            font-size: 12px;
+            font-weight: 850;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+
+        .ideathon-page__title {
+            max-width: 620px;
+            margin: 0;
+            color: var(--ideathon-navy);
+            font-size: clamp(42px, 9vw, 72px);
+            font-weight: 900;
+            letter-spacing: -.06em;
+            line-height: .98;
+        }
+
+        .ideathon-page__title span {
+            color: var(--ideathon-blue);
+        }
+
+        .ideathon-page__intro {
+            max-width: 590px;
+            margin: 22px 0 28px;
+            color: var(--ideathon-muted);
+            font-size: clamp(16px, 2.5vw, 19px);
+            line-height: 1.7;
+        }
+
+        .ideathon-page__highlights {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin: 0 0 30px;
+        }
+
+        .ideathon-page__highlight {
+            min-height: 94px;
+            padding: 16px;
+            border: 1px solid var(--ideathon-line);
+            border-radius: 15px;
+            background: #fbfcfe;
+        }
+
+        .ideathon-page__highlight strong,
+        .ideathon-page__highlight span {
+            display: block;
+        }
+
+        .ideathon-page__highlight strong {
+            margin-bottom: 6px;
+            color: var(--ideathon-navy);
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .ideathon-page__highlight span {
+            color: var(--ideathon-muted);
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        .ideathon-page__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .ideathon-page__button {
+            min-height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 19px;
+            border: 1px solid transparent;
+            border-radius: 13px;
+            font-size: 14px;
+            font-weight: 800;
+            text-align: center;
+            text-decoration: none;
+            transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+        }
+
+        .ideathon-page__button:hover {
+            transform: translateY(-2px);
+        }
+
+        .ideathon-page__button:focus-visible {
+            outline: 3px solid #9bb9ff;
+            outline-offset: 3px;
+        }
+
+        .ideathon-page__button--primary {
+            background: var(--ideathon-blue);
+            color: #fff;
+            box-shadow: 0 8px 18px rgb(40 100 232 / 20%);
+        }
+
+        .ideathon-page__button--primary:hover {
+            background: #1d50c4;
+        }
+
+        .ideathon-page__button--secondary {
+            border-color: #d7dfeb;
+            background: #fff;
+            color: var(--ideathon-navy);
+        }
+
+        .ideathon-page__button--secondary:hover {
+            background: #f7f9fc;
+        }
+
+        .ideathon-page__footer {
+            margin-top: 34px;
+            padding-top: 18px;
+            border-top: 1px solid var(--ideathon-line);
+            color: #8792a3;
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 560px) {
+            .ideathon-page {
+                margin-top: 16px;
+                border-radius: 20px;
+            }
+
+            .ideathon-page__content {
+                padding: 25px 20px;
+            }
+
+            .ideathon-page__brand {
+                margin-bottom: 34px;
+            }
+
+            .ideathon-page__highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .ideathon-page__highlight {
+                min-height: 0;
+            }
+
+            .ideathon-page__actions {
+                flex-direction: column;
+            }
+
+            .ideathon-page__button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ideathon-page *,
+            .ideathon-page *::before,
+            .ideathon-page *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
     </style>
 </head>
 
@@ -1047,6 +1268,63 @@
         </div>
 
     </main>
+
+
+
+    <section class="ideathon-page" aria-labelledby="ideathon-title">
+        <div class="ideathon-page__accent" aria-hidden="true"></div>
+        <div class="ideathon-page__content">
+            <header class="ideathon-page__brand">
+                <div class="ideathon-page__mark" aria-hidden="true">I</div>
+                <div class="ideathon-page__brand-name">IIT Patna<br>Incubation Centre</div>
+            </header>
+
+            <p class="ideathon-page__eyebrow">Startup Idea Pitch</p>
+            <h2 class="ideathon-page__title" id="ideathon-title">
+                Your idea<br>deserves a <span>stage.</span>
+            </h2>
+            <p class="ideathon-page__intro">
+                Pitch your startup idea to IIT Patna Incubation Centre (IC) judges.
+                Get real feedback and a real shot at turning your vision into reality.
+            </p>
+
+            <div class="ideathon-page__highlights" aria-label="What to expect">
+                <div class="ideathon-page__highlight">
+                    <strong>Pitch your idea</strong>
+                    <span>Bring your startup vision to the stage.</span>
+                </div>
+                <div class="ideathon-page__highlight">
+                    <strong>Hear from IC judges</strong>
+                    <span>Get direct, practical feedback.</span>
+                </div>
+                <div class="ideathon-page__highlight">
+                    <strong>Take the next step</strong>
+                    <span>Explore the potential to turn your idea into reality.</span>
+                </div>
+            </div>
+
+            <nav class="ideathon-page__actions" aria-label="Ideathon links">
+                <a
+                    class="ideathon-page__button ideathon-page__button--primary"
+                    href="https://www.stciitphybrid.in/registration/ideathon"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Register for Ideathon <span aria-hidden="true">&#8599;</span>
+                </a>
+                <a
+                    class="ideathon-page__button ideathon-page__button--secondary"
+                    href="https://www.instagram.com/reel/Dge9f_7BZuX/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Watch the event reel <span aria-hidden="true">&#8599;</span>
+                </a>
+            </nav>
+
+            <div class="ideathon-page__footer">Think it. Pitch it. Build what's next.</div>
+        </div>
+    </section>
 
 </body>
 </html>
