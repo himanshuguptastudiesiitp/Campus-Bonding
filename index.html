@@ -889,6 +889,11 @@
             margin: 0;
         }
 
+        .xenith-feature {
+            grid-column: 2;
+            min-width: 0;
+        }
+
         @media (max-width: 900px) {
             .site-layout {
                 grid-template-columns: minmax(0, 1fr);
@@ -896,6 +901,10 @@
             }
 
             .site-layout > .class-announcement {
+                grid-column: 1;
+            }
+
+            .site-layout > .xenith-feature {
                 grid-column: 1;
             }
         }
@@ -1092,23 +1101,7 @@
 
             </div>
 
-            <p class="xenith-banner__hint">Click on the image below to know more about the events</p>
-            <a
-                class="xenith-banner"
-                href="https://xenith.stciitphybrid.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit the Xenith website"
-            >
-                <img
-                    src="Xenith.png"
-                    alt="Xenith — explore quests, workshops, and competitions"
-                    width="1905"
-                    height="912"
-                    loading="lazy"
-                    decoding="async"
-                >
-            </a>
+            
 
 
 
@@ -1363,6 +1356,26 @@
             <div class="ideathon-page__footer">Think it. Pitch it. Build what's next.</div>
         </div>
     </section>
+
+    <div class="xenith-feature">
+        <p class="xenith-banner__hint">Click on the image below to know more about the events</p>
+                    <a
+                        class="xenith-banner"
+                        href="https://xenith.stciitphybrid.in/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Visit the Xenith website"
+                    >
+                        <img
+                            src="Xenith.png"
+                            alt="Xenith — explore quests, workshops, and competitions"
+                            width="1905"
+                            height="912"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </a>
+    </div>
 
     </div>
 
