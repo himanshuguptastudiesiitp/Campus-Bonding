@@ -896,47 +896,6 @@
 
         .site-layout {
             display: grid;
-            grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
-            align-items: start;
-            gap: 24px;
-            width: min(100%, 1420px);
-        }
-
-        .site-layout > .class-announcement {
-            grid-column: 1 / -1;
-            margin: 0;
-        }
-
-        .site-layout > .poster,
-        .site-layout > .ideathon-page {
-            width: 100%;
-            max-width: none;
-            min-width: 0;
-            margin: 0;
-        }
-
-        .xenith-feature {
-            grid-column: 2;
-            justify-self: center;
-            width: 100%;
-            max-width: 560px;
-            min-width: 0;
-        }
-
-        .xenith-feature .xenith-banner {
-            width: 100%;
-            margin-bottom: 0;
-            aspect-ratio: 1905 / 912;
-        }
-
-        .xenith-feature .xenith-banner img {
-            height: 100%;
-            object-fit: cover;
-        }
-
-        @media (max-width: 900px) {
-            .site-layout {
-            display: grid;
             grid-template-columns: minmax(0, 1.2fr) minmax(420px, .8fr);
             align-items: stretch;
             gap: 24px;
@@ -1468,60 +1427,60 @@
 
 
     <div class="ideathon-column">
-<section class="ideathon-page" aria-labelledby="ideathon-title">
-        <div class="ideathon-page__accent" aria-hidden="true"></div>
-        <div class="ideathon-page__content">
-            <header class="ideathon-page__brand">
-                <div class="ideathon-page__mark" aria-hidden="true">I</div>
-                <div class="ideathon-page__brand-name">IIT Patna<br>Incubation Centre</div>
-            </header>
+            <section class="ideathon-page" aria-labelledby="ideathon-title">
+            <div class="ideathon-page__accent" aria-hidden="true"></div>
+            <div class="ideathon-page__content">
+                <header class="ideathon-page__brand">
+                    <div class="ideathon-page__mark" aria-hidden="true">I</div>
+                    <div class="ideathon-page__brand-name">IIT Patna<br>Incubation Centre</div>
+                </header>
 
-            <p class="ideathon-page__eyebrow">Startup Idea Pitch</p>
-            <h2 class="ideathon-page__title" id="ideathon-title">
-                Your idea<br>deserves a <span>stage.</span>
-            </h2>
-            <p class="ideathon-page__intro">
-                Pitch your startup idea to IIT Patna Incubation Centre (IC) judges.
-                Get real feedback and a real shot at turning your vision into reality.
-            </p>
+                <p class="ideathon-page__eyebrow">Startup Idea Pitch</p>
+                <h2 class="ideathon-page__title" id="ideathon-title">
+                    Your idea<br>deserves a <span>stage.</span>
+                </h2>
+                <p class="ideathon-page__intro">
+                    Pitch your startup idea to IIT Patna Incubation Centre (IC) judges.
+                    Get real feedback and a real shot at turning your vision into reality.
+                </p>
 
-            <div class="ideathon-page__highlights" aria-label="What to expect">
-                <div class="ideathon-page__highlight">
-                    <strong>Pitch your idea</strong>
-                    <span>Bring your startup vision to the stage.</span>
+                <div class="ideathon-page__highlights" aria-label="What to expect">
+                    <div class="ideathon-page__highlight">
+                        <strong>Pitch your idea</strong>
+                        <span>Bring your startup vision to the stage.</span>
+                    </div>
+                    <div class="ideathon-page__highlight">
+                        <strong>Hear from IC judges</strong>
+                        <span>Get direct, practical feedback.</span>
+                    </div>
+                    <div class="ideathon-page__highlight">
+                        <strong>Take the next step</strong>
+                        <span>Explore the potential to turn your idea into reality.</span>
+                    </div>
                 </div>
-                <div class="ideathon-page__highlight">
-                    <strong>Hear from IC judges</strong>
-                    <span>Get direct, practical feedback.</span>
-                </div>
-                <div class="ideathon-page__highlight">
-                    <strong>Take the next step</strong>
-                    <span>Explore the potential to turn your idea into reality.</span>
-                </div>
+
+                <nav class="ideathon-page__actions" aria-label="Ideathon links">
+                    <a
+                        class="ideathon-page__button ideathon-page__button--primary"
+                        href="https://www.stciitphybrid.in/registration/ideathon"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Register for Ideathon <span aria-hidden="true">&#8599;</span>
+                    </a>
+                    <a
+                        class="ideathon-page__button ideathon-page__button--secondary"
+                        href="https://www.instagram.com/reel/Dge9f_7BZuX/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Watch the event reel <span aria-hidden="true">&#8599;</span>
+                    </a>
+                </nav>
+
+                <div class="ideathon-page__footer">Think it. Pitch it. Build what's next.</div>
             </div>
-
-            <nav class="ideathon-page__actions" aria-label="Ideathon links">
-                <a
-                    class="ideathon-page__button ideathon-page__button--primary"
-                    href="https://www.stciitphybrid.in/registration/ideathon"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Register for Ideathon <span aria-hidden="true">&#8599;</span>
-                </a>
-                <a
-                    class="ideathon-page__button ideathon-page__button--secondary"
-                    href="https://www.instagram.com/reel/Dge9f_7BZuX/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Watch the event reel <span aria-hidden="true">&#8599;</span>
-                </a>
-            </nav>
-
-            <div class="ideathon-page__footer">Think it. Pitch it. Build what's next.</div>
-        </div>
-    </section>
+        </section>
 
     <div class="ideathon-media">
         <section class="instagram-reel" aria-labelledby="instagram-reel-title">
@@ -1532,7 +1491,7 @@
                     data-instgrm-permalink="https://www.instagram.com/reels/Dge9f_7BZuX/"
                     data-instgrm-version="14"
                 >
-                    <p>Loading the Instagram reel8 Please enable Instagram embeds to view it here.</p>
+                    <p>Loading the Instagram reel. Please enable Instagram embeds to view it here.</p>
                 </blockquote>
             </div>
         </section>
