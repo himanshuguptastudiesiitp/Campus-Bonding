@@ -891,7 +891,21 @@
 
         .xenith-feature {
             grid-column: 2;
+            justify-self: center;
+            width: 100%;
+            max-width: 560px;
             min-width: 0;
+        }
+
+        .xenith-feature .xenith-banner {
+            width: 100%;
+            margin-bottom: 0;
+            aspect-ratio: 1905 / 912;
+        }
+
+        .xenith-feature .xenith-banner img {
+            height: 100%;
+            object-fit: cover;
         }
 
         @media (max-width: 900px) {
