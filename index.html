@@ -57,6 +57,40 @@
             padding: clamp(22px, 5vw, 44px);
         }
 
+        .class-announcement {
+            margin: 0 0 28px;
+            padding: 20px 22px;
+            border: 1px solid #cfe0ff;
+            border-left: 5px solid var(--blue);
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f3f7ff, #fff 75%);
+        }
+
+        .class-announcement__label {
+            margin: 0 0 7px;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 850;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+        }
+
+        .class-announcement__title {
+            margin: 0 0 12px;
+            color: var(--navy);
+            font-size: clamp(20px, 4vw, 26px);
+            line-height: 1.2;
+        }
+
+        .class-announcement__details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
         .brandrow {
             display: flex;
             align-items: center;
@@ -853,6 +887,14 @@
 
             </header>
 
+            <section class="class-announcement" aria-labelledby="class-announcement-title">
+                <p class="class-announcement__label">Confirmed extra class</p>
+                <h2 class="class-announcement__title" id="class-announcement-title">CDA 207 Finance</h2>
+                <div class="class-announcement__details">
+                    <time datetime="2026-12-10">10 December 2026</time>
+                    <span>12:00 PM–2:00 PM</span>
+                </div>
+            </section>
 
             <!-- MAIN INTRODUCTION -->
 
