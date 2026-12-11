@@ -12,6 +12,10 @@ Install:
    Trading Strategy using Options.xlsx
 5. Commit changes and verify the Vercel deployment.
 
+After all 50 questions are complete, the final report includes share and download
+actions for the first-attempt scorecard. Sharing uses the browser share sheet when
+available, with clipboard copy as a fallback; the download is a plain-text scorecard.
+
 Validation performed on the supplied JS:
 - Node.js syntax check passed.
 - 50 question records found.

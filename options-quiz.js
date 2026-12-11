@@ -9,7 +9,6 @@
 
   const STORAGE_PREFIX = 'campusBondingOptionsWorkbookQuiz.v2:';
   const WORKBOOK_URL = './Trading%20Strategy%20using%20Options.xlsx';
-  const PAGE_URL = 'https://class-info-olive.vercel.app/';
   const LETTERS = ['A', 'B', 'C', 'D'];
 
   const TOPICS = [
@@ -396,6 +395,66 @@
     }
   };
 
+  const scorecardText = () => {
+    const total = firstAttemptTotal();
+    const pct = Math.round((total / 50) * 100);
+    const pageURL = `${window.location.origin}${window.location.pathname}`;
+    return [
+      'Campus Bonding — Options Trading 50 Question Practice',
+      `Participant: ${state.name}`,
+      `Score: ${total}/50 (${pct}%)`,
+      '',
+      'Topic-wise first-attempt scores:',
+      ...groups.map((group) => `${group.title}: ${Number(state.scores[group.id] || 0)}/5`),
+      '',
+      `Practice page: ${pageURL}`
+    ].join('\n');
+  };
+
+  const downloadScorecard = () => {
+    const status = $('#cbq-scorecard-status');
+    try {
+      const blob = new Blob([scorecardText()], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${slug(state.name)}-options-quiz-scorecard.txt`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = 'Scorecard download shuru ho gaya.';
+    } catch (error) {
+      console.error('Scorecard download failed:', error);
+      status.textContent = 'Download nahi ho paya. Browser download settings check karke dobara try karein.';
+    }
+  };
+
+  const shareScorecard = async () => {
+    const status = $('#cbq-scorecard-status');
+    const text = scorecardText();
+    try {
+      if (typeof navigator.share === 'function') {
+        await navigator.share({ title: 'Options quiz scorecard', text });
+        status.textContent = 'Scorecard share ho gaya.';
+        return;
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Scorecard copy ho gaya. Ab ise message mein paste karke share karein.';
+        return;
+      }
+      status.textContent = 'Is browser mein direct sharing available nahi hai. Scorecard download karke share karein.';
+    } catch (error) {
+      if (error.name === 'AbortError') {
+        status.textContent = 'Share cancel kar diya gaya.';
+        return;
+      }
+      console.error('Scorecard sharing failed:', error);
+      status.textContent = 'Share nahi ho paya. Scorecard download karke share karein.';
+    }
+  };
+
   const showSummary = () => {
     const total = firstAttemptTotal();
     const pct = Math.round((total / 50) * 100);
@@ -419,7 +478,12 @@
       <h4>Topic-wise performance</h4>
       <div class="cbq__score-list">${allRows}</div>
       <p><strong>Recommendation rule:</strong> 4/5 या 5/5 = strong for this practice round. 0–3/5 = worksheet revise करके retake करना चाहिए. Retake scores original /50 score को change नहीं करते.</p>
-      <div class="cbq__actions"><button class="cbq__btn cbq__btn--primary" id="cbq-new-cycle" type="button">Start a fresh 50-question cycle ↻</button></div>`;
+      <div class="cbq__actions">
+        <button class="cbq__btn cbq__btn--primary" id="cbq-share-scorecard" type="button">Share scorecard</button>
+        <button class="cbq__btn cbq__btn--soft" id="cbq-download-scorecard" type="button">Download scorecard</button>
+        <button class="cbq__btn cbq__btn--soft" id="cbq-new-cycle" type="button">Start a fresh 50-question cycle ↻</button>
+      </div>
+      <p id="cbq-scorecard-status" role="status" aria-live="polite"></p>`;
 
     el.results.querySelectorAll('[data-retake]').forEach((button) => {
       button.addEventListener('click', () => {
@@ -427,6 +491,8 @@
         if (index >= 0) launchSet(index, 'retry', 'summary');
       });
     });
+    $('#cbq-share-scorecard').addEventListener('click', shareScorecard);
+    $('#cbq-download-scorecard').addEventListener('click', downloadScorecard);
     $('#cbq-new-cycle').addEventListener('click', () => {
       const nextCycle = (state.cycle || 1) + 1;
       state = freshState(state.name, nextCycle);
