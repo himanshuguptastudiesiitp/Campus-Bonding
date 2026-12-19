@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10284a">
+  <meta name="description" content="Find your Phase 2 Campus Immersion serial number by enrollment ID.">
+  <title>Phase 2 Serial Number Lookup | Campus Bonding</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #10284a;
+      --blue: #2463eb;
+      --blue-dark: #1749bd;
+      --ink: #17263d;
+      --muted: #64748b;
+      --line: #dfe7f1;
+      --surface: #ffffff;
+      --green: #087a50;
+      --green-bg: #eaf8f1;
+      --red: #b42318;
+      --red-bg: #fff1f0;
+      --shadow: 0 22px 70px rgba(16, 40, 74, .12);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: #f3f6fb; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px 34px;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(36, 99, 235, .10), transparent 28rem),
+        radial-gradient(circle at 100% 100%, rgba(8, 122, 80, .08), transparent 26rem),
+        #f3f6fb;
+    }
+    .wrap { width: min(100%, 720px); margin: 0 auto; }
+    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 2px 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      display: grid; width: 44px; height: 44px; place-items: center; flex: 0 0 44px;
+      border-radius: 14px; color: #fff; font-size: 21px; font-weight: 800;
+      background: linear-gradient(145deg, #2463eb, #10284a);
+      box-shadow: 0 8px 20px rgba(36, 99, 235, .22);
+    }
+    .brand-name { color: var(--navy); font-size: 14px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+    .brand-sub { margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .phase-pill { padding: 8px 12px; border: 1px solid #d9e5f7; border-radius: 999px; color: #2455a7; background: #edf4ff; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .hero { padding: 28px 30px 24px; border: 1px solid rgba(223, 231, 241, .9); border-radius: 22px; background: rgba(255,255,255,.94); box-shadow: var(--shadow); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; color: #2455a7; font-size: 11px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #27a36a; box-shadow: 0 0 0 4px #e5f6ed; }
+    h1 { margin: 12px 0 9px; color: var(--navy); font-size: clamp(27px, 5vw, 38px); line-height: 1.12; letter-spacing: -.04em; }
+    .intro { max-width: 580px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .lookup { margin-top: 25px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: #f8faff; }
+    label { display: block; margin-bottom: 9px; color: #263a57; font-size: 13px; font-weight: 800; }
+    .input-row { display: flex; gap: 10px; }
+    input {
+      min-width: 0; flex: 1; height: 52px; padding: 0 15px; border: 1.5px solid #cbd7e7; border-radius: 11px;
+      outline: none; color: var(--ink); background: #fff; font: inherit; font-size: 16px; font-weight: 650;
+      text-transform: lowercase; transition: border-color .15s, box-shadow .15s;
+    }
+    input::placeholder { color: #9aa9bc; font-weight: 450; }
+    input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(36,99,235,.12); }
+    button, .source-link { min-height: 46px; border: 0; border-radius: 10px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 800; transition: transform .15s, background .15s, box-shadow .15s; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #9bb9ff; outline-offset: 3px; }
+    button:hover { transform: translateY(-1px); }
+    .search-btn { min-width: 116px; padding: 0 18px; color: #fff; background: var(--blue); box-shadow: 0 7px 16px rgba(36,99,235,.18); }
+    .search-btn:hover { background: var(--blue-dark); }
+    .helper { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: #7a899c; font-size: 11px; line-height: 1.5; }
+    .result { margin-top: 19px; padding: 22px; border: 1px solid #bfe6d2; border-radius: 16px; background: linear-gradient(145deg, #f7fffa, var(--green-bg)); }
+    .result[hidden], .error[hidden] { display: none; }
+    .result-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--green); font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .verified-dot { display: inline-flex; align-items: center; gap: 6px; }
+    .verified-dot::before { content: "✓"; display: grid; width: 19px; height: 19px; place-items: center; border-radius: 50%; color: #fff; background: var(--green); font-size: 12px; }
+    .serial-label { margin: 20px 0 2px; color: #557366; font-size: 12px; font-weight: 750; text-align: center; }
+    .serial-number { color: #075e40; font-size: clamp(68px, 15vw, 100px); font-weight: 900; line-height: 1; letter-spacing: -.065em; text-align: center; font-variant-numeric: tabular-nums; }
+    .record-id { margin: 13px 0 0; color: #426354; font-size: 13px; font-weight: 750; text-align: center; overflow-wrap: anywhere; }
+    .warden-note { margin: 19px 0 0; padding: 12px 13px; border-radius: 10px; color: #315744; background: rgba(255,255,255,.72); font-size: 12px; line-height: 1.55; text-align: center; }
+    .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 16px; }
+    .action-btn { padding: 0 15px; color: #155c40; background: #fff; border: 1px solid #c8e7d6; }
+    .action-btn.primary { color: #fff; border-color: var(--green); background: var(--green); }
+    .error { margin-top: 16px; padding: 14px 15px; border: 1px solid #ffd2ce; border-radius: 12px; color: var(--red); background: var(--red-bg); font-size: 13px; line-height: 1.55; }
+    .below { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
+    .info-card { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.85); }
+    .info-title { margin: 0 0 5px; color: #263a57; font-size: 12px; font-weight: 850; }
+    .info-copy { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .source-link { display: inline-flex; align-items: center; justify-content: center; min-height: auto; margin-top: 9px; color: var(--blue); text-decoration: none; }
+    .footnote { margin: 17px 4px 0; color: #77869a; font-size: 11px; line-height: 1.6; text-align: center; }
+    .footer { margin: 18px 4px 0; color: #93a0b0; font-size: 10px; text-align: center; }
+    .warden-view { display: flex; align-items: center; justify-content: center; background: #f5fbf7; }
+    .warden-view .masthead, .warden-view .hero > .eyebrow, .warden-view .hero > h1, .warden-view .hero > .intro,
+    .warden-view .lookup, .warden-view .below, .warden-view .footnote, .warden-view .footer { display: none !important; }
+    .warden-view .wrap { width: min(100%, 760px); }
+    .warden-view .hero { padding: 28px; box-shadow: none; }
+    .warden-view .result { margin: 0; padding: 30px 24px; }
+    .warden-view .serial-number { font-size: clamp(100px, 24vw, 170px); }
+    .warden-view .warden-note { font-size: 15px; }
+    .warden-view .result-top { font-size: 13px; }
+    @media (max-width: 540px) {
+      body { padding: 18px 12px 26px; }
+      .masthead { margin-bottom: 16px; }
+      .brand-name { font-size: 12px; }
+      .brand-sub { font-size: 11px; }
+      .phase-pill { padding: 7px 9px; font-size: 10px; }
+      .hero { padding: 22px 17px 18px; border-radius: 18px; }
+      .lookup { padding: 15px; }
+      .input-row { flex-direction: column; }
+      .search-btn { width: 100%; }
+      .helper { flex-direction: column; gap: 2px; }
+      .below { grid-template-columns: 1fr; }
+      .result { padding: 18px 14px; }
+      .result-actions button { flex: 1 1 120px; }
+    }
+    @media print {
+      body { padding: 0; background: #fff; }
+      .masthead, .lookup, .below, .footnote, .footer, .result-actions { display: none !important; }
+      .wrap { width: 100%; }
+      .hero { border: 0; box-shadow: none; padding: 0; }
+      .result { margin: 0; border: 2px solid #999; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CB</div>
+        <div>
+          <div class="brand-name">Campus Bonding</div>
+          <div class="brand-sub">Student community • Campus resources</div>
+        </div>
+      </div>
+      <div class="phase-pill">PHASE 2 · 2026</div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow">Quick roster lookup</div>
+      <h1 id="page-title">Find your serial number.</h1>
+      <p class="intro">Enter your Enrollment ID / roll number exactly as printed in the Phase 2 Campus Immersion list. Your roster serial number will appear below.</p>
+
+      <form class="lookup" id="lookup-form" novalidate>
+        <label for="enrollment-id">Enrollment ID / Roll Number</label>
+        <div class="input-row">
+          <input id="enrollment-id" name="enrollment-id" type="text" inputmode="text" maxlength="30"
+            placeholder="e.g. ua2504aih281" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          <button class="search-btn" type="submit">Find my S.No. <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="helper">
+          <span>Uppercase/lowercase does not matter.</span>
+          <span>786 entries in the source list</span>
+        </div>
+      </form>
+
+      <div class="error" id="error-message" role="alert" hidden></div>
+
+      <section class="result" id="result-card" aria-live="polite" aria-label="Serial number result" hidden>
+        <div class="result-top">
+          <span class="verified-dot">Match found in Phase 2 list</span>
+          <span>Phase 2</span>
+        </div>
+        <p class="serial-label">YOUR ROSTER SERIAL NUMBER</p>
+        <div class="serial-number" id="serial-number">—</div>
+        <p class="record-id">Enrollment ID: <span id="result-id"></span></p>
+        <p class="warden-note">Show this screen to the warden / hostel office. They can cross-check your S.No. against the original list and proceed with signature and room-allotment formalities.</p>
+        <div class="result-actions">
+          <button class="action-btn primary" id="warden-view-btn" type="button">Show to Warden</button>
+          <button class="action-btn" id="copy-btn" type="button">Copy details</button>
+          <button class="action-btn" id="print-btn" type="button">Print</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="below" aria-label="Important information">
+      <div class="info-card">
+        <p class="info-title">What to do next</p>
+        <p class="info-copy">Keep this serial number ready and show the result to the warden / hostel office for verification. Follow their instructions for signing and room allotment.</p>
+      </div>
+      <div class="info-card">
+        <p class="info-title">Source document</p>
+        <p class="info-copy">The lookup is based on the Phase 2 PDF stored in this repository.</p>
+        <a class="source-link" href="phase_2_campus_immersion.PDF" target="_blank" rel="noopener noreferrer">Open original PDF ↗</a>
+      </div>
+    </section>
+
+    <p class="footnote">This is a convenience lookup, not a live queue token or room-allotment confirmation. The warden / hostel office has the final authority to verify the official list and complete allotment.</p>
+    <p class="footer">Campus Bonding • Phase 2 Campus Immersion</p>
+  </main>
+
+  <script>
+    // This list is transcribed from the repository's Phase 2 PDF (S.No. 1–786).
+    // It is intentionally kept local: no API, login, database, or third-party service is needed.
+    const PHASE2_ROSTER = [["ua2504aih281",1],["24a11res109",2],["ua2503cdh575",3],["ua2503cdh360",4],["24a11res02",5],["ua2503aih02",6],["24a11res03",7],["ua2503cdh577",8],["ua2504aih06",9],["ua2504aih343",10],["ua2503aih04",11],["ua2501bbh07",12],["ua2504cdh08",13],["ua2503cdh05",14],["ua2503aih320",15],["ua2503cdh364",16],["ua2503cdh10",17],["ua2504aih11",18],["ua2503cdh582",19],["ua2501bbh11",20],["2412res158",21],["2312res891",22],["ua2503cdh583",23],["ua2503cdh12",24],["ua2503cdh13",25],["ua2503cdh14",26],["ua2504cdh10",27],["ua2503cdh18",28],["ua2503aih09",29],["ua2504aih14",30],["2412res11",31],["ua2504aih16",32],["ua2503cdh21",33],["ua2504aih17",34],["2312res40",35],["ua2503aih15",36],["ua2503cdh535",37],["ua2503cdh585",38],["ua2503aih276",39],["ua2503cdh586",40],["ua2503cdh22",41],["ua2503aih16",42],["ua2503cdh369",43],["ua2503cdh587",44],["ua2503cdh536",45],["ua2503cdh588",46],["ua2503aih18",47],["ua2503cdh537",48],["ua2503aih322",49],["ua2503cdh370",50],["ua2503cdh371",51],["ua2503aih277",52],["ua2503cdh27",53],["ua2504cdh14",54],["ua2504aih22",55],["ua2504cdh16",56],["ua2504aih23",57],["ua2503cdh30",58],["ua2503cdh374",59],["2312res63",60],["2412res19",61],["ua2503cdh34",62],["ua2504cdh189",63],["ua2504aih27",64],["ua2501bbh15",65],["ua2503aih22",66],["ua2503aih23",67],["ua2503cdh375",68],["ua2503aih25",69],["2312res77",70],["ua2503cdh39",71],["ua2504cdh22",72],["ua2503cdh781",73],["ua2503cdh594",74],["ua2503cdh783",75],["ua2503cdh595",76],["ua2503cdh782",77],["24a11res220",78],["ua2503cdh539",79],["ua2503aih279",80],["ua2503cdh42",81],["ua2504cdh25",82],["ua2503cdh43",83],["ua2503aih32",84],["2412res30",85],["2312res768",86],["ua2503cdh601",87],["ua2503cdh48",88],["ua2503cdh50",89],["2312res129",90],["2412res31",91],["2312res128",92],["2312res127",93],["ua2504cdh29",94],["ua2503cdh770",95],["ua2504cdh30",96],["ua2503cdh602",97],["ua2503cdh54",98],["24a11res124",99],["ua2503cdh57",100],["ua2503cdh380",101],["2412res32",102],["ua2502bbh28",103],["ua2504cdh192",104],["ua2503aih44",105],["ua2503cdh60",106],["ua2504cdh32",107],["ua2501bbh23",108],["ua2503aih45",109],["ua2501bbh120",110],["ua2503aih336",111],["ua2504cdh33",112],["ua2503cdh607",113],["2312res149",114],["ua2504aih40",115],["ua2504aih41",116],["ua2504aih291",117],["ua2503cdh66",118],["ua2503cdh610",119],["ua2503cdh386",120],["2312res924",121],["ua2503cdh74",122],["ua2504cdh37",123],["ua2503aih341",124],["ua2503cdh611",125],["ua2503aih57",126],["2312res177",127],["2312res179",128],["ua2504cdh38",129],["ua2503cdh78",130],["ua2501bbh27",131],["ua2504cdh40",132],["2312res1002",133],["ua2503aih344",134],["ua2503aih282",135],["ua2503aih437",136],["ua2504aih51",137],["2412res41",138],["ua2503cdh540",139],["ua2504aih52",140],["ua2503cdh80",141],["ua2503aih61",142],["ua2504cdh42",143],["ua2504cdh43",144],["ua2503cdh82",145],["ua2504aih55",146],["ua2504cdh195",147],["ua2503aih348",148],["ua2504aih59",149],["2312res202",150],["2312res211",151],["ua2503aih66",152],["2412res46",153],["ua2503cdh395",154],["ua2503cdh615",155],["ua2503cdh616",156],["ua2503cdh397",157],["ua2504aih61",158],["ua2503aih67",159],["2312res988",160],["ua2503cdh94",161],["2312res218",162],["ua2503cdh98",163],["24a11res235",164],["2412res50",165],["ua2503cdh99",166],["ua2504aih68",167],["ua2503cdh100",168],["ua2504aih292",169],["ua2504aih293",170],["24a11res27",171],["ua2503cdh621",172],["ua2503cdh102",173],["ua2504aih71",174],["ua2503cdh789",175],["ua2503cdh623",176],["ua2503cdh103",177],["24a11res135",178],["ua2503cdh105",179],["ua2504aih294",180],["ua2504cdh55",181],["2312res243",182],["ua2502bbh05",183],["ua2504aih80",184],["ua2503cdh403",185],["ua2504aih296",186],["ua2503cdh108",187],["ua2503cdh109",188],["ua2504aih83",189],["ua2504aih297",190],["ua2504cdh63",191],["ua2503cdh112",192],["ua2502bbh08",193],["ua2504aih87",194],["ua2503aih354",195],["24a11res139",196],["ua2503cdh635",197],["ua2503cdh636",198],["ua2503aih87",199],["ua2504cdh70",200],["ua2503cdh409",201],["ua2503aih356",202],["ua2503cdh120",203],["2312res266",204],["ua2503cdh123",205],["ua2504cdh200",206],["ua2503aih91",207],["ua2503cdh543",208],["ua2503aih289",209],["ua2503aih290",210],["ua2504aih94",211],["ua2503aih94",212],["ua2504aih97",213],["ua2504cdh75",214],["ua2503cdh411",215],["ua2504cdh76",216],["ua2503cdh412",217],["ua2503cdh544",218],["2312res290",219],["ua2504cdh78",220],["ua2503cdh126",221],["ua2503cdh643",222],["ua2504cdh79",223],["ua2503cdh128",224],["2312res791",225],["ua2504cdh80",226],["ua2503cdh130",227],["24a11res37",228],["ua2503cdh134",229],["ua2503cdh644",230],["ua2503cdh135",231],["2312res297",232],["ua2503cdh136",233],["ua2503cdh137",234],["ua2504aih102",235],["ua2503cdh138",236],["2312res307",237],["ua2503aih293",238],["ua2501bbh45",239],["ua2503cdh419",240],["ua2504cdh85",241],["ua2504aih110",242],["2312res324",243],["ua2503cdh146",244],["ua2503aih108",245],["ua2504aih305",246],["ua2503aih109",247],["ua2504aih112",248],["ua2504aih306",249],["ua2503cdh652",250],["ua2504cdh88",251],["ua2503aih110",252],["ua2504cdh206",253],["ua2501bbh46",254],["2312res336",255],["2312res340",256],["2412res66",257],["ua2504aih117",258],["ua2504cdh209",259],["ua2503cdh156",260],["ua2504cdh91",261],["ua2503cdh158",262],["ua2503cdh159",263],["ua2504aih119",264],["ua2504cdh92",265],["ua2503cdh426",266],["ua2504cdh93",267],["ua2503cdh162",268],["ua2503aih445",269],["ua2503aih368",270],["ua2504aih310",271],["ua2504cdh95",272],["ua2504aih122",273],["ua2503aih373",274],["ua2503cdh775",275],["ua2504aih124",276],["ua2504cdh101",277],["ua2504aih125",278],["ua2503aih375",279],["ua2503aih120",280],["ua2503aih122",281],["ua2504cdh211",282],["ua2503aih123",283],["ua2503cdh431",284],["ua2503cdh430",285],["ua2503cdh659",286],["ua2503cdh658",287],["ua2503aih125",288],["ua2503cdh432",289],["2412res71",290],["ua2503aih126",291],["ua2503cdh176",292],["ua2503cdh794",293],["ua2504aih311",294],["ua2504cdh102",295],["ua2503cdh177",296],["ua2504cdh103",297],["ua2503aih376",298],["ua2503cdh660",299],["ua2503cdh433",300],["ua2503cdh434",301],["ua2503cdh179",302],["ua2503cdh181",303],["ua2504cdh104",304],["ua2503cdh436",305],["ua2504cdh105",306],["ua2503cdh664",307],["ua2503cdh186",308],["ua2503aih378",309],["2312res394",310],["ua2503cdh666",311],["2412res79",312],["ua2503aih449",313],["2412res81",314],["ua2503cdh188",315],["ua2504cdh213",316],["ua2503cdh193",317],["ua2504aih142",318],["ua2503cdh798",319],["ua2503cdh194",320],["ua2503aih144",321],["ua2503aih145",322],["2312res418",323],["24a11res169",324],["ua2503cdh446",325],["ua2503cdh196",326],["ua2503cdh197",327],["24a11res51",328],["ua2503cdh672",329],["ua2503cdh448",330],["ua2504aih315",331],["ua2503aih149",332],["ua2503cdh199",333],["ua2504cdh116",334],["ua2503cdh203",335],["ua2503cdh205",336],["24a11res171",337],["ua2503aih152",338],["ua2503aih153",339],["ua2504cdh117",340],["ua2503aih387",341],["2312res440",342],["ua2501bbh64",343],["ua2503cdh208",344],["ua2503cdh210",345],["ua2504aih317",346],["2312res446",347],["24a11res175",348],["ua2504aih318",349],["ua2503cdh556",350],["ua2504aih153",351],["ua2503cdh679",352],["ua2504cdh123",353],["ua2503aih158",354],["ua2503cdh212",355],["ua2503cdh557",356],["ua2501bbh69",357],["ua2503cdh681",358],["ua2504aih158",359],["2412res90",360],["ua2504cdh128",361],["ua2503cdh216",362],["ua2503cdh217",363],["ua2503aih161",364],["ua2503cdh215",365],["ua2503cdh218",366],["ua2501bbh127",367],["ua2503cdh219",368],["ua2504aih162",369],["ua2503aih163",370],["ua2503aih300",371],["ua2503cdh462",372],["ua2501bbh71",373],["ua2503cdh801",374],["ua2503cdh225",375],["ua2503aih451",376],["ua2503aih171",377],["24a11res181",378],["ua2503aih172",379],["ua2503aih453",380],["2312res1009",381],["2412res181",382],["2312res486",383],["ua2501bbh72",384],["ua2503cdh687",385],["ua2503cdh466",386],["ua2503cdh467",387],["ua2503aih176",388],["ua2503cdh468",389],["ua2503cdh689",390],["24a11res182",391],["ua2503cdh690",392],["ua2503aih177",393],["ua2504aih169",394],["2312res497",395],["ua2504cdh217",396],["ua2503cdh802",397],["ua2501bbh74",398],["ua2504aih320",399],["ua2503cdh469",400],["ua2503cdh691",401],["ua2503aih393",402],["ua2503cdh804",403],["ua2503cdh230",404],["ua2504aih174",405],["ua2503aih394",406],["24a11res186",407],["2312res510",408],["ua2504aih322",409],["ua2503cdh694",410],["ua2503aih303",411],["ua2504aih176",412],["2312res939",413],["2312res516",414],["2312res940",415],["ua2503cdh234",416],["ua2504aih180",417],["ua2501bbh78",418],["ua2504aih181",419],["ua2503cdh474",420],["2412res99",421],["ua2504aih182",422],["ua2503cdh237",423],["ua2503aih182",424],["ua2501bbh128",425],["2312res532",426],["ua2503cdh476",427],["ua2501bbh82",428],["2312res840",429],["24a11res189",430],["ua2503cdh477",431],["ua2504aih185",432],["ua2503cdh700",433],["ua2504cdh219",434],["ua2503cdh701",435],["ua2503cdh241",436],["ua2503cdh777",437],["ua2503cdh703",438],["ua2503cdh242",439],["ua2504cdh220",440],["ua2503cdh245",441],["ua2503cdh246",442],["ua2504cdh140",443],["2312res550",444],["ua2503aih189",445],["ua2503aih190",446],["ua2503aih191",447],["ua2503cdh479",448],["ua2503cdh480",449],["ua2503cdh248",450],["ua2501bbh86",451],["24a11res191",452],["ua2503cdh250",453],["2412res106",454],["ua2503cdh253",455],["ua2503cdh255",456],["ua2504cdh142",457],["ua2503aih396",458],["ua2503aih397",459],["ua2504aih192",460],["ua2504aih193",461],["ua2503cdh483",462],["ua2503cdh258",463],["ua2504cdh148",464],["2312res990",465],["ua2503cdh712",466],["ua2504aih199",467],["ua2503cdh263",468],["ua2504aih200",469],["ua2504aih201",470],["ua2503aih402",471],["ua2504cdh150",472],["ua2503cdh264",473],["2312res584",474],["ua2503cdh563",475],["ua2501bbh90",476],["ua2503aih198",477],["ua2503aih304",478],["ua2503aih199",479],["ua2503cdh267",480],["ua2501bbh130",481],["ua2503cdh716",482],["2312res982",483],["2312res855",484],["ua2504aih205",485],["ua2504cdh152",486],["ua2504aih209",487],["ua2503aih405",488],["ua2503aih202",489],["ua2504aih211",490],["ua2503aih203",491],["ua2503cdh272",492],["ua2503aih406",493],["ua2503cdh494",494],["2312res597",495],["ua2503cdh273",496],["ua2503cdh565",497],["ua2504aih214",498],["ua2504cdh226",499],["ua2503cdh280",500],["24a11res199",501],["ua2503cdh721",502],["ua2503aih209",503],["ua2503aih210",504],["ua2503aih208",505],["ua2504aih328",506],["ua2503aih407",507],["ua2503cdh722",508],["ua2503cdh566",509],["ua2503cdh723",510],["ua2504aih221",511],["ua2503aih211",512],["2312res616",513],["ua2503cdh724",514],["ua2503cdh287",515],["ua2503cdh725",516],["ua2503aih214",517],["ua2503cdh288",518],["ua2503cdh499",519],["ua2503aih217",520],["ua2503aih219",521],["ua2503aih220",522],["ua2504aih332",523],["ua2502bbh38",524],["ua2503aih224",525],["ua2503cdh502",526],["ua2503aih225",527],["ua2503cdh297",528],["ua2503cdh506",529],["ua2503cdh301",530],["2312res633",531],["ua2503cdh730",532],["ua2503aih409",533],["ua2503cdh303",534],["ua2503aih231",535],["ua2504aih230",536],["ua2504aih229",537],["ua2504aih231",538],["ua2503cdh304",539],["2312res646",540],["ua2503aih236",541],["ua2504aih237",542],["ua2503aih413",543],["ua2501bbh96",544],["ua2503cdh568",545],["ua2501bbh99",546],["ua2503aih240",547],["ua2503cdh510",548],["ua2503cdh735",549],["ua2504aih242",550],["ua2504cdh166",551],["ua2504cdh167",552],["ua2503cdh316",553],["2312res664",554],["ua2503cdh736",555],["ua2504aih244",556],["ua2503cdh511",557],["ua2504cdh229",558],["ua2504aih245",559],["ua2504cdh168",560],["ua2503cdh738",561],["2312res995",562],["ua2504cdh169",563],["ua2503cdh739",564],["ua2503cdh321",565],["ua2503cdh570",566],["ua2503aih247",567],["ua2504cdh171",568],["ua2503cdh741",569],["ua2503cdh325",570],["ua2503aih417",571],["ua2503cdh743",572],["ua2504aih248",573],["ua2503cdh329",574],["2312res689",575],["ua2504cdh173",576],["ua2504cdh174",577],["ua2503aih419",578],["ua2503cdh745",579],["ua2504aih251",580],["ua2503aih309",581],["ua2504aih252",582],["ua2503cdh818",583],["ua2504cdh175",584],["ua2501bbh138",585],["2312res702",586],["ua2503cdh335",587],["ua2504aih258",588],["2312res709",589],["ua2503cdh751",590],["2412res145",591],["ua2503aih260",592],["ua2503cdh340",593],["ua2504aih339",594],["ua2504aih341",595],["2312res728",596],["ua2504cdh183",597],["ua2504aih265",598],["ua2503cdh820",599],["ua2503cdh525",600],["ua2504cdh184",601],["ua2503cdh348",602],["2412res149",603],["ua2503cdh353",604],["ua2503aih426",605],["ua2503cdh529",606],["ua2503aih270",607],["ua2504aih274",608],["ua2503cdh530",609],["ua2503cdh531",610],["ua2503aih272",611],["ua2504cdh186",612],["ua2503cdh764",613],["2412res155",614],["ua2503aih274",615],["24a11res108",616],["ua2504aih284",617],["ua2504aih04",618],["2312res967",619],["ua2503cdh362",620],["ua2503cdh19",621],["ua2504aih15",622],["ua2501bbh116",623],["ua2504cdh19",624],["ua2503cdh31",625],["ua2503cdh32",626],["ua2501bbh16",627],["ua2503cdh597",628],["ua2504cdh28",629],["ua2504aih36",630],["ua2503aih332",631],["ua2503cdh381",632],["2312res140",633],["ua2504aih346",634],["ua2503cdh63",635],["ua2503cdh609",636],["ua2501bbh25",637],["ua2503aih52",638],["ua2503aih338",639],["ua2504aih347",640],["ua2504cdh35",641],["ua2503cdh387",642],["ua2503aih316",643],["24a11res16",644],["ua2503cdh388",645],["ua2503cdh84",646],["ua2503cdh394",647],["2312res214",648],["ua2503aih71",649],["ua2503aih78",650],["ua2503aih79",651],["ua2503cdh542",652],["ua2504cdh56",653],["ua2503cdh404",654],["ua2501bbh39",655],["ua2504cdh199",656],["ua2503cdh632",657],["ua2503cdh639",658],["ua2503aih92",659],["ua2503aih93",660],["ua2504cdh77",661],["2312res894",662],["ua2503aih98",663],["ua2503cdh546",664],["ua2503cdh417",665],["ua2503cdh792",666],["2312res799",667],["24a11res150",668],["ua2503cdh650",669],["ua2503aih364",670],["ua2503aih111",671],["2312res804",672],["2312res332",673],["ua2503cdh653",674],["24a11res157",675],["2312res351",676],["ua2501bbh49",677],["ua2503cdh427",678],["ua2503aih444",679],["2412res176",680],["ua2501bbh51",681],["ua2504aih123",682],["ua2503cdh170",683],["ua2501bbh53",684],["ua2503cdh171",685],["ua2503aih121",686],["ua2504cdh238",687],["ua2504aih128",688],["ua2504aih352",689],["ua2503aih448",690],["ua2503aih379",691],["ua2503aih141",692],["ua2503cdh441",693],["ua2501bbh125",694],["ua2503aih382",695],["ua2503cdh443",696],["2412res179",697],["ua2503aih143",698],["ua2504cdh112",699],["ua2504cdh113",700],["ua2503cdh673",701],["24a11res226",702],["ua2504aih148",703],["ua2503cdh675",704],["ua2503cdh201",705],["ua2504aih157",706],["ua2504cdh125",707],["2312res824",708],["ua2504aih160",709],["ua2503cdh683",710],["ua2503aih164",711],["ua2503aih168",712],["ua2503aih389",713],["2312res469",714],["ua2503cdh461",715],["ua2501bbh150",716],["ua2503aih175",717],["ua2503cdh695",718],["ua2504cdh218",719],["ua2503cdh238",720],["ua2504cdh137",721],["ua2503cdh478",722],["2312res545",723],["ua2503cdh705",724],["2312res563",725],["ua2503aih398",726],["ua2503cdh484",727],["ua2503cdh708",728],["ua2503cdh486",729],["ua2504cdh147",730],["ua2503aih457",731],["ua2504aih194",732],["ua2504aih197",733],["25s12res217",734],["ua2503cdh713",735],["ua2504aih354",736],["2312res851",737],["ua2503cdh714",738],["ua2503aih305",739],["ua2501bbh131",740],["ua2503cdh495",741],["2312res617",742],["ua2503cdh497",743],["ua2503cdh498",744],["ua2503cdh726",745],["2312res621",746],["ua2503aih408",747],["ua2503aih221",748],["ua2503cdh567",749],["ua2504aih225",750],["ua2503aih307",751],["ua2504aih233",752],["ua2503aih459",753],["ua2503cdh733",754],["ua2504aih236",755],["ua2503cdh734",756],["ua2503aih237",757],["ua2501bbh97",758],["24a11res88",759],["ua2504cdh228",760],["ua2504cdh170",761],["ua2503cdh742",762],["ua2503aih250",763],["2312res691",764],["ua2504aih249",765],["ua2503cdh331",766],["ua2503cdh516",767],["ua2503cdh333",768],["ua2503cdh517",769],["ua2503cdh518",770],["ua2503cdh519",771],["ua2503aih462",772],["2312res701",773],["ua2504cdh232",774],["ua2503cdh339",775],["ua2503cdh343",776],["ua2504aih262",777],["24a11res213",778],["ua2503cdh523",779],["ua2503cdh756",780],["ua2504aih263",781],["ua2503cdh524",782],["ua2503cdh819",783],["ua2503aih424",784],["ua2503cdh346",785],["ua2501bbh110",786]];
+
+    const normalizeId = (value) => value.trim().replace(/\s+/g, '').toUpperCase();
+    const rosterById = new Map(PHASE2_ROSTER.map(([enrollmentId, serial]) => [normalizeId(enrollmentId), serial]));
+
+    // Fail visibly rather than silently showing incomplete data if the roster is ever edited incorrectly.
+    if (PHASE2_ROSTER.length !== 786 || rosterById.size !== 786) {
+      document.getElementById('error-message').hidden = false;
+      document.getElementById('error-message').textContent = 'Roster data integrity check failed. Please contact the repository maintainer before using this lookup.';
+      document.getElementById('lookup-form').querySelector('button').disabled = true;
+    }
+
+    const form = document.getElementById('lookup-form');
+    const input = document.getElementById('enrollment-id');
+    const errorBox = document.getElementById('error-message');
+    const resultCard = document.getElementById('result-card');
+    const serialOutput = document.getElementById('serial-number');
+    const idOutput = document.getElementById('result-id');
+    let currentResult = null;
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const enteredId = normalizeId(input.value);
+      errorBox.hidden = true;
+      resultCard.hidden = true;
+      currentResult = null;
+
+      if (!enteredId) {
+        errorBox.textContent = 'Please enter your Enrollment ID / roll number first.';
+        errorBox.hidden = false;
+        input.focus();
+        return;
+      }
+
+      const serial = rosterById.get(enteredId);
+      if (serial === undefined) {
+        errorBox.textContent = 'This Enrollment ID was not found in the Phase 2 list. Please check the spelling and try again, or verify directly with the warden / hostel office.';
+        errorBox.hidden = false;
+        input.focus();
+        return;
+      }
+
+      currentResult = { enrollmentId: enteredId, serial };
+      serialOutput.textContent = String(serial);
+      idOutput.textContent = enteredId;
+      resultCard.hidden = false;
+      resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('warden-view-btn').addEventListener('click', (event) => {
+      const enabled = document.body.classList.toggle('warden-view');
+      event.currentTarget.textContent = enabled ? 'Back to Search' : 'Show to Warden';
+    });
+
+    document.getElementById('copy-btn').addEventListener('click', async (event) => {
+      if (!currentResult) return;
+      const textToCopy = `Phase 2 Campus Immersion\nEnrollment ID: ${currentResult.enrollmentId}\nS.No.: ${currentResult.serial}`;
+      const button = event.currentTarget;
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        button.textContent = 'Copied ✓';
+      } catch (_) {
+        button.textContent = 'Copy unavailable';
+      }
+      window.setTimeout(() => { button.textContent = 'Copy details'; }, 1800);
+    });
+
+    document.getElementById('print-btn').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>

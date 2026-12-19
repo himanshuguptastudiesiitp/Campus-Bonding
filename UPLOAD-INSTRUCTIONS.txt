@@ -1,0 +1,20 @@
+PHASE 2 SERIAL NUMBER LOOKUP — UPLOAD INSTRUCTIONS
+
+File to upload:
+  phase-2-lookup.html
+
+1. Open the Campus-Bonding GitHub repository:
+   https://github.com/himanshuguptastudiesiitp/Campus-Bonding
+2. Open the main branch (main) and choose Add file -> Upload files.
+3. Upload phase-2-lookup.html at the repository ROOT — the same level as index.html and phase_2_campus_immersion.PDF.
+4. Commit the upload to main.
+5. Wait for the normal Vercel deployment triggered by the GitHub commit to finish.
+6. Share this page with students:
+   https://class-info-olive.vercel.app/phase-2-lookup.html
+
+IMPORTANT
+- Do not replace index.html or the original PDF. This is an additional standalone page.
+- The page is self-contained: no framework, API, database, login, build command, or external library is required.
+- The page looks up only the Enrollment ID and S.No. from the uploaded 19-page Phase 2 PDF.
+- The result is a convenience reference, not a live queue token and not confirmation of room allotment. The warden / hostel office must verify the official list and complete the formalities.
+- Because the repository and PDF are public, the lookup dataset is also visible to anyone who inspects the page source. Do not use this design for confidential records.
