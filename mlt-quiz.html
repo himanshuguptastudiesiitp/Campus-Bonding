@@ -92,6 +92,9 @@
     .btn-danger { border-color: #f1cbd2; background: #fff7f8; color: var(--red); }
     .btn:disabled { opacity: .42; cursor: not-allowed; transform: none; box-shadow: none; }
     .privacy-line { margin: 13px 0 0; color: #7b889a; font-size: 11px; line-height: 1.55; }
+    .mode-policy { margin: 10px 0 0; padding: 12px 14px; border: 1px solid #d9e5fb; border-radius: 12px; background: #f8fbff; color: #425573; font-size: 12px; line-height: 1.55; }
+    .mode-policy strong { color: var(--navy); }
+    .exam-lock-note { display: none; margin-top: 12px; padding: 13px 15px; border: 1px solid #f0d5a4; border-radius: 13px; background: #fff8e9; color: #76500b; font-size: 12px; line-height: 1.6; }
     .resume-box { display: none; margin: 16px 0 0; padding: 14px; border: 1px solid #c9dafb; border-radius: 14px; background: #f3f7ff; }
     .resume-box p { margin: 0 0 10px; color: #455b7e; font-size: 13px; line-height: 1.5; }
     .resume-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -299,7 +302,7 @@
     <section id="startPanel" class="panel start-panel">
       <p class="section-kicker">Before you begin</p>
       <h2>Set up your attempt</h2>
-      <p class="subcopy">Enter your name, choose how you want to practise, and start. Learning Mode explains the selected option immediately; Exam Simulation hides all answers until submission. Both modes generate a detailed diagnostic report.</p>
+      <p class="subcopy">Enter your name, choose how you want to practise, and start. Learning Mode explains each option immediately and allows unlimited practice attempts. Exam Simulation hides feedback until submission and permits one submitted attempt per student name in this browser.</p>
       <div class="section-overview" aria-label="Quiz sections">
         <div class="overview-card"><span class="n">01 · Q1–10</span><strong>Supervised classification</strong><small>Decision trees, k-NN, Bayes, LDA, SVM</small></div>
         <div class="overview-card"><span class="n">02 · Q11–20</span><strong>Feature selection & reduction</strong><small>Filter, wrapper, stepwise, PCA, LDA</small></div>
@@ -315,9 +318,10 @@
         <button id="startBtn" class="btn btn-primary" type="button">Start preparation <span aria-hidden="true">→</span></button>
       </div>
       <div class="setup-options">
-        <div><label for="studyMode">Attempt mode</label><select id="studyMode"><option value="learn">Learning Mode — instant teaching feedback</option><option value="exam">Exam Simulation — explanations after submission</option></select></div>
+        <div><label for="studyMode">Attempt mode</label><select id="studyMode"><option value="learn">Learning Mode — unlimited re-attempts</option><option value="exam">Exam Simulation — one submitted attempt</option></select></div>
         <div><label for="timeLimit">Practice timer</label><select id="timeLimit"><option value="0">Untimed — learn at your pace</option><option value="1800">30 minutes — rapid drill</option><option value="2700">45 minutes — focused attempt</option><option value="3600">60 minutes — full mock</option></select></div>
       </div>
+      <p id="modePolicy" class="mode-policy"><strong>Learning Mode:</strong> You can re-attempt the full quiz or retry only missed questions as many times as needed.</p>
       <p class="privacy-line">The timer is a configurable practice tool, not a claim about the official end-semester exam duration. No negative marking is applied in this practice quiz.</p>
       <p class="privacy-line">Your attempt is saved only in this browser using local storage. No name, answers, or marks are sent to a server. Use the share buttons after submission to send your result yourself.</p>
 
@@ -353,7 +357,7 @@
           <p><b>Topic-modelling LDA:</b> each document has a topic mixture; each topic has a word distribution. For each token: choose a topic, then choose a word from that topic. Smaller symmetric document-topic <code>α</code> tends to favour fewer dominant topics per document. Lower held-out perplexity means better predictive fit under the same protocol, not guaranteed interpretability.</p>
         </div></details>
       </div>
-      <div class="cram-plan"><b>A practical final-day sequence:</b><span>1) Attempt once without notes · 2) Fix the three weakest topics from the diagnostic · 3) Re-attempt only missed questions · 4) Finish with formula recall and the HMM/CRF/MEMM and PCA/LDA contrasts.</span></div>
+      <div class="cram-plan"><b>A practical final-day sequence:</b><span>1) Take one diagnostic in Learning Mode · 2) Fix the three weakest topics · 3) Re-attempt missed questions or the full quiz in Learning Mode · 4) Use Exam Simulation once as a final mock.</span></div>
     </section>
 
       <div id="resumeBox" class="resume-box">
@@ -450,8 +454,9 @@
           <button id="printBtn" class="btn btn-secondary" type="button">Print / Save PDF</button>
           <button id="retryMissedBtn" class="btn btn-soft" type="button">Retry missed questions only</button>
           <button id="mistakeCsvBtn" class="btn btn-secondary" type="button">Download mistake log</button>
-          <button id="newAttemptBtn" class="btn btn-danger" type="button">Start a new 50-question attempt</button>
+          <button id="newAttemptBtn" class="btn btn-danger" type="button">Re-attempt full quiz (Learning Mode)</button>
         </div>
+        <div id="examLockNote" class="exam-lock-note"><strong>Exam Simulation submitted.</strong> This is a single-attempt mode for this student name in this browser. Re-attempts are disabled here. You can continue practising in Learning Mode.<br><button id="switchLearningBtn" class="btn btn-soft" type="button" style="margin-top:10px;">Continue in Learning Mode</button></div>
       </section>
 
       <section class="panel review-card">
@@ -939,6 +944,7 @@
   ];
 
   const STORAGE_KEY = 'campus-bonding-cda205-quiz-v3';
+  const EXAM_LOCKS_KEY = 'campus-bonding-cda205-exam-locks-v1';
   let activeQuestions = QUESTIONS;
   const $ = (id) => document.getElementById(id);
   let state = { name: '', current: 0, answers: {}, flagged: {}, startedAt: null, status: 'new', submittedAt: null, mode: 'learn', durationSeconds: 0, questionIds: QUESTIONS.map(q => q.id) };
@@ -967,6 +973,50 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     catch (error) { /* The quiz still works if browser storage is unavailable. */ }
   }
+  function normalizeStudentName(name) {
+    return String(name || '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+  }
+  function loadExamLocks() {
+    try {
+      const value = JSON.parse(localStorage.getItem(EXAM_LOCKS_KEY) || '{}');
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    } catch (error) { return {}; }
+  }
+  function saveExamLock(name, status, startedAt, submittedAt) {
+    const key = normalizeStudentName(name);
+    if (!key) return false;
+    try {
+      const locks = loadExamLocks();
+      locks[key] = { name: String(name || '').trim(), status, startedAt: startedAt || Date.now(), submittedAt: submittedAt || null };
+      localStorage.setItem(EXAM_LOCKS_KEY, JSON.stringify(locks));
+      return true;
+    } catch (error) { return false; }
+  }
+  function getExamLock(name) {
+    const key = normalizeStudentName(name);
+    return key ? loadExamLocks()[key] || null : null;
+  }
+  function syncExamLockFromState(savedState) {
+    if (!savedState || savedState.mode !== 'exam' || !savedState.name) return;
+    const current = getExamLock(savedState.name);
+    if (savedState.status === 'submitted') {
+      if (!current || current.status !== 'submitted') saveExamLock(savedState.name, 'submitted', savedState.startedAt, savedState.submittedAt);
+    } else if (savedState.status === 'in-progress') {
+      if (!current) saveExamLock(savedState.name, 'in-progress', savedState.startedAt, null);
+    }
+  }
+  function updateModePolicy() {
+    const mode = $('studyMode').value;
+    const name = $('studentName').value.trim();
+    if (mode === 'exam') {
+      const lock = getExamLock(name);
+      $('modePolicy').innerHTML = lock
+        ? '<strong>Exam Simulation already used:</strong> This name has an existing exam attempt in this browser. Choose Learning Mode for more practice.'
+        : '<strong>Exam Simulation:</strong> One submitted attempt per student name in this browser. An unfinished attempt can be resumed after reloading; submitting it locks further exam attempts.';
+    } else {
+      $('modePolicy').innerHTML = '<strong>Learning Mode:</strong> You can re-attempt the full quiz or retry only missed questions as many times as needed.';
+    }
+  }
   function startFresh() {
     const name = $('studentName').value.trim();
     if (!name) {
@@ -976,10 +1026,28 @@
       return;
     }
     $('studentName').setCustomValidity('');
+    const existingSaved = loadSavedState();
+    if (existingSaved && existingSaved.status === 'in-progress') {
+      alert('An attempt is already in progress in this browser. Resume it or use the discard option before starting another attempt.');
+      return;
+    }
     const mode = $('studyMode').value === 'exam' ? 'exam' : 'learn';
+    if (mode === 'exam') {
+      const previousExam = getExamLock(name);
+      if (previousExam) {
+        alert('Exam Simulation allows only one attempt per student name in this browser. This name already has an exam attempt. Please choose Learning Mode for further practice.');
+        updateModePolicy();
+        return;
+      }
+    }
     const durationSeconds = Math.max(0, Number($('timeLimit').value) || 0);
+    const startedAt = Date.now();
+    if (mode === 'exam' && !saveExamLock(name, 'in-progress', startedAt, null)) {
+      alert('Browser storage is unavailable. Enable site storage to start the single-attempt Exam Simulation safely.');
+      return;
+    }
     activeQuestions = QUESTIONS;
-    state = { name, current: 0, answers: {}, flagged: {}, startedAt: Date.now(), status: 'in-progress', submittedAt: null, mode, durationSeconds, questionIds: QUESTIONS.map(q => q.id), autoSubmitted: false };
+    state = { name, current: 0, answers: {}, flagged: {}, startedAt, status: 'in-progress', submittedAt: null, mode, durationSeconds, questionIds: QUESTIONS.map(q => q.id), autoSubmitted: false };
     saveState();
     showQuiz();
   }
@@ -993,12 +1061,25 @@
     showQuiz();
   }
   function discardSaved() {
-    if (!confirm('Discard the saved attempt and start a new one?')) return;
+    const saved = loadSavedState();
+    if (!saved || saved.status !== 'in-progress') return;
+    const isExam = saved.mode === 'exam';
+    const message = isExam
+      ? 'This is your one Exam Simulation attempt. Discarding it will forfeit the attempt; you will not be able to start another Exam Simulation with this name in this browser. Continue?'
+      : 'Discard the unfinished Learning Mode attempt? You can start a fresh Learning Mode attempt afterwards.';
+    if (!confirm(message)) return;
+    if (isExam) saveExamLock(saved.name, 'forfeited', saved.startedAt, null);
     localStorage.removeItem(STORAGE_KEY);
+    stopTimer();
     activeQuestions = QUESTIONS;
     state = { name: '', current: 0, answers: {}, flagged: {}, startedAt: null, status: 'new', submittedAt: null, mode: 'learn', durationSeconds: 0, questionIds: QUESTIONS.map(q => q.id) };
     $('resumeBox').style.display = 'none';
+    $('startBtn').disabled = false;
+    $('studyMode').disabled = false;
+    $('timeLimit').disabled = false;
+    $('studyMode').value = 'learn';
     $('studentName').value = '';
+    updateModePolicy();
     $('studentName').focus();
   }
   function showQuiz() {
@@ -1165,9 +1246,11 @@
     return { correct, incorrect, skipped, total, sectionScores, topicStats, percent: Math.round((correct / total) * 100) };
   }
   function submitQuiz(autoSubmitted=false) {
+    if (state.status !== 'in-progress') return;
     state.status = 'submitted';
     state.submittedAt = Date.now();
     state.autoSubmitted = Boolean(autoSubmitted);
+    if (state.mode === 'exam') saveExamLock(state.name, 'submitted', state.startedAt, state.submittedAt);
     saveState();
     stopTimer();
     showResults();
@@ -1203,6 +1286,7 @@
   }
   function showResults() {
     const result = calculateResults();
+    if (state.mode === 'exam') saveExamLock(state.name, 'submitted', state.startedAt, state.submittedAt);
     $('startPanel').style.display = 'none';
     $('quizLayout').style.display = 'none';
     $('results').style.display = 'block';
@@ -1232,7 +1316,11 @@
           <small>Questions: ${item.questions.join(', ')}${item.wrong ? ` · incorrect: ${item.wrong}` : ''}${item.skipped ? ` · unanswered: ${item.skipped}` : ''}<br><b>Revise from:</b> ${escapeHTML(item.reading)}</small>
         </div>`).join('')}`;
     }
-    $('retryMissedBtn').disabled = result.incorrect + result.skipped === 0;
+    const learningMode = state.mode === 'learn';
+    $('retryMissedBtn').style.display = learningMode ? 'inline-flex' : 'none';
+    $('newAttemptBtn').style.display = learningMode ? 'inline-flex' : 'none';
+    $('examLockNote').style.display = learningMode ? 'none' : 'block';
+    $('retryMissedBtn').disabled = !learningMode || result.incorrect + result.skipped === 0;
     $('answerReview').innerHTML = activeQuestions.map(q => {
       const selected = state.answers[q.id];
       const skipped = selected === undefined;
@@ -1256,6 +1344,10 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function retryMissedQuestions() {
+    if (state.mode !== 'learn' || state.status !== 'submitted') {
+      alert('Re-attempts are available only in Learning Mode. Exam Simulation is a single-attempt mode.');
+      return;
+    }
     const missed = activeQuestions.filter(q => state.answers[q.id] !== q.answer);
     if (!missed.length) return;
     if (!confirm(`Create a focused ${missed.length}-question retry from only your incorrect and unanswered questions? It will open in Learning Mode with explanations after each answer.`)) return;
@@ -1310,8 +1402,10 @@
     const url = `https://wa.me/?text=${encodeURIComponent(finalShareText)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   }
-  function beginNewAttempt() {
-    if (!confirm('Start a new attempt? The completed result in this browser will be replaced.')) return;
+  function switchToLearningMode() {
+    if (state.mode !== 'exam' || state.status !== 'submitted') return;
+    const previousName = state.name;
+    if (!confirm('Continue in Learning Mode? Save or share your Exam Simulation result first. The exam result will be replaced on this browser, but your one-time Exam Simulation lock will remain.')) return;
     stopTimer();
     localStorage.removeItem(STORAGE_KEY);
     activeQuestions = QUESTIONS;
@@ -1320,14 +1414,45 @@
     $('quizLayout').style.display = 'none';
     $('startPanel').style.display = 'block';
     $('resumeBox').style.display = 'none';
+    $('startBtn').disabled = false;
+    $('studyMode').disabled = false;
+    $('timeLimit').disabled = false;
+    $('studyMode').value = 'learn';
+    $('timeLimit').value = '0';
+    $('studentName').value = previousName || '';
+    updateModePolicy();
+    $('studentName').focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function beginNewAttempt() {
+    if (state.mode !== 'learn' || state.status !== 'submitted') {
+      alert('A full re-attempt is available only after a Learning Mode attempt. Exam Simulation allows one attempt only.');
+      return;
+    }
+    if (!confirm('Start a fresh 50-question Learning Mode attempt? Your previous result will no longer be shown in this browser, so share or save it first.')) return;
+    stopTimer();
+    localStorage.removeItem(STORAGE_KEY);
+    activeQuestions = QUESTIONS;
+    state = { name: '', current: 0, answers: {}, flagged: {}, startedAt: null, status: 'new', submittedAt: null, mode: 'learn', durationSeconds: 0, questionIds: QUESTIONS.map(q => q.id) };
+    $('results').style.display = 'none';
+    $('quizLayout').style.display = 'none';
+    $('startPanel').style.display = 'block';
+    $('resumeBox').style.display = 'none';
+    $('startBtn').disabled = false;
+    $('studyMode').disabled = false;
+    $('timeLimit').disabled = false;
+    $('studyMode').value = 'learn';
+    $('timeLimit').value = '0';
     $('studentName').value = '';
+    updateModePolicy();
     $('studentName').focus();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   $('startBtn').addEventListener('click', startFresh);
   $('studentName').addEventListener('keydown', event => { if (event.key === 'Enter') startFresh(); });
-  $('studentName').addEventListener('input', () => $('studentName').setCustomValidity(''));
+  $('studentName').addEventListener('input', () => { $('studentName').setCustomValidity(''); updateModePolicy(); });
+  $('studyMode').addEventListener('change', updateModePolicy);
   $('resumeBtn').addEventListener('click', resumeSaved);
   $('discardBtn').addEventListener('click', discardSaved);
   $('prevBtn').addEventListener('click', goPrevious);
@@ -1341,18 +1466,29 @@
   $('copyBtn').addEventListener('click', copyResult);
   $('printBtn').addEventListener('click', () => window.print());
   $('newAttemptBtn').addEventListener('click', beginNewAttempt);
+  $('switchLearningBtn').addEventListener('click', switchToLearningMode);
   $('retryMissedBtn').addEventListener('click', retryMissedQuestions);
   $('mistakeCsvBtn').addEventListener('click', downloadMistakeLog);
 
   const saved = loadSavedState();
   if (saved && saved.status === 'in-progress') {
-    $('resumeText').textContent = `An unfinished attempt for ${saved.name || 'this student'} was found. Resume it or discard it before starting again.`;
+    syncExamLockFromState(saved);
+    $('resumeText').textContent = saved.mode === 'exam'
+      ? `An unfinished one-time Exam Simulation for ${saved.name || 'this student'} was found. Resume it to continue. Discarding it will forfeit the exam attempt.`
+      : `An unfinished Learning Mode attempt for ${saved.name || 'this student'} was found. Resume it or discard it before starting a fresh attempt.`;
     $('resumeBox').style.display = 'block';
     $('studentName').value = saved.name || '';
+    $('startBtn').disabled = true;
+    $('studyMode').disabled = true;
+    $('timeLimit').disabled = true;
+    updateModePolicy();
   } else if (saved && saved.status === 'submitted') {
     state = saved;
     activeQuestions = resolveQuestionSet(state);
+    syncExamLockFromState(saved);
     showResults();
+  } else {
+    updateModePolicy();
   }
 })();
 </script>
