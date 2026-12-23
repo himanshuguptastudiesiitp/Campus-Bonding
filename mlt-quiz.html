@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102542">
+  <meta name="description" content="A 50-question, syllabus-aligned practice quiz for CDA 205 Machine Learning Techniques. Includes section-wise feedback and revision guidance.">
+  <title>CDA 205 · Machine Learning Techniques | Campus Bonding</title>
+  <style>
+    :root {
+      --navy: #102542;
+      --navy-2: #17365f;
+      --blue: #2864e8;
+      --blue-2: #eaf1ff;
+      --ink: #17263c;
+      --muted: #62728a;
+      --line: #dfe7f1;
+      --paper: #ffffff;
+      --bg: #f3f6fb;
+      --green: #147a51;
+      --green-bg: #e9f7f0;
+      --red: #b4233c;
+      --red-bg: #fff0f2;
+      --amber: #946200;
+      --amber-bg: #fff7e5;
+      --shadow: 0 18px 55px rgba(16, 37, 66, .09);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(40,100,232,.10), transparent 27rem),
+        radial-gradient(circle at 100% 55%, rgba(20,122,81,.07), transparent 24rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 3px solid #8bb1ff;
+      outline-offset: 3px;
+    }
+    .shell { width: min(1180px, calc(100% - 32px)); margin: 26px auto 52px; }
+    .masthead {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      margin-bottom: 18px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--navy); }
+    .brand img { width: 42px; height: 42px; object-fit: contain; border-radius: 50%; border: 1px solid var(--line); background: #fff; }
+    .brand small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; letter-spacing: .09em; }
+    .back-link { color: var(--blue); text-decoration: none; letter-spacing: 0; text-transform: none; font-size: 13px; font-weight: 750; }
+    .back-link:hover { text-decoration: underline; }
+    .hero {
+      position: relative; overflow: hidden; padding: clamp(26px, 5vw, 48px);
+      border-radius: 28px; color: #fff; background: linear-gradient(125deg, #102542 0%, #173e70 62%, #2864e8 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero::after { content: ""; position: absolute; width: 330px; height: 330px; right: -115px; top: -145px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 75px rgba(255,255,255,.025); pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; max-width: 820px; }
+    .eyebrow { margin: 0 0 13px; color: #bcd1ff; font-size: 11px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(30px, 6vw, 58px); line-height: 1.02; letter-spacing: -.045em; }
+    h1 span { color: #a9c4ff; }
+    .hero-copy { max-width: 720px; margin: 17px 0 22px; color: #e2eaff; font-size: clamp(14px, 2vw, 17px); line-height: 1.7; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-tags span { padding: 8px 11px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: rgba(255,255,255,.09); color: #f1f5ff; font-size: 11px; font-weight: 800; }
+    .notice { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0; padding: 14px 16px; border: 1px solid #d9e5fb; border-radius: 16px; background: #f8fbff; color: #425573; font-size: 13px; line-height: 1.6; }
+    .notice strong { color: var(--navy); }
+    .notice .notice-icon { font-size: 18px; line-height: 1.2; }
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .start-panel { margin-top: 18px; padding: clamp(22px, 4vw, 34px); }
+    .section-kicker { margin: 0 0 8px; color: var(--blue); font-size: 11px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin: 0; color: var(--navy); font-size: clamp(22px, 3vw, 30px); letter-spacing: -.025em; }
+    .subcopy { max-width: 750px; margin: 10px 0 22px; color: var(--muted); line-height: 1.65; font-size: 14px; }
+    .section-overview { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; margin: 20px 0 24px; }
+    .overview-card { padding: 14px; border: 1px solid var(--line); border-radius: 15px; background: #fbfcff; }
+    .overview-card .n { display: block; margin-bottom: 8px; color: var(--blue); font-size: 11px; font-weight: 900; letter-spacing: .08em; }
+    .overview-card strong { display: block; min-height: 38px; color: var(--navy); font-size: 13px; line-height: 1.35; }
+    .overview-card small { color: var(--muted); font-size: 11px; }
+    .form-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 14px; }
+    label { display: block; margin-bottom: 7px; color: var(--navy); font-size: 12px; font-weight: 850; }
+    input[type="text"] { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #cbd7e7; border-radius: 12px; background: #fff; color: var(--ink); }
+    .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 17px; border: 1px solid transparent; border-radius: 12px; font-size: 13px; font-weight: 850; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(16,37,66,.12); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1d50c4; }
+    .btn-secondary { border-color: #cbd7e7; background: #fff; color: var(--navy); }
+    .btn-soft { border-color: #d5e2f9; background: var(--blue-2); color: var(--blue); }
+    .btn-danger { border-color: #f1cbd2; background: #fff7f8; color: var(--red); }
+    .btn:disabled { opacity: .42; cursor: not-allowed; transform: none; box-shadow: none; }
+    .privacy-line { margin: 13px 0 0; color: #7b889a; font-size: 11px; line-height: 1.55; }
+    .resume-box { display: none; margin: 16px 0 0; padding: 14px; border: 1px solid #c9dafb; border-radius: 14px; background: #f3f7ff; }
+    .resume-box p { margin: 0 0 10px; color: #455b7e; font-size: 13px; line-height: 1.5; }
+    .resume-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quiz-layout { display: none; grid-template-columns: 292px minmax(0,1fr); gap: 18px; margin-top: 18px; align-items: start; }
+    .sidebar { position: sticky; top: 14px; padding: 18px; }
+    .student-mini { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .student-mini strong { display: block; color: var(--navy); font-size: 13px; }
+    .student-mini small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .timer { align-self: center; color: var(--blue); font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 900; }
+    .progress-meta { display: flex; justify-content: space-between; gap: 10px; margin: 16px 0 7px; color: var(--muted); font-size: 11px; font-weight: 800; }
+    .progress-track { height: 8px; overflow: hidden; border-radius: 99px; background: #edf1f7; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2864e8, #52a1ff); transition: width .2s ease; }
+    .side-heading { margin: 18px 0 9px; color: #7a879a; font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .section-nav { display: grid; gap: 7px; }
+    .section-tab { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 10px 11px; border: 1px solid transparent; border-radius: 11px; background: #f7f9fc; color: #455671; text-align: left; font-size: 11px; font-weight: 800; }
+    .section-tab span:last-child { color: #7f8da1; font-size: 10px; white-space: nowrap; }
+    .section-tab.active { border-color: #cbdafd; background: #eef4ff; color: var(--blue); }
+    .question-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; }
+    .q-number { position: relative; min-height: 34px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: #52627a; font-size: 11px; font-weight: 850; }
+    .q-number.answered { border-color: #a8d9c0; background: var(--green-bg); color: var(--green); }
+    .q-number.flagged::after { content: ""; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: #e5a11b; }
+    .q-number.current { outline: 2px solid var(--blue); outline-offset: 1px; color: var(--blue); }
+    .legend { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 12px; color: var(--muted); font-size: 10px; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #dce3ed; }
+    .dot.done { background: #4da77b; }
+    .dot.flag { background: #e5a11b; }
+    .main-quiz { min-width: 0; }
+    .quiz-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .quiz-topbar .mobile-progress { display: none; color: var(--muted); font-size: 12px; font-weight: 800; }
+    .question-card { padding: clamp(20px, 3.5vw, 34px); }
+    .question-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 17px; }
+    .pill { display: inline-flex; align-items: center; padding: 7px 9px; border-radius: 999px; background: var(--blue-2); color: var(--blue); font-size: 10px; font-weight: 900; letter-spacing: .04em; }
+    .pill.neutral { background: #f1f4f8; color: #61718a; }
+    .pill.flag-pill { background: var(--amber-bg); color: var(--amber); }
+    .question-title { margin: 0 0 20px; color: var(--navy); font-size: clamp(18px, 2.5vw, 24px); line-height: 1.45; letter-spacing: -.015em; }
+    .options { display: grid; gap: 10px; }
+    .option { width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 14px; border: 1px solid #dce4ef; border-radius: 13px; background: #fff; color: #34445c; text-align: left; font-size: 13px; line-height: 1.55; transition: border .12s ease, background .12s ease, transform .12s ease; }
+    .option:hover { border-color: #9fb9ed; background: #f9fbff; }
+    .option.selected { border-color: var(--blue); background: #eef4ff; color: #163d82; box-shadow: inset 0 0 0 1px var(--blue); }
+    .option-letter { flex: 0 0 26px; width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid #d7e0ed; border-radius: 8px; background: #f7f9fc; color: #61718a; font-size: 11px; font-weight: 900; }
+    .option.selected .option-letter { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .action-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 24px; padding-top: 19px; border-top: 1px solid var(--line); }
+    .action-left, .action-right { display: flex; flex-wrap: wrap; gap: 8px; }
+    .action-row .btn { min-height: 42px; padding: 10px 13px; font-size: 12px; }
+    .bottom-hint { margin: 13px 0 0; color: #8794a6; font-size: 11px; line-height: 1.5; }
+    .finish-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 15px 18px; }
+    .finish-strip p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .results { display: none; margin-top: 18px; }
+    .result-hero { padding: clamp(22px, 4vw, 36px); border-radius: 22px; background: linear-gradient(125deg, #102542, #1d4b83 68%, #2864e8); color: #fff; box-shadow: var(--shadow); }
+    .result-hero .eyebrow { color: #bcd1ff; }
+    .result-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .result-hero h2 { color: #fff; font-size: clamp(25px, 4vw, 38px); }
+    .result-hero p { margin: 9px 0 0; color: #dce8ff; font-size: 13px; line-height: 1.55; }
+    .score-circle { width: 116px; height: 116px; flex: 0 0 116px; display: grid; place-content: center; border: 7px solid rgba(255,255,255,.26); border-right-color: #b8d0ff; border-radius: 50%; text-align: center; }
+    .score-circle strong { font-size: 31px; line-height: 1; }
+    .score-circle small { margin-top: 6px; color: #dce8ff; font-size: 10px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .result-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-top: 20px; }
+    .stat { padding: 13px; border: 1px solid rgba(255,255,255,.18); border-radius: 13px; background: rgba(255,255,255,.08); }
+    .stat strong { display: block; font-size: 20px; }
+    .stat small { color: #dce8ff; font-size: 10px; }
+    .results-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; margin-top: 16px; }
+    .result-card { padding: 22px; }
+    .result-card h3 { margin: 0 0 15px; color: var(--navy); font-size: 17px; }
+    .section-score { margin-bottom: 14px; }
+    .section-score:last-child { margin-bottom: 0; }
+    .section-score-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; color: #40516a; font-size: 12px; font-weight: 800; }
+    .section-score-track { height: 7px; overflow: hidden; border-radius: 99px; background: #edf1f7; }
+    .section-score-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2864e8, #59a4ff); }
+    .weak-list { display: grid; gap: 10px; }
+    .weak-item { padding: 13px; border: 1px solid #f0dfb9; border-radius: 12px; background: #fffaf0; }
+    .weak-item strong { display: block; color: #6e4d08; font-size: 13px; }
+    .weak-item p { margin: 6px 0 0; color: #6c5d3d; font-size: 12px; line-height: 1.55; }
+    .weak-item small { display: block; margin-top: 7px; color: #8b784f; font-size: 10px; line-height: 1.5; }
+    .all-good { padding: 15px; border: 1px solid #cce8d9; border-radius: 12px; background: var(--green-bg); color: #246849; font-size: 13px; line-height: 1.6; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .review-card { margin-top: 16px; padding: 22px; }
+    .review-card h3 { margin: 0 0 7px; color: var(--navy); font-size: 18px; }
+    .review-intro { margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    details.review-item { border: 1px solid var(--line); border-radius: 12px; background: #fff; margin-top: 8px; overflow: hidden; }
+    details.review-item[open] { background: #fbfcff; }
+    .review-item summary { display: flex; align-items: flex-start; gap: 10px; padding: 13px; cursor: pointer; list-style: none; color: #33455f; font-size: 12px; font-weight: 800; line-height: 1.55; }
+    .review-item summary::-webkit-details-marker { display: none; }
+    .review-mark { flex: 0 0 auto; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; background: #edf1f7; color: #60728c; font-size: 11px; }
+    .review-item.correct .review-mark { background: var(--green-bg); color: var(--green); }
+    .review-item.incorrect .review-mark { background: var(--red-bg); color: var(--red); }
+    .review-body { padding: 0 14px 14px 45px; color: #52627a; font-size: 12px; line-height: 1.65; }
+    .review-body p { margin: 6px 0; }
+    .review-body strong { color: var(--navy); }
+    .review-answer { display: inline-block; margin: 4px 0; padding: 5px 8px; border-radius: 7px; background: var(--green-bg); color: var(--green); font-weight: 800; }
+    .footer-note { margin: 22px auto 0; max-width: 850px; color: #8a96a7; text-align: center; font-size: 10px; line-height: 1.6; }
+    .hidden { display: none !important; }
+
+    .setup-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:15px; }
+    select { width:100%; min-height:48px; padding:10px 12px; border:1px solid #cbd7e7; border-radius:12px; background:#fff; color:var(--ink); }
+    .revision-desk { margin-top:18px; padding:clamp(20px,4vw,30px); }
+    .revision-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+    .revision-badge { flex:none; padding:8px 11px; border:1px solid #f0d9a8; border-radius:999px; background:#fff8e9; color:#8b5c0b; font-size:10px; font-weight:900; letter-spacing:.1em; }
+    .cram-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .cram-card { border:1px solid var(--line); border-radius:14px; background:#fbfcff; overflow:hidden; }
+    .cram-card summary { padding:14px 15px; cursor:pointer; color:var(--navy); font-size:13px; font-weight:900; }
+    .cram-card[open] summary { background:#f0f5ff; color:var(--blue); }
+    .cram-body { padding:0 15px 13px; color:#52627a; font-size:12px; line-height:1.65; }
+    .cram-body p { margin:9px 0; }
+    .cram-body b { color:var(--navy); }
+    .cram-body code { padding:2px 5px; border-radius:5px; background:#eef2f8; color:#17365f; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .cram-plan { display:flex; flex-wrap:wrap; gap:8px; margin-top:13px; padding:13px 15px; border:1px solid #cbdafd; border-radius:12px; background:#f3f7ff; color:#445b7b; font-size:12px; line-height:1.6; }
+    .cram-plan b { color:var(--navy); }
+    .instant-feedback { margin-top:18px; padding:16px; border:1px solid #cbdafd; border-radius:14px; background:#f7faff; color:#465a78; font-size:12px; line-height:1.6; }
+    .instant-feedback.is-correct { border-color:#b7e1ca; background:#f0fbf5; }
+    .instant-feedback.is-wrong { border-color:#f0c6ce; background:#fff6f7; }
+    .instant-feedback h3 { margin:0 0 7px; color:var(--navy); font-size:15px; }
+    .instant-feedback p { margin:6px 0; }
+    .instant-options { display:grid; gap:7px; margin-top:10px; }
+    .instant-option, .why-option { padding:10px 11px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+    .instant-option.good, .why-option.good { border-color:#b7e1ca; background:#f2fbf6; }
+    .instant-option.bad, .why-option.bad { border-color:#f0c6ce; background:#fff8f8; }
+    .instant-option strong, .why-option strong { display:block; margin-bottom:4px; color:var(--navy); }
+    .timer.timer-urgent { color:#b4233c; font-weight:900; }
+    .revision-focus { padding:14px; border:1px solid #cbdafd; border-radius:12px; background:#f4f8ff; color:#425573; font-size:12px; line-height:1.6; }
+    .revision-focus strong { color:var(--navy); }
+    .review-body .option-rationales { display:grid; gap:8px; margin:11px 0; }
+    .review-body .why-option p { margin:0; }
+    .review-body .why-option.correct-choice { border-color:#a8d9c0; background:#f0fbf5; }
+    .review-body .why-option.wrong-choice { background:#fff; }
+    .review-status { display:inline-block; margin-left:5px; padding:2px 6px; border-radius:5px; background:#edf1f7; font-size:10px; font-weight:900; }
+    .review-status.right { background:var(--green-bg); color:var(--green); }
+    .review-status.wrong { background:var(--red-bg); color:var(--red); }
+    .review-status.skipped { background:#fff7e5; color:#946200; }
+    .question-note { margin:10px 0 0; color:#77859a; font-size:11px; }
+    .empty-topic { padding:14px; border-radius:12px; background:#f6f8fb; color:#52627a; font-size:12px; line-height:1.6; }
+    @media (max-width:620px) {
+      .setup-options, .cram-grid { grid-template-columns:1fr; }
+      .revision-head { display:block; }
+      .revision-badge { display:inline-flex; margin:0 0 12px; }
+    }
+
+    @media (max-width: 900px) {
+      .section-overview { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .quiz-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .section-nav { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 18px, 1180px); margin-top: 12px; }
+      .masthead { margin: 0 4px 12px; }
+      .brand img { width: 36px; height: 36px; }
+      .hero { border-radius: 20px; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-row .btn { width: 100%; }
+      .section-overview { grid-template-columns: 1fr 1fr; }
+      .overview-card:last-child { grid-column: 1 / -1; }
+      .section-nav { grid-template-columns: 1fr; }
+      .quiz-topbar .mobile-progress { display: block; }
+      .quiz-topbar .btn { min-height: 38px; padding: 8px 10px; font-size: 11px; }
+      .action-row { align-items: stretch; }
+      .action-left, .action-right { width: 100%; }
+      .action-left .btn, .action-right .btn { flex: 1 1 auto; }
+      .finish-strip { align-items: stretch; flex-direction: column; }
+      .finish-strip .btn { width: 100%; }
+      .result-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .results-grid { grid-template-columns: 1fr; }
+      .result-head { align-items: flex-start; }
+      .score-circle { width: 92px; height: 92px; flex-basis: 92px; }
+      .score-circle strong { font-size: 25px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .shell { width: 100%; margin: 0; }
+      .masthead, .hero, #startPanel, #quizLayout, .result-actions, .footer-note { display: none !important; }
+      #results { display: block !important; }
+      .result-hero, .panel { box-shadow: none; break-inside: avoid; }
+      .review-card { break-before: page; }
+      details.review-item { break-inside: avoid; }
+      details.review-item > .review-body { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="masthead">
+      <div class="brand">
+        <img src="campus%20bonding.png" alt="Campus Bonding logo" width="42" height="42">
+        <div>Campus Bonding<small>CSDA · AICS · IIT Patna community</small></div>
+      </div>
+      <a class="back-link" href="index.html">← Back to Campus Bonding</a>
+    </div>
+
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">BO CDA 205 · End-semester preparation</p>
+        <h1>Machine Learning<br><span>Techniques.</span></h1>
+        <p class="hero-copy">A syllabus-led learning and exam-simulation workspace: attempt 50 carefully explained MCQs, identify exact gaps, and turn every mistake into a focused revision task.</p>
+        <div class="hero-tags">
+          <span>50 syllabus-mapped MCQs</span><span>5 sections · 10 each</span><span>Every option explained</span><span>Adaptive mistake retry</span><span>Mobile friendly</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="notice" role="note">
+      <div class="notice-icon" aria-hidden="true">ℹ️</div>
+      <div><strong>Course and faculty context:</strong> IIT Patna's Autumn 2026 timetable lists Dr. Rohit Ahuja for <b>CDA/ACS 205 – Machine Learning Techniques</b>. Thapar's official CSE faculty directory lists Dr. Rohit Ahuja at its Patiala campus, with a listed specialization in access-control solutions for cloud computing. See the <a href="https://cet.iitp.ac.in/index.php/academics/time-table?catid=2&amp;id=59&amp;view=article" target="_blank" rel="noopener noreferrer">IIT Patna timetable</a> and <a href="https://csed.thapar.edu/faculty" target="_blank" rel="noopener noreferrer">Thapar CSE faculty directory</a>. This independent student resource is built from the uploaded BO CDA 205 syllabus and supplied study materials; it is <b>not</b> an official paper, question bank, or representation of the instructor's private exam pattern.</div>
+    </div>
+
+    <section id="startPanel" class="panel start-panel">
+      <p class="section-kicker">Before you begin</p>
+      <h2>Set up your attempt</h2>
+      <p class="subcopy">Enter your name, choose how you want to practise, and start. Learning Mode explains the selected option immediately; Exam Simulation hides all answers until submission. Both modes generate a detailed diagnostic report.</p>
+      <div class="section-overview" aria-label="Quiz sections">
+        <div class="overview-card"><span class="n">01 · Q1–10</span><strong>Supervised classification</strong><small>Decision trees, k-NN, Bayes, LDA, SVM</small></div>
+        <div class="overview-card"><span class="n">02 · Q11–20</span><strong>Feature selection & reduction</strong><small>Filter, wrapper, stepwise, PCA, LDA</small></div>
+        <div class="overview-card"><span class="n">03 · Q21–30</span><strong>Unsupervised learning</strong><small>K-means, medoids, hierarchy, DBSCAN, EM</small></div>
+        <div class="overview-card"><span class="n">04 · Q31–40</span><strong>Graphical models</strong><small>HMM, CRF, MEMM, inference</small></div>
+        <div class="overview-card"><span class="n">05 · Q41–50</span><strong>Advanced learning paradigms</strong><small>Semi-supervised, active learning, topic LDA</small></div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="studentName">Student name</label>
+          <input id="studentName" type="text" maxlength="70" autocomplete="name" placeholder="Enter your full name" required>
+        </div>
+        <button id="startBtn" class="btn btn-primary" type="button">Start preparation <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="setup-options">
+        <div><label for="studyMode">Attempt mode</label><select id="studyMode"><option value="learn">Learning Mode — instant teaching feedback</option><option value="exam">Exam Simulation — explanations after submission</option></select></div>
+        <div><label for="timeLimit">Practice timer</label><select id="timeLimit"><option value="0">Untimed — learn at your pace</option><option value="1800">30 minutes — rapid drill</option><option value="2700">45 minutes — focused attempt</option><option value="3600">60 minutes — full mock</option></select></div>
+      </div>
+      <p class="privacy-line">The timer is a configurable practice tool, not a claim about the official end-semester exam duration. No negative marking is applied in this practice quiz.</p>
+      <p class="privacy-line">Your attempt is saved only in this browser using local storage. No name, answers, or marks are sent to a server. Use the share buttons after submission to send your result yourself.</p>
+
+    <section id="revisionDesk" class="panel revision-desk">
+      <div class="revision-head"><div><p class="section-kicker">Last-day revision desk</p><h2>Revise the ideas that unlock marks</h2><p class="subcopy">Use this as a fast retrieval-practice sheet before the test. Open a topic, cover the explanation, and try to recall the rule or formula aloud.</p></div><span class="revision-badge">24-HOUR FOCUS</span></div>
+      <div class="cram-grid">
+        <details class="cram-card" open><summary>01 · Supervised learning</summary><div class="cram-body">
+          <p><b>Decision trees:</b> Entropy measures class uncertainty: <code>H(S) = −Σ pᵢ log₂ pᵢ</code>. Information gain is <code>H(parent) − weighted H(children)</code>. Gini is <code>1 − Σ pᵢ²</code>. ID3 is a greedy top-down split search.</p>
+          <p><b>k-NN:</b> small <code>k</code> → flexible boundary, usually lower bias and higher variance; large <code>k</code> → smoother boundary, usually higher bias and lower variance. Scale features before distance calculations when units differ.</p>
+          <p><b>Naive Bayes:</b> apply Bayes' rule with conditional independence given the class. Additive/Laplace smoothing prevents zero-frequency likelihoods.</p>
+          <p><b>Classification LDA:</b> Gaussian class-conditionals + shared covariance → linear decision boundary. <b>SVM:</b> margin is controlled by support vectors; larger <code>C</code> penalizes violations more; kernels compute implicit feature-space inner products.</p>
+        </div></details>
+        <details class="cram-card"><summary>02 · Feature selection, PCA and Fisher LDA</summary><div class="cram-body">
+          <p><b>Filter:</b> statistical feature scores before fitting the chosen learner. <b>Wrapper:</b> train/validate a learner on candidate subsets. <b>Forward:</b> start empty and add. <b>Backward:</b> start full and remove.</p>
+          <p><b>Leakage trap:</b> fit scaling and feature selection only on training data; during cross-validation, repeat those steps inside each training fold.</p>
+          <p><b>PCA:</b> unsupervised; first component is the covariance eigenvector with the largest eigenvalue; explained-variance ratio = selected eigenvalues / total eigenvalues.</p>
+          <p><b>Fisher LDA:</b> supervised; separate class means while keeping within-class scatter small. Maximum number of non-zero discriminant directions is <code>C − 1</code> for <code>C</code> classes. Do not confuse this with topic-modelling LDA.</p>
+        </div></details>
+        <details class="cram-card"><summary>03 · Clustering and EM</summary><div class="cram-body">
+          <p><b>K-means:</b> minimize within-cluster sum of squared distances to centroids (WCSS); alternate nearest-centroid assignment and mean update. It converges, but not necessarily to the global optimum.</p>
+          <p><b>K-medoids:</b> each representative is an actual observation minimizing within-cluster dissimilarity. <b>Hierarchical:</b> agglomerative = singletons merge (bottom-up); divisive = one cluster splits (top-down). Single/complete/average linkage = minimum/maximum/mean cross-cluster pairwise distance.</p>
+          <p><b>DBSCAN:</b> core point has at least <code>MinPts</code> observations in its ε-neighbourhood (commonly counting itself); border points are density-reachable from a core but not themselves core; noise is not assigned to a cluster.</p>
+          <p><b>Validation:</b> higher silhouette is generally better; lower Davies–Bouldin is generally better. <b>EM:</b> E-step computes latent-component responsibilities; M-step updates parameters to maximize expected complete-data log likelihood.</p>
+        </div></details>
+        <details class="cram-card"><summary>04 · HMM, CRF and MEMM</summary><div class="cram-body">
+          <p><b>HMM:</b> initial-state × emission × repeated transition/emission factors. Hidden states follow a first-order Markov chain; observations are conditionally independent given their corresponding states.</p>
+          <p><b>Forward:</b> sums over hidden paths to compute sequence likelihood. <b>Viterbi:</b> maximizes to find the most probable complete state path. <b>Baum–Welch:</b> EM for learning HMM parameters from latent states.</p>
+          <p><b>CRF:</b> discriminative conditional model <code>p(y | x)</code>, globally normalized over possible label sequences for a fixed input. <b>MEMM:</b> locally normalized conditionals; susceptible to label bias. The CRF partition function <code>Z(x)</code> sums all unnormalized sequence scores.</p>
+        </div></details>
+        <details class="cram-card"><summary>05 · Semi-supervised, active learning and topic LDA</summary><div class="cram-body">
+          <p><b>Semi-supervised:</b> combine a labelled set with unlabelled observations. Under the cluster assumption, points in the same high-density cluster are expected to share labels. <b>Self-training:</b> add high-confidence pseudo-labels iteratively.</p>
+          <p><b>Active learning:</b> the learner chooses unlabelled examples for an oracle/annotator. Uncertainty sampling queries high-entropy or low-confidence cases; query-by-committee queries disagreement.</p>
+          <p><b>Topic-modelling LDA:</b> each document has a topic mixture; each topic has a word distribution. For each token: choose a topic, then choose a word from that topic. Smaller symmetric document-topic <code>α</code> tends to favour fewer dominant topics per document. Lower held-out perplexity means better predictive fit under the same protocol, not guaranteed interpretability.</p>
+        </div></details>
+      </div>
+      <div class="cram-plan"><b>A practical final-day sequence:</b><span>1) Attempt once without notes · 2) Fix the three weakest topics from the diagnostic · 3) Re-attempt only missed questions · 4) Finish with formula recall and the HMM/CRF/MEMM and PCA/LDA contrasts.</span></div>
+    </section>
+
+      <div id="resumeBox" class="resume-box">
+        <p id="resumeText">An unfinished attempt was found in this browser.</p>
+        <div class="resume-actions">
+          <button id="resumeBtn" class="btn btn-soft" type="button">Resume saved attempt</button>
+          <button id="discardBtn" class="btn btn-secondary" type="button">Discard and start fresh</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quizLayout" class="quiz-layout" aria-label="Quiz workspace">
+      <aside class="panel sidebar">
+        <div class="student-mini">
+          <div><strong id="miniName">Student</strong><small id="miniStatus">In progress</small></div>
+          <div class="timer" id="timer">00:00</div>
+        </div>
+        <div class="progress-meta"><span>Completion</span><span id="progressText">0 / 50 answered</span></div>
+        <div class="progress-track" aria-label="Quiz completion"><div id="progressFill" class="progress-fill"></div></div>
+        <p class="side-heading">Jump to section</p>
+        <div id="sectionNav" class="section-nav"></div>
+        <p class="side-heading">Question navigator</p>
+        <div id="questionGrid" class="question-grid" aria-label="Question numbers"></div>
+        <div class="legend"><span><i class="dot done"></i> Answered</span><span><i class="dot flag"></i> Flagged</span><span><i class="dot"></i> Not answered</span></div>
+        <p class="privacy-line">Flagged questions are reminders for your review; they do not change your score.</p>
+      </aside>
+
+      <main class="main-quiz">
+        <div class="quiz-topbar">
+          <div class="mobile-progress" id="mobileProgress">Question 1 of 50</div>
+          <button id="topFinishBtn" class="btn btn-secondary" type="button">Submit quiz</button>
+        </div>
+        <article class="panel question-card" aria-live="polite">
+          <div class="question-meta">
+            <span id="sectionPill" class="pill">SECTION 1</span>
+            <span id="topicPill" class="pill neutral">Topic</span>
+            <span id="flagPill" class="pill flag-pill hidden">Flagged for review</span>
+          </div>
+          <h2 id="questionTitle" class="question-title">Loading question…</h2>
+          <div id="options" class="options"></div>
+          <div id="instantFeedback" class="instant-feedback hidden" aria-live="polite"></div>
+          <div class="action-row">
+            <div class="action-left">
+              <button id="prevBtn" class="btn btn-secondary" type="button">← Previous</button>
+              <button id="clearBtn" class="btn btn-danger" type="button">Clear response</button>
+              <button id="flagBtn" class="btn btn-soft" type="button">⚑ Flag question</button>
+            </div>
+            <div class="action-right">
+              <button id="nextBtn" class="btn btn-primary" type="button">Next question →</button>
+            </div>
+          </div>
+          <p class="bottom-hint" id="modeHint">Your selection is saved automatically in this browser. In Learning Mode, every option is explained immediately; Exam Simulation keeps feedback hidden until submission.</p>
+        </article>
+        <div class="panel finish-strip">
+          <p><strong id="answeredFooter">0 of 50 answered.</strong> You can submit with unanswered questions; they will count as zero.</p>
+          <button id="finishBtn" class="btn btn-primary" type="button">Finish and see my result</button>
+        </div>
+      </main>
+    </section>
+
+    <section id="results" class="results" aria-live="polite">
+      <div class="result-hero">
+        <p class="eyebrow">Attempt completed · CDA 205</p>
+        <div class="result-head">
+          <div><h2 id="resultTitle">Your result</h2><p id="resultSub">50-question practice assessment</p></div>
+          <div class="score-circle"><strong id="scorePercent">0%</strong><small>Score</small></div>
+        </div>
+        <div class="result-stats">
+          <div class="stat"><strong id="scoreRaw">0 / 50</strong><small>Marks</small></div>
+          <div class="stat"><strong id="correctCount">0</strong><small>Correct</small></div>
+          <div class="stat"><strong id="wrongCount">0</strong><small>Incorrect</small></div>
+          <div class="stat"><strong id="skipCount">0</strong><small>Unanswered</small></div>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <section class="panel result-card">
+          <h3>Section-wise performance</h3>
+          <div id="sectionResults"></div>
+        </section>
+        <section class="panel result-card">
+          <h3>Your error-based revision map</h3>
+          <div id="revisionPlan" class="weak-list"></div>
+        </section>
+      </div>
+
+      <section class="panel result-card" style="margin-top:16px;">
+        <h3>Share your marks</h3>
+        <p class="review-intro">Your result is not uploaded automatically. Copy it, share it through your device, or send it to a WhatsApp group yourself.</p>
+        <div class="result-actions">
+          <button id="shareBtn" class="btn btn-primary" type="button">Share result</button>
+          <button id="whatsappBtn" class="btn btn-soft" type="button">Share on WhatsApp</button>
+          <button id="copyBtn" class="btn btn-secondary" type="button">Copy result text</button>
+          <button id="printBtn" class="btn btn-secondary" type="button">Print / Save PDF</button>
+          <button id="retryMissedBtn" class="btn btn-soft" type="button">Retry missed questions only</button>
+          <button id="mistakeCsvBtn" class="btn btn-secondary" type="button">Download mistake log</button>
+          <button id="newAttemptBtn" class="btn btn-danger" type="button">Start a new 50-question attempt</button>
+        </div>
+      </section>
+
+      <section class="panel review-card">
+        <h3>Answer review and explanations</h3>
+        <p class="review-intro">Every option is explained below: why the correct choice is true and why each distractor is wrong. Wrong and skipped answers also show the exact concept and reading pointer to revise. Open a question to inspect it.</p>
+        <div id="answerReview"></div>
+      </section>
+    </section>
+
+    <p class="footer-note">Campus Bonding · Independent student practice resource. Syllabus coverage is based on the uploaded BO CDA 205 course description and supplied resources. Faculty/course reference: IIT Patna Autumn 2026 timetable and Thapar CSE faculty directory. This page runs entirely in the browser; names, answers and marks are not collected by a central server.</p>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const SECTIONS = [
+    { id: 1, title: 'Supervised classification', short: 'Supervised methods', start: 0, end: 10 },
+    { id: 2, title: 'Feature selection & reduction', short: 'Feature selection', start: 10, end: 20 },
+    { id: 3, title: 'Unsupervised learning', short: 'Clustering', start: 20, end: 30 },
+    { id: 4, title: 'Graphical models', short: 'Graphical models', start: 30, end: 40 },
+    { id: 5, title: 'Semi-supervised, active learning & topic models', short: 'Advanced paradigms', start: 40, end: 50 }
+  ];
+
+  const QUESTIONS = [
+    // SECTION 1 — SUPERVISED CLASSIFICATION (1–10)
+    {
+      id: 1, section: 1, topic: 'Decision-tree split criteria',
+      prompt: 'At a node in an ID3-style decision tree, four candidate attributes are evaluated. Which attribute should be selected for the split?',
+      choices: ['The attribute with the largest weighted entropy after splitting', 'The attribute with the largest information gain', 'The attribute with the largest number of distinct values in every case', 'The attribute with the smallest number of training examples'],
+      answer: 1,
+      whyOptions: ["Not correct: the weighted entropy after splitting is the impurity that remains in the child nodes. ID3 wants this value to be small, not large. With the parent fixed, lower weighted child entropy means higher information gain.", "Correct: information gain is the parent entropy minus the weighted child entropy. ID3 is a greedy procedure and chooses the attribute with the greatest reduction in entropy at the current node.", "Not correct: an attribute with many distinct values is not automatically the best classifier. It may create many small branches and can overfit; ID3 compares information gain rather than simply counting distinct values.", "Not correct: the number of training examples is not the attribute-selection criterion. The split is judged by how much it reduces class uncertainty, accounting for the sizes and impurity of the resulting child nodes."],
+      explanation: 'Information gain is the expected reduction in entropy: Gain(S, A) = H(S) − Σᵥ (|Sᵥ|/|S|)H(Sᵥ). ID3 greedily selects the attribute with the largest gain at the current node.',
+      revision: { title: 'Decision trees: entropy and information gain', action: 'Rework entropy of a parent node, weighted child entropy, and information gain. Practise choosing the split with the largest reduction in impurity.', reading: 'PW ML handbook, Decision Tree section (pages 1.59–1.68); Mitchell, Chapter 3.' }
+    },
+    {
+      id: 2, section: 1, topic: 'Decision-tree impurity',
+      prompt: 'A binary classification node contains 70% positive and 30% negative examples. What is its Gini impurity?',
+      choices: ['0.21', '0.30', '0.42', '0.70'],
+      answer: 2,
+      whyOptions: ["Not correct: 0.21 is the product 0.7 × 0.3, not the Gini formula. Gini uses one minus the sum of squared class proportions.", "Not correct: 0.30 is the proportion of the negative class. It is not the node impurity; both class proportions must be squared and combined.", "Correct: Gini = 1 − (0.7² + 0.3²) = 1 − (0.49 + 0.09) = 0.42.", "Not correct: 0.70 is the majority-class proportion. A pure node with all observations in one class has Gini 0, not 0.70."],
+      explanation: 'Gini = 1 − Σₖ pₖ² = 1 − (0.7² + 0.3²) = 1 − (0.49 + 0.09) = 0.42. A pure node has Gini impurity 0.',
+      revision: { title: 'Decision trees: Gini impurity', action: 'Practise Gini calculations for binary and multiclass nodes. Compare parent impurity with the weighted impurity of candidate child nodes.', reading: 'PW ML handbook, Decision Tree section (pages 1.59–1.68).' }
+    },
+    {
+      id: 3, section: 1, topic: "k-NN: neighbourhood size and bias–variance",
+      prompt: 'A 1-nearest-neighbour classifier produces a highly irregular decision boundary. Compared with a larger k, this commonly indicates:',
+      choices: ['Higher bias and lower variance', 'Lower bias and higher variance', 'Both bias and variance must be zero', 'The model has become a generative classifier'],
+      answer: 1,
+      whyOptions: ["Not correct: a very small k makes the classifier sensitive to individual observations, which usually reduces bias but increases variance. This option reverses that relationship.", "Correct: with k = 1, one nearby training point can determine the class, producing a flexible and irregular boundary. This commonly means low bias and high variance.", "Not correct: choosing k = 1 does not eliminate estimation error. Noise, finite data, overlapping classes and sampling variation can still cause mistakes.", "Not correct: k-NN is a non-parametric, instance-based discriminative classifier in this setting. It does not become generative simply because k is small."],
+      explanation: 'A very small neighbourhood lets individual training points strongly affect predictions. This often creates a flexible boundary with low bias but high variance. Increasing k generally smooths the boundary.',
+      revision: { title: 'k-NN: the role of k', action: 'Compare k = 1 with larger neighbourhood sizes. Draw how the decision boundary changes and relate flexibility to the bias–variance trade-off.', reading: 'PW ML handbook, K-NN section (pages 1.52–1.58); Mitchell, Chapter 8.' }
+    },
+    {
+      id: 4, section: 1, topic: "k-NN: feature scaling and distance",
+      prompt: 'A k-NN dataset has one feature measured in rupees (values near 100,000) and another measured in years (values near 1–10). What is the best preprocessing step before Euclidean-distance calculations?',
+      choices: ['Standardize or otherwise scale the numeric features', 'Replace all distances with class labels', 'Multiply every feature by its original unit', 'Remove the feature with the smaller numerical range automatically'],
+      answer: 0,
+      whyOptions: ["Correct: Euclidean distance is sensitive to feature scale. Standardizing or otherwise scaling features prevents a large numerical unit such as rupees from dominating a feature measured in years solely because of its units.", "Not correct: distances are computed from feature values; replacing them with class labels would not perform meaningful metric preprocessing and may use the target improperly.", "Not correct: multiplying by the original unit does not make features comparable. It can increase scale imbalance instead of reducing it.", "Not correct: a smaller numerical range does not make a feature uninformative. Scale the features appropriately; remove a feature only for a justified modelling or data-quality reason."],
+      explanation: 'Without scaling, a feature with a much larger numerical range can dominate Euclidean distance. Standardization or an appropriate scaling method makes feature contributions more comparable.',
+      revision: { title: 'k-NN: distance and feature scaling', action: 'Review Euclidean distance and practise standardizing features before computing neighbours. Think about how units affect the distance metric.', reading: 'Mitchell, Chapter 8; Hastie, Tibshirani and Friedman, Chapter 13.' }
+    },
+    {
+      id: 5, section: 1, topic: "Naive Bayes: conditional independence",
+      prompt: 'The central simplifying assumption in the Naive Bayes classifier is that features are:',
+      choices: ['Marginally independent in the entire dataset', 'Conditionally independent given the class label', 'Always normally distributed', 'Independent of the class label'],
+      answer: 1,
+      whyOptions: ["Not correct: Naive Bayes does not require features to be independent after marginalizing over the class. Features can be associated overall because they share the same class label.", "Correct: the model assumes conditional independence of features given the class, allowing p(x₁,…,x_d | y) to be written as the product of p(xⱼ | y).", "Not correct: Gaussian feature distributions are used by Gaussian Naive Bayes, but they are not the central assumption shared by every Naive Bayes variant. The defining simplification is conditional independence given the class.", "Not correct: features must still provide information about the class for the classifier to be useful. Independence from the class would make them uninformative for classification."],
+      explanation: 'Naive Bayes factorizes the class-conditional likelihood as p(x₁,…,x_d | y) = Πⱼ p(xⱼ | y). The independence assumption is conditional on the class, not unconditional.',
+      revision: { title: 'Naive Bayes: conditional independence', action: 'Write Bayes’ rule for classification and expand the class-conditional likelihood as a product of feature likelihoods. Distinguish conditional from marginal independence.', reading: 'PW ML handbook, Naïve Bayes section (pages 1.79–1.83); Hastie et al., Chapter 4.' }
+    },
+    {
+      id: 6, section: 1, topic: "Naive Bayes: Laplace smoothing",
+      prompt: 'In a categorical Naive Bayes model, an unseen feature value would make an estimated class-conditional probability zero. Which technique is commonly used to avoid this?',
+      choices: ['Increasing the number of classes', 'Laplace/additive smoothing', 'Removing the class prior', 'Replacing every conditional probability by 1'],
+      answer: 1,
+      whyOptions: ["Not correct: adding more classes does not repair a zero likelihood for an unseen category within a class. It changes the classification problem rather than smoothing the estimate.", "Correct: Laplace/additive smoothing adds pseudo-counts to category counts before normalization, preventing an unseen category from receiving an exact zero estimated probability.", "Not correct: the class prior is part of Bayes' rule and should not be removed as a generic fix for a zero conditional likelihood. Smoothing addresses the zero-count estimate.", "Not correct: replacing every conditional probability by 1 destroys the estimated probability model and its distinctions between categories. Smoothing adds a small count; it does not set all probabilities to one."],
+      explanation: 'Additive (Laplace) smoothing adds a small pseudo-count to category counts before normalization. It prevents a zero estimated likelihood from forcing the entire Naive Bayes product to zero.',
+      revision: { title: 'Naive Bayes: probability estimation and smoothing', action: 'Practise estimating categorical likelihoods with and without additive smoothing. Check how a zero likelihood affects the posterior.', reading: 'PW ML handbook, Naïve Bayes section (pages 1.79–1.83).' }
+    },
+    {
+      id: 7, section: 1, topic: "Classification LDA: shared covariance",
+      prompt: 'For Gaussian class-conditional distributions, Linear Discriminant Analysis (classification) assumes a common covariance matrix across classes. This leads to:',
+      choices: ['A quadratic decision boundary in every case', 'A linear decision boundary', 'A decision boundary that ignores class priors', 'An unsupervised clustering model'],
+      answer: 1,
+      whyOptions: ["Not correct: a quadratic boundary is associated with Gaussian discriminant analysis when class covariance matrices may differ (QDA). A shared covariance in LDA causes the quadratic terms to cancel.", "Correct: when all Gaussian classes share one covariance matrix, the quadratic terms in the log-posterior comparison cancel, leaving a linear function of x and hence linear decision boundaries.", "Not correct: class priors still contribute to posterior probabilities and the discriminant intercept. Shared covariance does not mean the model ignores prior class probabilities.", "Not correct: this version of LDA is supervised classification because it uses class labels and class-conditional distributions. It is not an unsupervised clustering method."],
+      explanation: 'With Gaussian class-conditional densities and a shared covariance matrix, the quadratic terms cancel in the log-posterior comparison. The resulting discriminant is linear in the input x.',
+      revision: { title: 'Linear Discriminant Analysis (classification)', action: 'Review the Gaussian class-conditional model, shared covariance assumption, class priors, and why the resulting log-posterior comparison is linear in x.', reading: 'PW ML handbook, Linear Discriminant Analysis (pages 1.103–1.108); Hastie et al., Chapter 4.' }
+    },
+    {
+      id: 8, section: 1, topic: "SVM: margin and support vectors",
+      prompt: 'In a maximum-margin support vector classifier, which training observations determine the position of the separating hyperplane and its margin?',
+      choices: ['Only observations farthest from the hyperplane', 'The support vectors closest to the decision boundary', 'All observations with identical influence', 'Only correctly classified observations outside the margin'],
+      answer: 1,
+      whyOptions: ["Not correct: observations far from the boundary generally do not constrain the maximum-margin solution. The points near the margin are the critical observations.", "Correct: support vectors are the training observations that lie on or inside the margin (depending on the soft-margin case) and determine the fitted separating boundary and margin.", "Not correct: observations do not all have identical influence. The support vectors are the points that determine the solution; distant non-support observations usually do not affect it.", "Not correct: in a soft-margin SVM, observations inside the margin or even misclassified points can be support vectors. They are not restricted to correctly classified points outside the margin."],
+      explanation: 'Support vectors are the observations that constrain the margin and the separating hyperplane. Points well away from the margin generally do not determine the fitted boundary in the same way.',
+      revision: { title: 'SVM: margin and support vectors', action: 'Draw a separating hyperplane, mark the margin boundaries, and identify the closest points. Review the geometric meaning of support vectors.', reading: 'PW ML handbook, SVM section (pages 1.88–1.103); Hastie et al., Chapter 12.' }
+    },
+    {
+      id: 9, section: 1, topic: "SVM: soft-margin parameter C",
+      prompt: 'In a soft-margin SVM objective, what is the main effect of increasing the penalty parameter C?',
+      choices: ['Margin violations become more expensive, so the fit is less tolerant of training errors', 'Margin violations become free', 'The kernel is automatically changed to a linear kernel', 'All support vectors are removed'],
+      answer: 0,
+      whyOptions: ["Correct: C weights the slack/margin-violation penalty. Increasing C makes violations more costly, generally encouraging a closer fit to training observations and potentially a narrower margin.", "Not correct: a larger C does not make violations free; it increases their penalty. A small C is more tolerant of violations.", "Not correct: C controls the trade-off between margin size and violations. It does not select or replace the kernel function.", "Not correct: support vectors are determined by the data and optimization solution. Increasing C does not remove all support vectors; it changes the penalty applied to violations."],
+      explanation: 'C controls the penalty on slack variables (margin violations). A larger C places greater cost on violations and tends to fit the training data more strictly; the appropriate value is selected using validation.',
+      revision: { title: 'SVM: soft margin and C', action: 'Study the soft-margin objective ½||w||² + CΣξᵢ. Explain the trade-off between margin size and training violations, and practise comparing small and large C.', reading: 'PW ML handbook, SVM section (pages 1.88–1.103); Hastie et al., Chapter 12.' }
+    },
+    {
+      id: 10, section: 1, topic: "SVM: kernel trick",
+      prompt: 'What does the kernel trick allow an SVM to do?',
+      choices: ['Compute inner products in an implicit feature space without explicitly constructing the mapped vectors', 'Avoid using any similarity function', 'Guarantee zero test error for every dataset', 'Replace the optimization problem with k-means'],
+      answer: 0,
+      whyOptions: ["Correct: a kernel computes inner products K(x,z) = φ(x)ᵀφ(z) in an implicit feature space. This can let an SVM learn nonlinear boundaries without explicitly constructing the high-dimensional mapped vectors.", "Not correct: the kernel itself is an inner-product/similarity function in feature space. The trick avoids explicitly computing the feature map, not the use of a kernel.", "Not correct: a kernel can make a nonlinear boundary representable, but it cannot guarantee perfect generalization or zero test error on arbitrary datasets.", "Not correct: the kernel trick is part of kernel-based SVM optimization. It does not replace the classifier with the unsupervised K-means algorithm."],
+      explanation: 'A kernel evaluates an inner product K(x,z) = φ(x)ᵀφ(z) in a feature space without explicitly computing φ(x) and φ(z). This can enable nonlinear decision boundaries in the original input space.',
+      revision: { title: 'SVM: kernels and the kernel trick', action: 'Review feature maps, inner products, and common kernel functions. Be able to explain why an implicit high-dimensional representation can create nonlinear boundaries.', reading: 'PW ML handbook, SVM section (pages 1.88–1.103); Bishop, kernel methods chapters.' }
+    },
+
+    // SECTION 2 — FEATURE SELECTION AND DIMENSION REDUCTION (11–20)
+    {
+      id: 11, section: 2, topic: "Filter-based feature selection",
+      prompt: 'Which statement best describes a filter-based feature-selection method?',
+      choices: ['It evaluates feature subsets by repeatedly training the final predictive model', 'It ranks or selects features using a statistical score independent of the learning algorithm', 'It can only be used after fitting a neural network', 'It always searches every possible feature subset'],
+      answer: 1,
+      whyOptions: ["Not correct: repeatedly training the predictive model to compare subsets is the defining behaviour of a wrapper method, not a filter method.", "Correct: filter methods score features with statistical criteria such as correlation or association measures before the final learner is fitted; the score is not tied to one particular learning algorithm.", "Not correct: filter selection is not restricted to neural networks. It can be used before many different supervised learning algorithms.", "Not correct: evaluating every possible subset is exhaustive search, a wrapper-style search strategy. A filter method commonly ranks features using a statistic and is much cheaper."],
+      explanation: 'Filter methods use data-based statistics such as correlation or association scores before fitting the chosen model. They are generally less computationally demanding than wrapper searches.',
+      revision: { title: 'Feature selection: filter versus wrapper', action: 'Make a comparison table covering what each method evaluates, whether it trains a predictive model, computational cost, and dependence on the learner.', reading: 'PW ML handbook, feature-selection notes around page 1.73; CDA 205 course description.' }
+    },
+    {
+      id: 12, section: 2, topic: "Wrapper-based feature selection",
+      prompt: 'A feature-selection procedure repeatedly trains a classifier on candidate subsets and chooses the subset with the best cross-validated score. This is a:',
+      choices: ['Filter method', 'Wrapper method', 'Unsupervised projection', 'Distance normalization method'],
+      answer: 1,
+      whyOptions: ["Not correct: a filter method scores features independently of repeatedly fitting the final classifier. Cross-validated classifier performance on candidate subsets is characteristic of a wrapper.", "Correct: this is a wrapper because each candidate subset is evaluated by training and validating the classifier. The chosen subset is therefore dependent on the learner and evaluation procedure.", "Not correct: an unsupervised projection such as PCA transforms variables into new components; it does not select original feature subsets by classifier validation score.", "Not correct: distance normalization changes feature scales or a metric. It does not describe model-based subset evaluation."],
+      explanation: 'Wrapper methods use the performance of a particular learning algorithm to evaluate feature subsets. They can capture interactions with that learner but usually require more computation.',
+      revision: { title: 'Wrapper feature selection', action: 'Trace how a candidate subset is scored by training and validating a model. Compare this with a filter score computed without fitting the final learner.', reading: 'PW ML handbook, feature-selection notes around page 1.73.' }
+    },
+    {
+      id: 13, section: 2, topic: "Forward feature selection",
+      prompt: 'What is the starting point of forward feature selection?',
+      choices: ['The full set of available features', 'An empty feature set', 'A random subset containing every second feature', 'A principal-component representation'],
+      answer: 1,
+      whyOptions: ["Not correct: starting with all candidate variables and removing them one by one describes backward elimination.", "Correct: forward selection starts with an empty set and iteratively adds the most useful remaining feature according to a chosen evaluation criterion.", "Not correct: selecting every second feature is an arbitrary initialization, not the defining forward-selection procedure.", "Not correct: PCA creates a transformed component representation. Forward selection chooses among the original candidate features."],
+      explanation: 'Forward selection starts with no selected features. At each step it adds the candidate feature that most improves the chosen evaluation criterion, stopping according to a predefined rule.',
+      revision: { title: 'Forward selection', action: 'Write the algorithm: initialize an empty set, evaluate adding each remaining feature, add the best one, and repeat until the stopping criterion is met.', reading: 'PW ML handbook, feature-selection notes around page 1.73; CDA 205 course description.' }
+    },
+    {
+      id: 14, section: 2, topic: "Backward feature elimination",
+      prompt: 'Which description correctly characterizes backward feature elimination?',
+      choices: ['Begin with no features and add one at a time', 'Begin with all candidate features and iteratively remove a least useful feature', 'Select features only by their variance, without labels', 'Transform all features into orthogonal components'],
+      answer: 1,
+      whyOptions: ["Not correct: this is forward selection, which starts empty and adds features. Backward elimination starts with the full feature set.", "Correct: backward elimination begins with all candidate predictors and repeatedly removes the least useful feature according to the chosen criterion until a stopping rule is met.", "Not correct: selecting by variance alone is a univariate filter idea, not the defining backward wrapper procedure described here.", "Not correct: transforming variables into orthogonal components is dimensionality reduction such as PCA, not feature elimination."],
+      explanation: 'Backward elimination starts with the full feature set. At each iteration it removes a feature according to a criterion and continues until the stopping condition is reached.',
+      revision: { title: 'Backward elimination', action: 'Practise the reverse sequence of forward selection: start with all features, score removal candidates, remove the least useful feature, and stop appropriately.', reading: 'PW ML handbook, feature-selection notes around page 1.73.' }
+    },
+    {
+      id: 15, section: 2, topic: "Feature selection: data leakage",
+      prompt: 'A student selects features using the entire dataset and only then performs train/test splitting. What is the main methodological problem?',
+      choices: ['The feature count must become zero', 'Information from the eventual test set can leak into feature selection', 'PCA becomes a supervised classifier', 'The training set is guaranteed to be too small'],
+      answer: 1,
+      whyOptions: ["Not correct: leakage does not force the feature count to zero. The problem is that information from observations intended for testing influenced feature selection.", "Correct: selecting features before the train/test split allows information from the eventual test set to influence the selected predictors. This contaminates the evaluation and can make test performance optimistic.", "Not correct: PCA remains an unsupervised transformation; selecting features before splitting does not change PCA into a supervised classifier.", "Not correct: the central flaw is data leakage, not an automatic reduction in training-set size. The correct procedure fits feature selection only on training data (inside each CV fold when cross-validating)."],
+      explanation: 'Feature selection has used information from observations that should remain unseen during model development. Selection must be performed inside each training fold (or on the training split only) before evaluating on held-out data.',
+      revision: { title: 'Feature selection and data leakage', action: 'Draw a proper validation pipeline. Put scaling, feature selection, and model fitting inside each training fold; keep validation/test observations out of those fitted steps.', reading: 'Hastie et al., Chapter 7 on model assessment and selection; course lab guidance in CDA 205.' }
+    },
+    {
+      id: 16, section: 2, topic: "PCA: maximum-variance objective",
+      prompt: 'Principal Component Analysis (PCA) chooses its first principal direction to:',
+      choices: ['Maximize the variance of the projected data', 'Maximize class-label separation using known labels', 'Minimize the number of training observations', 'Maximize the number of output classes'],
+      answer: 0,
+      whyOptions: ["Correct: PCA is unsupervised and chooses the first principal component as the direction with maximum variance in the centered data.", "Not correct: maximizing class-label separation is associated with supervised discriminant methods such as Fisher LDA. PCA does not use class labels in its standard form.", "Not correct: PCA transforms the feature space; it does not attempt to reduce the number of training observations.", "Not correct: PCA components are directions in feature space, not output classes. The number of classes is not the PCA objective."],
+      explanation: 'PCA is an unsupervised linear dimension-reduction method. Its first component is the direction of maximum variance in the centered data; subsequent components are orthogonal and capture as much remaining variance as possible.',
+      revision: { title: 'PCA: objective and components', action: 'Review centering, covariance, eigenvectors, eigenvalues, and the maximum-variance interpretation of principal components.', reading: 'PW ML handbook, PCA section (pages 1.109–1.113); Bishop, Chapter 12.' }
+    },
+    {
+      id: 17, section: 2, topic: "PCA: covariance eigenvectors",
+      prompt: 'For centered data with covariance matrix S, the direction of the first principal component is:',
+      choices: ['An eigenvector of S associated with its largest eigenvalue', 'An eigenvector associated with its smallest eigenvalue', 'Always the vector of class labels', 'Always the mean vector of the observations'],
+      answer: 0,
+      whyOptions: ["Correct: the first principal component is the eigenvector of the covariance matrix associated with its largest eigenvalue, because that direction has the greatest projected variance.", "Not correct: the smallest-eigenvalue direction has the least variance among covariance eigen-directions; it would not be the first principal component.", "Not correct: PCA does not require or use class labels. An eigenvector is a direction in feature space, not the vector of labels.", "Not correct: the sample mean is used for centering, but the first principal direction is an eigenvector of the centered covariance matrix, not generally the mean vector."],
+      explanation: 'The eigenvector corresponding to the largest covariance eigenvalue gives the direction with maximum projected variance. Its eigenvalue measures the variance captured along that direction.',
+      revision: { title: 'PCA: covariance eigenvectors', action: 'Work through a small symmetric covariance matrix: compute eigenvalues, order them, and identify the first principal direction.', reading: 'PW ML handbook, PCA section (pages 1.109–1.113); Bishop, Chapter 12.' }
+    },
+    {
+      id: 18, section: 2, topic: "PCA: explained variance",
+      prompt: 'A centered dataset has PCA eigenvalues 6, 3, and 1. What proportion of total variance is explained by the first principal component?',
+      choices: ['10%', '30%', '60%', '90%'],
+      answer: 2,
+      whyOptions: ["Not correct: 10% would be 1/10, the fraction contributed by the smallest eigenvalue, not the first component.", "Not correct: 30% is 3/(6+3+1), the fraction contributed by the second eigenvalue.", "Correct: total variance is the sum of eigenvalues, 6 + 3 + 1 = 10. The first component explains 6/10 = 0.60 = 60%.", "Not correct: 90% is the cumulative variance explained by the first two components (6 + 3)/10, not by the first component alone."],
+      explanation: 'The total variance is the sum of eigenvalues: 6 + 3 + 1 = 10. The first component explains 6/10 = 0.60, or 60%, of the total variance.',
+      revision: { title: 'PCA: explained-variance ratio', action: 'Practise calculating λⱼ / Σᵢλᵢ and cumulative explained variance. Use these values to justify how many components to retain.', reading: 'PW ML handbook, PCA section (pages 1.109–1.113).' }
+    },
+    {
+      id: 19, section: 2, topic: "Fisher LDA: between- and within-class scatter",
+      prompt: 'Unlike PCA, Fisher’s Linear Discriminant Analysis for classification uses class labels to seek projections that:',
+      choices: ['Maximize within-class scatter and minimize between-class scatter', 'Separate class means while keeping within-class scatter small', 'Maximize total variance without considering labels', 'Make every feature statistically independent'],
+      answer: 1,
+      whyOptions: ["Not correct: this reverses Fisher's objective. Fisher LDA seeks large separation between class means relative to within-class scatter, not the opposite.", "Correct: Fisher LDA uses labels and chooses projection directions that separate class means while keeping within-class variation small; this is commonly expressed through a between-class/within-class scatter criterion.", "Not correct: maximizing total variance without labels describes the central PCA objective, not Fisher's supervised discriminant objective.", "Not correct: Fisher LDA does not impose statistical independence among all features. It seeks a projection that discriminates among labelled classes."],
+      explanation: 'Fisher LDA seeks directions with large between-class separation relative to within-class variation. PCA, by contrast, maximizes total variance without using class labels.',
+      revision: { title: 'PCA versus Linear Discriminant Analysis', action: 'Compare the objectives: PCA maximizes total variance; Fisher LDA uses labels and maximizes between-class separation relative to within-class scatter.', reading: 'PW ML handbook, Linear Discriminant Analysis (pages 1.103–1.108) and PCA (pages 1.109–1.113).' }
+    },
+    {
+      id: 20, section: 2, topic: "Fisher LDA: discriminant dimension bound",
+      prompt: 'For a classification problem with C classes, what is the maximum number of non-zero Fisher discriminant directions in standard Linear Discriminant Analysis?',
+      choices: ['C', 'C − 1', '2C', 'The number of observations N'],
+      answer: 1,
+      whyOptions: ["Not correct: C directions would exceed the standard rank bound for between-class scatter. With C class means, the centred class-mean deviations span at most C − 1 dimensions.", "Correct: the between-class scatter matrix has rank at most C − 1, so standard Fisher LDA can provide at most C − 1 non-zero discriminant directions.", "Not correct: 2C is not the rank bound for Fisher's between-class scatter. The maximum is governed by the number of classes minus one.", "Not correct: the number of observations can constrain estimation, but it does not replace the C − 1 upper bound determined by the number of classes."],
+      explanation: 'The between-class scatter matrix has rank at most C − 1. Therefore, standard Fisher LDA can provide at most C − 1 discriminant directions, even if the original feature dimension is larger.',
+      revision: { title: 'Linear Discriminant Analysis: dimensionality limit', action: 'Review the rank of the between-class scatter matrix and why the number of discriminant directions is bounded by C − 1.', reading: 'PW ML handbook, Linear Discriminant Analysis (pages 1.103–1.108).' }
+    },
+
+    // SECTION 3 — UNSUPERVISED LEARNING AND CLUSTERING (21–30)
+    {
+      id: 21, section: 3, topic: "K-means: WCSS objective",
+      prompt: 'Which objective does standard K-means minimize?',
+      choices: ['The total within-cluster sum of squared distances to the cluster centroids', 'The total number of clusters', 'The number of labeled training examples', 'The maximum distance between any two observations in the dataset'],
+      answer: 0,
+      whyOptions: ["Correct: standard K-means minimizes the within-cluster sum of squared Euclidean distances from each assigned observation to its cluster centroid (WCSS).", "Not correct: K is chosen or specified; standard K-means does not minimize the number of clusters as its objective.", "Not correct: K-means is an unsupervised clustering algorithm and does not minimize a count of labelled examples.", "Not correct: minimizing the maximum pairwise dataset distance is not the standard K-means WCSS objective. It uses squared distances from points to their assigned centroids."],
+      explanation: 'K-means minimizes within-cluster sum of squares (WCSS): Σₖ Σᵢ∈Cₖ ||xᵢ − μₖ||², where μₖ is the mean vector (centroid) of cluster k.',
+      revision: { title: 'K-means: WCSS objective', action: 'Write the WCSS objective and practise calculating a centroid and the sum of squared distances for a small cluster.', reading: 'PW ML handbook, Clustering section (pages 1.126–1.139); Hastie et al., Chapter 14.' }
+    },
+    {
+      id: 22, section: 3, topic: "K-means: assignment, update and convergence",
+      prompt: 'Which statement about the standard K-means iteration is correct?',
+      choices: ['It alternates nearest-centroid assignment and centroid recomputation; convergence need not be to the global optimum', 'It always finds the global optimum regardless of initialization', 'It updates class labels using Bayes’ rule', 'It merges clusters until only one remains'],
+      answer: 0,
+      whyOptions: ["Correct: K-means alternates assigning each point to its nearest current centroid and recomputing each centroid as the mean of its assigned points. WCSS does not increase, but initialization can lead to a local solution rather than the global optimum.", "Not correct: the algorithm's convergence is not a guarantee of a global minimum. Different initializations can lead to different local solutions.", "Not correct: Bayes' rule belongs to probabilistic inference/classification, not the assignment-and-mean-update steps of standard K-means.", "Not correct: merging clusters describes an agglomerative hierarchical operation. K-means reassigns points among a fixed number K of clusters."],
+      explanation: 'K-means alternates assignment and mean-update steps. The WCSS does not increase across exact iterations, but initialization can lead to different local optima.',
+      revision: { title: 'K-means: algorithm and convergence', action: 'Trace assignment and centroid-update steps by hand. Review why the objective decreases but random initialization does not guarantee the global minimum.', reading: 'PW ML handbook, Clustering section (pages 1.126–1.139); Hastie et al., Chapter 14.' }
+    },
+    {
+      id: 23, section: 3, topic: 'K-medoids clustering',
+      prompt: 'What distinguishes a cluster medoid from a K-means centroid?',
+      choices: ['A medoid is an actual observation chosen to minimize total within-cluster dissimilarity', 'A medoid must be the coordinate-wise mean of the cluster', 'A medoid is always outside the dataset', 'A medoid can only be used with squared Euclidean distance'],
+      answer: 0,
+      whyOptions: ["Correct: a medoid is an actual data observation selected to minimize the sum of dissimilarities to other observations in its cluster. This permits arbitrary dissimilarities and can be more robust to outliers than a mean-based centroid.", "Not correct: a coordinate-wise or arithmetic mean is a centroid, not generally a medoid. A medoid must be one of the observed data points.", "Not correct: a medoid is selected from the observations in the cluster; it is not an external point.", "Not correct: K-medoids can use general dissimilarity measures. Restriction to squared Euclidean distance is characteristic of the standard K-means centroid update."],
+      explanation: 'A medoid is one of the observations in the cluster and is chosen to minimize the total dissimilarity to other observations in that cluster. This makes K-medoids compatible with more general dissimilarities and often less sensitive to extreme outliers than means.',
+      revision: { title: 'K-medoids versus K-means', action: 'Compare centroid and medoid definitions. Work through a small distance matrix and identify the observation with minimum total within-cluster dissimilarity.', reading: 'Hastie et al., Section 14.3.10; PW ML handbook, Clustering section (pages 1.126–1.139).' }
+    },
+    {
+      id: 24, section: 3, topic: "Hierarchical clustering: agglomerative strategy",
+      prompt: 'Agglomerative hierarchical clustering begins with:',
+      choices: ['All observations in one cluster, then repeatedly splits clusters', 'Each observation as its own cluster, then repeatedly merges clusters', 'A predefined set of labeled classes', 'A fitted Gaussian mixture with one component'],
+      answer: 1,
+      whyOptions: ["Not correct: starting with all data in one cluster and repeatedly splitting it is divisive (top-down) hierarchical clustering.", "Correct: agglomerative (bottom-up) clustering begins with each observation as a separate cluster and repeatedly merges the closest clusters according to a linkage rule.", "Not correct: hierarchical clustering is unsupervised and does not require predefined class labels to start the merging process.", "Not correct: a Gaussian mixture model is a model-based clustering approach often fitted with EM; it is not the initialization rule of agglomerative hierarchical clustering."],
+      explanation: 'Agglomerative clustering is bottom-up: each observation begins as a singleton cluster, and the closest clusters are merged according to the selected linkage rule until a stopping condition is reached.',
+      revision: { title: 'Hierarchical clustering: agglomerative versus divisive', action: 'Draw a dendrogram and contrast bottom-up agglomerative merging with top-down divisive splitting.', reading: 'PW ML handbook, Clustering section (pages 1.126–1.139).' }
+    },
+    {
+      id: 25, section: 3, topic: "Hierarchical clustering: single linkage",
+      prompt: 'In hierarchical clustering, single linkage defines the distance between two clusters as:',
+      choices: ['The maximum pairwise distance between their observations', 'The mean of all pairwise distances', 'The minimum pairwise distance between their observations', 'The distance between the two cluster centroids only'],
+      answer: 2,
+      whyOptions: ["Not correct: the maximum pairwise distance is complete linkage, not single linkage.", "Not correct: the mean of all cross-cluster pairwise distances is average linkage.", "Correct: single linkage defines cluster-to-cluster distance as the minimum distance between any observation in one cluster and any observation in the other cluster.", "Not correct: centroid linkage uses the distance between cluster representatives/centroids. Single linkage uses the closest pair of observations."],
+      explanation: 'Single linkage uses the minimum pairwise distance across the two clusters. It can form elongated or chained clusters when a sequence of nearby points connects otherwise separated groups.',
+      revision: { title: 'Hierarchical clustering: linkage criteria', action: 'Compare single, complete, and average linkage using the same two clusters. Know which uses the minimum, maximum, or average cross-cluster pairwise distance.', reading: 'PW ML handbook, Clustering section (pages 1.126–1.139).' }
+    },
+    {
+      id: 26, section: 3, topic: "DBSCAN: core, border and noise points",
+      prompt: "Which statement correctly describes the three DBSCAN point types under the usual ε-neighbourhood and density-reachability definitions?",
+      choices: ["A core point meets the MinPts density threshold; a border point is not core but is density-reachable from a core point; a noise point is not density-reachable from any core point", "A border point must meet the MinPts threshold; a core point is density-reachable but has too few neighbours; noise points are cluster centroids", "Every point outside a core point’s ε-neighbourhood is automatically a border point, even if no density-reachability path exists", "Core, border and noise points are determined from known class labels rather than local density"],
+      answer: 0,
+      whyOptions: ["Correct: a core point has at least MinPts observations in its ε-neighbourhood (commonly counting itself). A border point fails that threshold but is reachable from a core point; a noise point is not density-reachable from any core point.", "Not correct: this reverses the core and border definitions. A border point does not meet MinPts; a core point does. Noise is not defined as a centroid.", "Not correct: being outside one core point’s neighbourhood does not by itself make a point a border point. Border status requires density-reachability from some core point; otherwise the point is noise.", "Not correct: DBSCAN is an unsupervised density-based method. It uses ε-neighbourhoods and MinPts, not known class labels."],
+      explanation: "Correct: a core point has at least MinPts observations in its ε-neighbourhood (commonly counting itself). A border point fails that threshold but is reachable from a core point; a noise point is not density-reachable from any core point.",
+      revision: { title: 'DBSCAN: core, border and noise points', action: 'Draw ε-neighbourhoods and mark core, border and noise observations. Check the MinPts count (including the point itself under the common convention) and whether a point is density-reachable from a core point.', reading: 'CDA 205 course description; supplement the supplied clustering notes with the DBSCAN material covered in class.' }
+    },
+    {
+      id: 27, section: 3, topic: "Hierarchical clustering: complete and average linkage",
+      prompt: 'Which statement correctly defines complete linkage and average linkage in hierarchical clustering?',
+      choices: ['Complete linkage uses the maximum cross-cluster pairwise distance; average linkage uses the mean', 'Single linkage uses the maximum distance; complete linkage uses the minimum', 'Average linkage uses only the distance between the two cluster centroids', 'Complete linkage uses the minimum pairwise distance between the clusters'],
+      answer: 0,
+      whyOptions: ["Correct: complete linkage uses the maximum distance between cross-cluster point pairs, while average linkage uses the mean of those pairwise distances.", "Not correct: this swaps the definitions. Single linkage uses the minimum distance; complete uses the maximum; average uses the mean.", "Not correct: centroid linkage compares cluster centroids, while average linkage averages all cross-cluster pairwise distances.", "Not correct: single linkage is defined by the minimum pairwise distance, not by the maximum."],
+      explanation: 'Complete linkage takes the largest distance among all pairs of observations across the two clusters. Average linkage takes the mean of those cross-cluster pairwise distances.',
+      revision: { title: 'Hierarchical clustering: complete and average linkage', action: 'For two small clusters, list every cross-cluster pairwise distance and calculate the minimum, maximum and mean. Distinguish single, complete and average linkage.', reading: 'PW ML handbook, Clustering section (pages 1.126–1.139); Hastie et al., Chapter 14.' }
+    },
+    {
+      id: 28, section: 3, topic: "Similarity: Jaccard coefficient",
+      prompt: 'Two sets have 3 elements in common and 6 elements in their union. What is their Jaccard similarity?',
+      choices: ['0.25', '0.33', '0.50', '0.75'],
+      answer: 2,
+      whyOptions: ["Not correct: 0.25 is not the intersection-over-union ratio for 3 common elements out of 6 in the union.", "Not correct: 0.33 would be 2/6. The intersection has 3 elements, so use 3/6.", "Correct: Jaccard similarity = |A ∩ B| / |A ∪ B| = 3/6 = 0.50.", "Not correct: 0.75 would require 4.5 common elements in a union of 6; the stated intersection is 3."],
+      explanation: 'Jaccard similarity is |A ∩ B| / |A ∪ B| = 3/6 = 0.50. It is commonly used for set-like or binary presence/absence data.',
+      revision: { title: 'Similarity measures: Jaccard', action: 'Practise Jaccard similarity and dissimilarity on binary/set-valued examples. Review why the choice of similarity measure should match the data representation.', reading: 'CDA 205 course description; Hastie et al., Chapter 14.' }
+    },
+    {
+      id: 29, section: 3, topic: "Cluster validity: silhouette and Davies–Bouldin",
+      prompt: 'When comparing clustering results using the mean silhouette coefficient and the Davies–Bouldin index, which interpretation is generally preferred?',
+      choices: ['Higher silhouette and lower Davies–Bouldin index', 'Lower silhouette and higher Davies–Bouldin index', 'Both indices should be as large as possible', 'Both indices must equal zero for every useful clustering'],
+      answer: 0,
+      whyOptions: ["Correct: a larger silhouette generally indicates better within-cluster cohesion and between-cluster separation, while a lower Davies–Bouldin index generally indicates better separation relative to within-cluster scatter.", "Not correct: this reverses the usual preferred directions of both indices.", "Not correct: the two indices do not both increase with better clustering. Silhouette is generally better when higher; Davies–Bouldin is generally better when lower.", "Not correct: useful clustering does not require either index to equal zero. Silhouette is bounded and interpreted by relative values; Davies–Bouldin zero is an ideal limiting case, not a universal requirement."],
+      explanation: 'A larger silhouette coefficient generally indicates better within-cluster cohesion relative to nearest-cluster separation. A lower Davies–Bouldin index generally indicates more compact and better-separated clusters.',
+      revision: { title: 'Cluster validation: silhouette and Davies–Bouldin', action: 'Review what within-cluster cohesion and between-cluster separation mean. Learn the direction of preference for each index and practise interpreting values comparatively.', reading: 'CDA 205 course description; Hastie et al., Chapter 14.' }
+    },
+    {
+      id: 30, section: 3, topic: "EM: E-step responsibilities",
+      prompt: 'For a Gaussian mixture model, what happens in the E-step of the Expectation-Maximization (EM) algorithm?',
+      choices: ['The model computes posterior responsibilities for each component given each observation', 'The model assigns every observation to a known class label', 'All mixture parameters are permanently fixed', 'The algorithm deletes components with the largest likelihood'],
+      answer: 0,
+      whyOptions: ["Correct: in the E-step of a Gaussian mixture EM algorithm, each observation receives posterior responsibilities for the mixture components using the current parameter estimates.", "Not correct: mixture components are latent and do not correspond to known class labels in an unsupervised Gaussian mixture. The E-step computes probabilities rather than using ground-truth labels.", "Not correct: parameters are updated in the M-step, not permanently fixed during the E-step. The E-step evaluates latent-component responsibilities under current parameters.", "Not correct: EM does not delete the largest-likelihood component as its E-step. It alternates expected latent assignments and parameter updates."],
+      explanation: 'The E-step computes expected latent-component assignments (responsibilities) under the current parameters. The M-step then updates the mixture parameters using those expected assignments.',
+      revision: { title: 'EM: E-step and M-step', action: 'Write the two-step loop for a Gaussian mixture: calculate responsibilities in the E-step, then update mixture weights, means, and covariances in the M-step.', reading: 'Bishop, Chapter 9; Hastie et al., Chapter 8; CDA 205 course description.' }
+    },
+
+    // SECTION 4 — GRAPHICAL MODELS (31–40)
+    {
+      id: 31, section: 4, topic: "HMM: joint probability factorization",
+      prompt: 'For a standard discrete Hidden Markov Model with hidden states z₁:T and observations x₁:T, which factorization is correct?',
+      choices: ['p(z₁) p(x₁|z₁) Πₜ₌₂ᵀ p(zₜ|zₜ₋₁)p(xₜ|zₜ)', 'Πₜ p(xₜ) Πₜ p(zₜ), with no dependencies', 'p(x₁:T|z₁:T) = 1 for every sequence', 'p(z₁:T, x₁:T) = Πₜ p(zₜ|xₜ) only'],
+      answer: 0,
+      whyOptions: ["Correct: an HMM factors into the initial-state probability, an emission probability at the first position, and for each later time step a transition probability followed by an emission probability.", "Not correct: this factorization removes the state-to-state transition and state-to-observation dependencies that define the HMM.", "Not correct: an observation sequence is not assigned probability one for every hidden-state sequence. Its probability depends on the emission and transition probabilities.", "Not correct: the joint distribution is not merely a product of posterior state probabilities conditioned on individual observations. The standard generative factorization uses initial, transition and emission probabilities."],
+      explanation: 'An HMM has an initial-state distribution, a first-order Markov transition model for hidden states, and an emission distribution conditioned on the current hidden state.',
+      revision: { title: 'HMM: joint probability factorization', action: 'Write the joint distribution using the initial-state, transition, and emission probabilities. Practise reading the directed dependencies in an HMM plate or chain diagram.', reading: 'Bishop, Section 13.2; CDA 205 course description.' }
+    },
+    {
+      id: 32, section: 4, topic: "HMM: conditional independence",
+      prompt: 'Which conditional-independence statement is part of the standard HMM assumption?',
+      choices: ['The current observation xₜ is conditionally independent of other observations given the current hidden state zₜ', 'The hidden state zₜ depends on every future hidden state', 'All observations are independent of every hidden state', 'The current hidden state depends directly on the complete observation sequence'],
+      answer: 0,
+      whyOptions: ["Correct: given the current hidden state zₜ, the current observation is independent of the other observations in the standard HMM emission assumption. The hidden state also follows a first-order Markov transition assumption.", "Not correct: the first-order Markov assumption makes the current state depend on the previous state (not directly on every future state). The directed model encodes a forward transition chain.", "Not correct: observations are connected to their corresponding hidden states through emission probabilities; they are not independent of all hidden states.", "Not correct: a standard HMM generates hidden states and then observations from those states. It does not make the current hidden state directly depend on the complete observation sequence in the generative definition."],
+      explanation: 'The emission assumption states that xₜ depends on the hidden state zₜ. The Markov assumption states that zₜ depends on the previous hidden state zₜ₋₁ rather than the full preceding state history.',
+      revision: { title: 'HMM: conditional independence assumptions', action: 'Separate the emission assumption from the first-order Markov assumption. Explain each using the factorization of the joint distribution.', reading: 'Bishop, Section 13.2.' }
+    },
+    {
+      id: 33, section: 4, topic: "HMM: forward algorithm",
+      prompt: 'What quantity does the forward algorithm compute efficiently in an HMM?',
+      choices: ['The likelihood of the observation sequence by summing over possible hidden-state paths', 'Only the single most likely hidden-state path', 'The number of distinct observation symbols', 'The largest transition probability, without considering observations'],
+      answer: 0,
+      whyOptions: ["Correct: the forward recursion sums the probabilities of all hidden-state paths consistent with the observed prefix. Summing the final forward values gives the observation-sequence likelihood efficiently.", "Not correct: finding the single most probable complete state path is the Viterbi (max-product/max-sum) task, not the forward sum-product task.", "Not correct: counting observation symbols is a data-description task, not probabilistic HMM inference.", "Not correct: the forward algorithm accounts for sequences of transitions and emissions across time; it does not simply take the largest transition probability."],
+      explanation: 'The forward recursion uses dynamic programming and the sum-product operation to evaluate p(x₁:T), summing over all possible hidden-state sequences without enumerating them individually.',
+      revision: { title: 'HMM inference: forward algorithm', action: 'Practise the forward recursion on a two-state, short-observation example. Keep the sum over predecessor states distinct from maximization.', reading: 'Bishop, Section 13.2.2; CDA 205 course description.' }
+    },
+    {
+      id: 34, section: 4, topic: "HMM: Viterbi decoding",
+      prompt: 'Which task is solved by the Viterbi algorithm?',
+      choices: ['Finding the most probable complete hidden-state sequence', 'Computing the marginal probability of every observation symbol independently', 'Selecting the number of clusters in K-means', 'Estimating a PCA covariance matrix'],
+      answer: 0,
+      whyOptions: ["Correct: Viterbi uses dynamic programming with maximization to find the most probable complete hidden-state sequence for the observation sequence.", "Not correct: computing marginal state probabilities is handled by forward-backward inference. Viterbi seeks the best joint path, which is not generally the sequence of individually most likely states.", "Not correct: K-means cluster selection is unrelated to HMM decoding.", "Not correct: PCA covariance estimation is unrelated to the max-probability path calculation in Viterbi."],
+      explanation: 'Viterbi uses max-product (or max-sum in log space) dynamic programming to find the most probable state path. This is not generally the same as selecting the most probable state marginally at each time step.',
+      revision: { title: 'HMM inference: Viterbi versus forward–backward', action: 'Compare the sum operation in forward inference with the max operation in Viterbi decoding. Practise storing back-pointers and reconstructing the best path.', reading: 'Bishop, Section 13.2.5.' }
+    },
+    {
+      id: 35, section: 4, topic: "HMM: Baum–Welch estimation",
+      prompt: 'Baum–Welch training for an HMM is an instance of:',
+      choices: ['Expectation-Maximization', 'Gradient-free K-means only', 'Principal Component Analysis', 'Greedy forward feature selection'],
+      answer: 0,
+      whyOptions: ["Correct: Baum–Welch is the EM procedure for estimating HMM parameters when the state sequence is latent: the E-step computes expected state/transition counts and the M-step updates model parameters.", "Not correct: Baum–Welch is not simply K-means; it is an expectation-maximization algorithm for an HMM.", "Not correct: PCA is a linear dimensionality-reduction technique, not an HMM parameter-estimation procedure.", "Not correct: forward feature selection is a feature-selection search strategy. It does not estimate HMM transition and emission probabilities."],
+      explanation: 'Baum–Welch is the EM procedure for HMM parameter estimation. The E-step computes expected state and transition counts using forward–backward inference, and the M-step updates model parameters.',
+      revision: { title: 'HMM learning: Baum–Welch', action: 'Connect forward–backward posterior marginals to expected state/transition counts, then understand how those counts update transition and emission parameters.', reading: 'Bishop, Section 13.2; CDA 205 course description.' }
+    },
+    {
+      id: 36, section: 4, topic: "CRF: conditional modelling",
+      prompt: 'A Conditional Random Field (CRF) is primarily a model of:',
+      choices: ['The conditional distribution p(y | x)', 'The joint distribution p(x, y) only through a fixed naive Bayes factorization', 'An unconditional distribution over x with no labels', 'A deterministic clustering assignment'],
+      answer: 0,
+      whyOptions: ["Correct: a CRF is a discriminative probabilistic model that represents the conditional distribution of output labels given the input, p(y | x).", "Not correct: a CRF does not model the joint p(x,y) using a naive Bayes class-conditional factorization. Its defining target is the conditional distribution of labels given input.", "Not correct: an unconditional model over x without labels would not express the conditional sequence labelling task for which CRFs are used.", "Not correct: a CRF is a probabilistic structured-prediction model, not a deterministic clustering assignment."],
+      explanation: 'A CRF is a discriminative undirected graphical model that directly represents the conditional distribution of output labels given the input. It is widely used for structured prediction such as sequence labeling.',
+      revision: { title: 'CRF: discriminative conditional modelling', action: 'Review the distinction between modelling p(y|x) and modelling a joint generative distribution p(x,y). Identify input and output variables in a sequence-labeling example.', reading: 'CDA 205 course description names CRF; use the course lecture notes for the instructor’s notation and examples.' }
+    },
+    {
+      id: 37, section: 4, topic: "CRF vs MEMM: normalization",
+      prompt: 'Which statement correctly distinguishes a linear-chain CRF from a standard MEMM?',
+      choices: ['A CRF uses global normalization over label sequences; an MEMM uses local normalization at each state/position', 'A CRF is always generative; an MEMM is always unsupervised', 'An MEMM has no transition dependencies', 'Both models use exactly the same normalization over all possible output sequences'],
+      answer: 0,
+      whyOptions: ["Correct: a linear-chain CRF globally normalizes scores over all possible label sequences for a given input sequence; a standard MEMM locally normalizes transitions from each previous label/state.", "Not correct: this reverses the usual characterization. CRFs and MEMMs are conditional/discriminative models; HMMs are commonly presented as generative joint models.", "Not correct: MEMMs do include label-state transition dependencies, with local conditional distributions over next labels given the current state and input.", "Not correct: their normalization differs: CRF uses a sequence-level partition function, while MEMM normalizes locally at each state/position."],
+      explanation: 'A linear-chain CRF defines a globally normalized conditional distribution over complete label sequences. A MEMM locally normalizes conditional transitions at each position/state.',
+      revision: { title: 'CRF versus MEMM', action: 'Write the normalization in each model. In a CRF the partition function depends on the input and sums over complete label sequences; an MEMM normalizes locally at each step.', reading: 'CDA 205 course description names CRF and MEMM; use course lecture notes for the model equations.' }
+    },
+    {
+      id: 38, section: 4, topic: "MEMM: label-bias problem",
+      prompt: 'The label-bias problem is a known limitation associated with locally normalized MEMMs. Which explanation is most accurate?',
+      choices: ['Local normalization can make states with fewer outgoing transitions disproportionately influential, limiting how future evidence affects decisions', 'The model cannot accept any input features', 'The model is unable to represent more than two labels', 'It occurs because the training data contains no hidden states'],
+      answer: 0,
+      whyOptions: ["Correct: local normalization can create label bias: a state with fewer outgoing transitions can concentrate its probability mass on its available choices, and evidence from other positions is not globally compared in the same way as in a CRF.", "Not correct: MEMMs can use input features. The label-bias problem arises from local normalization, not from an inability to represent input features.", "Not correct: label bias is not a two-label restriction. It is a structural issue in locally normalized sequence models.", "Not correct: label bias is not caused by missing hidden-state annotations. It is a consequence of local normalization in MEMMs."],
+      explanation: 'Because an MEMM normalizes outgoing transitions locally, probability mass can be biased by the number and structure of transitions leaving a state. Global sequence normalization in CRFs addresses this particular issue.',
+      revision: { title: 'MEMM: label bias', action: 'Study a small transition graph with states having different numbers of outgoing edges. Compare local normalization with a globally normalized sequence model.', reading: 'CDA 205 course description names MEMM and CRF; use course lecture notes for the specific derivation.' }
+    },
+    {
+      id: 39, section: 4, topic: "Sequence models: generative vs discriminative",
+      prompt: 'Which pairing is correct for the standard versions of these sequence models?',
+      choices: ['HMM: generative joint model; CRF: discriminative conditional model', 'HMM: discriminative conditional model; CRF: generative joint model', 'Both are unsupervised clustering algorithms', 'Both model only the marginal distribution of input observations'],
+      answer: 0,
+      whyOptions: ["Correct: a standard HMM specifies a joint generative model over hidden states and observations, whereas a CRF directly models the conditional distribution of output labels given inputs.", "Not correct: this reverses the standard descriptions of HMM and CRF.", "Not correct: HMMs and CRFs are sequence/probabilistic graphical models, not simply unsupervised clustering algorithms.", "Not correct: HMMs model the joint distribution over states and observations; CRFs model conditional label distributions. Neither is limited to the input marginal alone."],
+      explanation: 'An HMM specifies a joint model over hidden states and observations. A CRF directly models the conditional distribution over label sequences given the input sequence.',
+      revision: { title: 'HMM versus CRF: generative and discriminative', action: 'Make a two-column comparison of what probability distribution each model represents, the role of hidden states, and how labels are predicted.', reading: 'Bishop, Section 13.2 for HMM foundations; CDA 205 course description for CRF.' }
+    },
+    {
+      id: 40, section: 4, topic: "CRF: partition function",
+      prompt: 'In a linear-chain CRF, the partition function Z(x) is used to:',
+      choices: ['Normalize scores by summing the unnormalized weights over all possible output label sequences for the given input x', 'Normalize each input feature independently to zero mean', 'Choose the number of hidden states in an HMM', 'Remove every sequence except the training sequence'],
+      answer: 0,
+      whyOptions: ["Correct: the CRF partition function Z(x) sums the unnormalized sequence scores over every possible output-label sequence for the fixed input x, making the conditional probabilities sum to one.", "Not correct: feature standardization is a preprocessing operation. The CRF partition function normalizes label-sequence scores, not input feature means and variances.", "Not correct: selecting the number of hidden states is an HMM model-design decision, not the role of a CRF partition function.", "Not correct: the partition function includes all possible label sequences for the input, not only the observed training sequence."],
+      explanation: 'A CRF assigns an unnormalized score to each possible label sequence for a fixed input. Z(x) sums these weights over all label sequences, producing a valid conditional probability distribution.',
+      revision: { title: 'CRF: global partition function', action: 'Write p(y|x) = exp(score(x,y))/Z(x) and explain what is summed in Z(x). Distinguish a sequence-level partition function from a local softmax.', reading: 'CDA 205 course description names CRF; use course lecture notes for the exact feature-function formulation.' }
+    },
+
+    // SECTION 5 — SEMI-SUPERVISED, ACTIVE LEARNING AND TOPIC MODELLING (41–50)
+    {
+      id: 41, section: 5, topic: "Semi-supervised learning: labelled and unlabelled data",
+      prompt: 'Semi-supervised learning is most directly characterized by training with:',
+      choices: ['A small labeled set together with a larger unlabeled set', 'Only labeled data and no unlabeled data', 'Only reward signals from an environment', 'Only pairwise distances and no observations'],
+      answer: 0,
+      whyOptions: ["Correct: semi-supervised learning uses labelled examples together with unlabelled examples, often when labels are expensive but unlabelled observations are plentiful.", "Not correct: using only labelled data describes ordinary supervised learning; semi-supervised methods additionally exploit unlabelled data.", "Not correct: reward-only interaction is the setting of reinforcement learning, not the defining data arrangement of semi-supervised learning.", "Not correct: distances alone without observations do not define the standard semi-supervised setting. It uses labelled and unlabelled examples."],
+      explanation: 'Semi-supervised methods use both labeled and unlabeled examples. They are useful when obtaining labels is expensive but unlabeled observations are comparatively plentiful.',
+      revision: { title: 'Semi-supervised learning: setup and assumptions', action: 'Contrast supervised, unsupervised, and semi-supervised settings. Be able to state which observations have labels and why unlabeled data may help.', reading: 'CDA 205 course description; Mitchell for foundational learning paradigms.' }
+    },
+    {
+      id: 42, section: 5, topic: "Semi-supervised learning: cluster assumption",
+      prompt: 'Under the cluster assumption used by many semi-supervised methods, observations in the same high-density cluster are expected to:',
+      choices: ['Usually share the same class label', 'Always have different class labels', 'Have no relationship to their labels', 'Be removed before training'],
+      answer: 0,
+      whyOptions: ["Correct: the cluster assumption says that decision boundaries should preferably pass through low-density regions; points in the same high-density cluster are expected to share a label or class.", "Not correct: the cluster assumption expects local label consistency within clusters, not systematically different labels for nearby points in the same dense cluster.", "Not correct: the assumption explicitly links the geometry/density of the data to likely label structure; it is not label-independent.", "Not correct: semi-supervised methods use the unlabelled examples to learn data structure; the assumption does not say to discard them."],
+      explanation: 'The cluster assumption says that points in the same cluster are likely to share a label. It is related to the low-density separation assumption: decision boundaries should avoid high-density regions.',
+      revision: { title: 'Semi-supervised learning: cluster and low-density assumptions', action: 'Draw a two-cluster data distribution and sketch a decision boundary that passes through low-density areas. Explain when the assumption may fail.', reading: 'CDA 205 course description; use lecture notes for the specific semi-supervised algorithms taught.' }
+    },
+    {
+      id: 43, section: 5, topic: "Semi-supervised learning: self-training",
+      prompt: 'In a basic self-training approach to semi-supervised learning, what happens after a model is first trained on the labeled data?',
+      choices: ['It predicts labels for unlabeled examples and may add high-confidence pseudo-labeled examples to the training set', 'It discards every labeled example', 'It replaces all labels with random cluster IDs', 'It stops using the model and computes PCA only'],
+      answer: 0,
+      whyOptions: ["Correct: self-training first fits a model using labelled data, predicts labels for unlabelled cases, and may add sufficiently confident pseudo-labels before retraining iteratively.", "Not correct: labelled examples provide the initial supervised signal and are not discarded as part of basic self-training.", "Not correct: pseudo-labels are model predictions, not random cluster IDs. Random labels would add noise rather than exploit model confidence.", "Not correct: PCA alone does not describe self-training. Self-training uses predicted labels from a learner to expand the labelled set."],
+      explanation: 'Self-training repeatedly uses a current model to assign pseudo-labels to selected unlabeled examples, often choosing high-confidence predictions, and retrains using the enlarged labeled set.',
+      revision: { title: 'Semi-supervised learning: self-training', action: 'Write the loop: fit on labeled data, predict unlabeled data, select confident pseudo-labels, add them, and retrain. Consider how incorrect pseudo-labels can reinforce errors.', reading: 'CDA 205 course description; use lecture notes for algorithms covered in class.' }
+    },
+    {
+      id: 44, section: 5, topic: "Active learning: query selection",
+      prompt: 'What is the defining idea of active learning?',
+      choices: ['The learner chooses which unlabeled examples should be labeled by an annotator or oracle', 'The learner is forbidden to request any labels', 'The learner always labels every example in random order', 'The learner only groups data without predicting labels'],
+      answer: 0,
+      whyOptions: ["Correct: active learning lets the learner select the unlabelled observations for which it wants labels, requesting annotations from an oracle or human annotator to use the labelling budget efficiently.", "Not correct: requesting informative labels is the defining feature of active learning; a learner that cannot request labels is not using this strategy.", "Not correct: random selection is one possible baseline query policy, but active learning is defined by the learner choosing queries, often using informativeness criteria.", "Not correct: grouping observations without labels is clustering. Active learning is about strategically acquiring labels for selected examples."],
+      explanation: 'Active learning aims to reduce labeling effort by selecting the most informative examples for an annotator/oracle to label, then updating the model with those labels.',
+      revision: { title: 'Active learning: learner queries an oracle', action: 'Identify the learner, unlabeled pool, oracle, query strategy, and model update in an active-learning loop. Contrast it with passive random sampling.', reading: 'CDA 205 course description; Mitchell, Chapter 2 discussion of informative training-example queries.' }
+    },
+    {
+      id: 45, section: 5, topic: "Active learning: uncertainty sampling",
+      prompt: 'An uncertainty-sampling strategy for active learning typically selects the unlabeled example with:',
+      choices: ['The highest predictive uncertainty, such as maximum entropy or lowest top-class confidence', 'The smallest feature-vector length', 'The largest training-set index', 'The prediction that is already most certain'],
+      answer: 0,
+      whyOptions: ["Correct: uncertainty sampling queries cases the current model is least certain about, for example maximum predictive entropy or a small gap between the top class probabilities.", "Not correct: feature-vector length is not a general measure of prediction uncertainty and does not define uncertainty sampling.", "Not correct: row position or index carries no intrinsic information about model uncertainty.", "Not correct: the most confident prediction is generally the least uncertain and is usually not the target of uncertainty sampling."],
+      explanation: 'Uncertainty sampling queries examples about which the current model is least certain. One common measure is predictive entropy; another is the gap between the top two class probabilities.',
+      revision: { title: 'Active learning: uncertainty sampling', action: 'Practise computing entropy from a class-probability vector. Compare a confident distribution such as (0.95, 0.05) with an uncertain one such as (0.51, 0.49).', reading: 'CDA 205 course description; use lecture notes for the exact query strategies taught.' }
+    },
+    {
+      id: 46, section: 5, topic: "Active learning: query-by-committee",
+      prompt: 'In query-by-committee active learning, which example is generally most informative to query?',
+      choices: ['An example on which committee models disagree most', 'An example on which every committee model gives the same confident label', 'An example selected only because it is first in the file', 'An example that has already been labeled and verified'],
+      answer: 0,
+      whyOptions: ["Correct: query-by-committee selects unlabelled examples where committee models disagree most, because those examples can best distinguish between competing hypotheses.", "Not correct: unanimous confident agreement indicates low disagreement and typically provides less information for a committee-based query.", "Not correct: selecting the first row is arbitrary and does not use committee disagreement.", "Not correct: an already labelled and verified example does not need to be selected for a new label query."],
+      explanation: 'Query-by-committee maintains multiple models and selects examples with high disagreement among their predictions. The disagreement signals uncertainty about the current hypothesis.',
+      revision: { title: 'Active learning: query-by-committee', action: 'Work through a small committee of classifiers and compare their predicted labels/probabilities. Identify the observation with greatest disagreement.', reading: 'CDA 205 course description; Mitchell, Chapter 2 discussion of version spaces and informative queries.' }
+    },
+    {
+      id: 47, section: 5, topic: "Topic LDA: document-topic and topic-word distributions",
+      prompt: 'In Latent Dirichlet Allocation (topic modelling), a document is represented as:',
+      choices: ['A mixture of topics, where each topic is a probability distribution over words', 'Exactly one word with no topic assignment', 'A class label generated by a decision tree', 'A cluster centroid in the original feature space'],
+      answer: 0,
+      whyOptions: ["Correct: LDA topic modelling represents each document with a topic-proportion distribution, and each topic with a probability distribution over words. A document can mix several topics.", "Not correct: a document is not restricted to exactly one word or one topic. LDA models token assignments across a document's topic mixture.", "Not correct: a decision-tree class label is supervised classification output, not a latent topic mixture over words.", "Not correct: a cluster centroid is a representative point in feature space; LDA is a probabilistic topic model over document-topic and topic-word distributions."],
+      explanation: 'Latent Dirichlet Allocation is a probabilistic topic model. Each document has a topic-mixture distribution, and each topic has a distribution over vocabulary terms.',
+      revision: { title: 'Topic modelling: LDA representation', action: 'Draw the two levels of distributions: document-to-topic proportions and topic-to-word probabilities. Remember that documents can contain multiple topics.', reading: 'CDA 205 course description names topic-modelling LDA; use the course lecture notes for the exact model/inference derivation.' }
+    },
+    {
+      id: 48, section: 5, topic: "Topic LDA: token generation",
+      prompt: 'Which sequence best describes the basic generative step for a word token in Latent Dirichlet Allocation?',
+      choices: ['Choose a topic from the document’s topic mixture, then choose a word from that topic’s word distribution', 'Choose a word first, then assign every document the same topic', 'Choose a class using a support vector, then compute a centroid', 'Draw the word directly from the global vocabulary uniformly, with no topic variable'],
+      answer: 0,
+      whyOptions: ["Correct: after drawing a document's topic mixture, LDA draws a topic assignment for each word token and then draws that word from the selected topic's word distribution.", "Not correct: the basic generative story chooses a topic for each token before generating the token's word; it does not assign one universal topic to all documents.", "Not correct: SVM classification and cluster-centroid calculation are unrelated to the topic-token generative process in LDA.", "Not correct: LDA's word probabilities depend on the selected latent topic. It does not draw each token uniformly from a global vocabulary without a topic variable."],
+      explanation: 'For each token, LDA samples a latent topic assignment from the document-level topic proportions and then samples the observed word from the selected topic’s word distribution.',
+      revision: { title: 'Topic modelling: LDA generative process', action: 'Write the generative story in order: draw document topic proportions, draw a topic for each token, then draw the token from that topic’s word distribution.', reading: 'CDA 205 course description names topic-modelling LDA; use class notes for the notation used in lectures.' }
+    },
+    {
+      id: 49, section: 5, topic: "Topic LDA: document-topic prior α",
+      prompt: 'In LDA topic modelling, a smaller symmetric document-topic Dirichlet parameter α generally encourages:',
+      choices: ['Documents to concentrate their probability mass on fewer topics', 'Every document to contain every topic equally', 'Topics to contain no words', 'The number of documents to decrease'],
+      answer: 0,
+      whyOptions: ["Correct: a smaller symmetric document-topic Dirichlet parameter α tends to produce sparser topic mixtures, so a document puts more mass on fewer topics. The topic-word prior is a separate parameter.", "Not correct: a small α does not encourage a uniform mixture across all topics; it tends to concentrate mass on fewer topics. A larger symmetric α tends toward more even mixtures.", "Not correct: α controls the document-topic mixture, not whether topics contain words. Topic-word distributions are controlled by their own prior parameter.", "Not correct: α changes the prior over topic proportions within documents; it does not change how many documents are in the corpus."],
+      explanation: 'A smaller symmetric α makes the document-topic prior more sparse, favouring documents dominated by fewer topics. The topic-word prior (often denoted η or β) controls sparsity over words within topics.',
+      revision: { title: 'Topic modelling: Dirichlet priors α and η/β', action: 'Separate document-topic proportions from topic-word distributions. Review how α affects document-topic sparsity and how η/β affects topic-word sparsity.', reading: 'CDA 205 course description names topic-modelling LDA; use course lecture notes for the prior parameterization.' }
+    },
+    {
+      id: 50, section: 5, topic: "Topic model evaluation: perplexity",
+      prompt: 'When comparing probabilistic topic models on the same held-out corpus and evaluation setup, a lower test perplexity generally indicates:',
+      choices: ['Better predictive fit to held-out word data, but not necessarily more interpretable topics', 'Guaranteed perfect human interpretability', 'A larger number of topics in every case', 'That the model has no latent variables'],
+      answer: 0,
+      whyOptions: ["Correct: under the same held-out dataset and evaluation protocol, lower perplexity generally means better predictive fit to unseen word data. It does not guarantee human-interpretable or coherent topics.", "Not correct: perplexity is a predictive metric and cannot guarantee that people will find the topic words coherent or meaningful.", "Not correct: lower perplexity does not mathematically imply that a model uses more topics. Topic count is a model choice and must be evaluated separately.", "Not correct: LDA remains a latent-variable probabilistic model. Perplexity does not imply the absence of latent topics."],
+      explanation: 'Perplexity evaluates predictive performance on held-out data; lower values generally indicate better predictive fit under the same evaluation protocol. It does not guarantee that humans will judge the topics as coherent or useful.',
+      revision: { title: 'Topic model evaluation: perplexity and coherence', action: 'Distinguish predictive evaluation (held-out likelihood/perplexity) from human-facing topic coherence and interpretability. Do not treat them as interchangeable.', reading: 'CDA 205 course description names topic modelling; use the course lecture notes for the evaluation measures covered.' }
+    }
+  ];
+
+  const STORAGE_KEY = 'campus-bonding-cda205-quiz-v3';
+  let activeQuestions = QUESTIONS;
+  const $ = (id) => document.getElementById(id);
+  let state = { name: '', current: 0, answers: {}, flagged: {}, startedAt: null, status: 'new', submittedAt: null, mode: 'learn', durationSeconds: 0, questionIds: QUESTIONS.map(q => q.id) };
+  let timerHandle = null;
+  let finalShareText = '';
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+  function resolveQuestionSet(saved) {
+    const ids = Array.isArray(saved.questionIds) ? saved.questionIds : QUESTIONS.map(q => q.id);
+    const byId = new Map(QUESTIONS.map(q => [q.id, q]));
+    const resolved = ids.map(id => byId.get(Number(id))).filter(Boolean);
+    return resolved.length ? resolved : QUESTIONS;
+  }
+  function loadSavedState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (!saved || typeof saved !== 'object') return null;
+      if (!['in-progress', 'submitted'].includes(saved.status)) return null;
+      if (!saved.answers || !saved.flagged || !Number.isInteger(saved.current)) return null;
+      return saved;
+    } catch (error) { return null; }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch (error) { /* The quiz still works if browser storage is unavailable. */ }
+  }
+  function startFresh() {
+    const name = $('studentName').value.trim();
+    if (!name) {
+      $('studentName').focus();
+      $('studentName').setCustomValidity('Please enter your name before starting.');
+      $('studentName').reportValidity();
+      return;
+    }
+    $('studentName').setCustomValidity('');
+    const mode = $('studyMode').value === 'exam' ? 'exam' : 'learn';
+    const durationSeconds = Math.max(0, Number($('timeLimit').value) || 0);
+    activeQuestions = QUESTIONS;
+    state = { name, current: 0, answers: {}, flagged: {}, startedAt: Date.now(), status: 'in-progress', submittedAt: null, mode, durationSeconds, questionIds: QUESTIONS.map(q => q.id), autoSubmitted: false };
+    saveState();
+    showQuiz();
+  }
+  function resumeSaved() {
+    const saved = loadSavedState();
+    if (!saved || saved.status !== 'in-progress') return;
+    state = saved;
+    activeQuestions = resolveQuestionSet(state);
+    state.current = Math.max(0, Math.min(state.current || 0, activeQuestions.length - 1));
+    $('studentName').value = state.name || '';
+    showQuiz();
+  }
+  function discardSaved() {
+    if (!confirm('Discard the saved attempt and start a new one?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    activeQuestions = QUESTIONS;
+    state = { name: '', current: 0, answers: {}, flagged: {}, startedAt: null, status: 'new', submittedAt: null, mode: 'learn', durationSeconds: 0, questionIds: QUESTIONS.map(q => q.id) };
+    $('resumeBox').style.display = 'none';
+    $('studentName').value = '';
+    $('studentName').focus();
+  }
+  function showQuiz() {
+    $('startPanel').style.display = 'none';
+    $('results').style.display = 'none';
+    $('quizLayout').style.display = 'grid';
+    $('miniName').textContent = state.name;
+    $('miniStatus').textContent = state.mode === 'exam' ? 'Exam simulation' : 'Learning mode';
+    $('modeHint').textContent = state.mode === 'learn'
+      ? 'Learning Mode: after choosing an answer, read why it is right or wrong and why every alternative is incorrect.'
+      : 'Exam Simulation: explanations stay hidden until you submit. Your answers and flags are saved in this browser.';
+    renderSectionNav();
+    renderQuestionGrid();
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function renderSectionNav() {
+    $('sectionNav').innerHTML = SECTIONS.map(section => {
+      const inSection = activeQuestions.filter(q => q.section === section.id);
+      if (!inSection.length) return '';
+      const active = activeQuestions[state.current].section === section.id;
+      const done = inSection.filter(q => state.answers[q.id] !== undefined).length;
+      return `<button type="button" class="section-tab ${active ? 'active' : ''}" data-section="${section.id}"><span>${section.id}. ${escapeHTML(section.short)}</span><span>${done}/${inSection.length}</span></button>`;
+    }).join('');
+    $('sectionNav').querySelectorAll('button').forEach(button => {
+      button.addEventListener('click', () => {
+        const firstIndex = activeQuestions.findIndex(item => item.section === Number(button.dataset.section));
+        if (firstIndex >= 0) { state.current = firstIndex; saveState(); renderQuestion(); }
+      });
+    });
+  }
+  function renderQuestionGrid() {
+    $('questionGrid').innerHTML = activeQuestions.map((q, index) => {
+      const answered = state.answers[q.id] !== undefined;
+      const flagged = Boolean(state.flagged[q.id]);
+      const current = index === state.current;
+      return `<button type="button" class="q-number ${answered ? 'answered' : ''} ${flagged ? 'flagged' : ''} ${current ? 'current' : ''}" data-index="${index}" aria-label="Question ${q.id}${answered ? ', answered' : ', unanswered'}${flagged ? ', flagged' : ''}" aria-current="${current ? 'step' : 'false'}">${q.id}</button>`;
+    }).join('');
+    $('questionGrid').querySelectorAll('button').forEach(button => {
+      button.addEventListener('click', () => { state.current = Number(button.dataset.index); saveState(); renderQuestion(); });
+    });
+  }
+  function renderInstantFeedback(q, selected) {
+    const box = $('instantFeedback');
+    if (state.mode !== 'learn' || selected === undefined) {
+      box.className = 'instant-feedback hidden';
+      box.innerHTML = '';
+      return;
+    }
+    const isCorrect = selected === q.answer;
+    box.className = `instant-feedback ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+    box.innerHTML = `
+      <h3>${isCorrect ? '✓ Correct — reinforce the reasoning' : '✕ Not quite — learn from this choice'}</h3>
+      <p><strong>Why the correct answer is true:</strong> ${escapeHTML(q.explanation)}</p>
+      <p><strong>Exact concept:</strong> ${escapeHTML(q.revision.title)}</p>
+      <div class="instant-options">${q.choices.map((choice, i) => `
+        <div class="instant-option ${i === q.answer ? 'good' : 'bad'}">
+          <strong>${String.fromCharCode(65+i)}. ${escapeHTML(choice)} ${i === q.answer ? '· CORRECT' : '· NOT CORRECT'}</strong>
+          ${escapeHTML(q.whyOptions[i])}
+        </div>`).join('')}</div>`;
+  }
+  function renderQuestion() {
+    const q = activeQuestions[state.current];
+    const section = SECTIONS.find(item => item.id === q.section);
+    const selected = state.answers[q.id];
+    const flagged = Boolean(state.flagged[q.id]);
+    $('sectionPill').textContent = `SECTION ${q.section} · ${section.title}`;
+    $('topicPill').textContent = q.topic;
+    $('flagPill').classList.toggle('hidden', !flagged);
+    $('questionTitle').textContent = `${q.id}. ${q.prompt}`;
+    $('options').innerHTML = q.choices.map((choice, index) => `
+      <button type="button" class="option ${selected === index ? 'selected' : ''}" data-choice="${index}" aria-pressed="${selected === index}">
+        <span class="option-letter">${String.fromCharCode(65 + index)}</span><span>${escapeHTML(choice)}</span>
+      </button>`).join('');
+    $('options').querySelectorAll('.option').forEach(button => {
+      button.addEventListener('click', () => {
+        state.answers[q.id] = Number(button.dataset.choice);
+        saveState();
+        renderQuestion();
+      });
+    });
+    renderInstantFeedback(q, selected);
+    $('prevBtn').disabled = state.current === 0;
+    $('nextBtn').disabled = state.current === activeQuestions.length - 1;
+    $('clearBtn').disabled = selected === undefined;
+    $('flagBtn').textContent = flagged ? '⚑ Unflag question' : '⚑ Flag question';
+    $('mobileProgress').textContent = `Question ${state.current + 1} of ${activeQuestions.length} · Q${q.id}`;
+    $('answeredFooter').textContent = `${Object.keys(state.answers).filter(id => activeQuestions.some(q => String(q.id) === String(id))).length} of ${activeQuestions.length} answered.`;
+    const answered = activeQuestions.filter(item => state.answers[item.id] !== undefined).length;
+    $('progressText').textContent = `${answered} / ${activeQuestions.length} answered`;
+    $('progressFill').style.width = `${(answered / activeQuestions.length) * 100}%`;
+    renderSectionNav();
+    renderQuestionGrid();
+  }
+  function toggleFlag() {
+    const id = activeQuestions[state.current].id;
+    if (state.flagged[id]) delete state.flagged[id]; else state.flagged[id] = true;
+    saveState(); renderQuestion();
+  }
+  function goNext() { if (state.current < activeQuestions.length - 1) { state.current++; saveState(); renderQuestion(); } }
+  function goPrevious() { if (state.current > 0) { state.current--; saveState(); renderQuestion(); } }
+  function elapsedSeconds() {
+    if (!state.startedAt) return 0;
+    const end = state.submittedAt || Date.now();
+    return Math.max(0, Math.floor((end - state.startedAt) / 1000));
+  }
+  function remainingSeconds() {
+    if (!state.durationSeconds || !state.startedAt) return null;
+    return Math.max(0, state.durationSeconds - elapsedSeconds());
+  }
+  function formatDuration(seconds) {
+    const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), s = seconds % 60;
+    return h > 0 ? `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+  function startTimer() {
+    if (timerHandle) clearInterval(timerHandle);
+    const update = () => {
+      if (state.durationSeconds > 0) {
+        const remaining = remainingSeconds();
+        $('timer').textContent = `⏱ ${formatDuration(remaining)}`;
+        $('timer').classList.toggle('timer-urgent', remaining <= 300);
+        if (remaining <= 0 && state.status === 'in-progress') {
+          submitQuiz(true);
+          return;
+        }
+      } else {
+        $('timer').textContent = formatDuration(elapsedSeconds());
+        $('timer').classList.remove('timer-urgent');
+      }
+    };
+    update(); timerHandle = setInterval(update, 1000);
+  }
+  function stopTimer() { if (timerHandle) clearInterval(timerHandle); timerHandle = null; }
+  function requestSubmit() {
+    const unanswered = activeQuestions.length - activeQuestions.filter(q => state.answers[q.id] !== undefined).length;
+    const message = unanswered ? `You have ${unanswered} unanswered question(s). They will receive zero marks. Submit now?` : `You have answered all ${activeQuestions.length} questions. Submit and view your result?`;
+    if (confirm(message)) submitQuiz(false);
+  }
+  function calculateResults() {
+    let correct = 0, incorrect = 0, skipped = 0;
+    const sectionScores = SECTIONS.map(section => {
+      const questions = activeQuestions.filter(q => q.section === section.id);
+      return { ...section, correct: 0, attempted: 0, total: questions.length };
+    }).filter(section => section.total > 0);
+    const topicStats = {};
+    activeQuestions.forEach(q => {
+      const selected = state.answers[q.id];
+      const isSkipped = selected === undefined;
+      const isCorrect = !isSkipped && selected === q.answer;
+      if (isSkipped) skipped++;
+      else { if (isCorrect) correct++; else incorrect++; }
+      const sec = sectionScores.find(item => item.id === q.section);
+      if (!isSkipped && sec) sec.attempted++;
+      if (isCorrect && sec) sec.correct++;
+      if (!isCorrect) {
+        if (!topicStats[q.topic]) topicStats[q.topic] = { title: q.revision.title, action: q.revision.action, reading: q.revision.reading, missed: 0, skipped: 0, wrong: 0, questions: [] };
+        topicStats[q.topic].missed++;
+        if (isSkipped) topicStats[q.topic].skipped++; else topicStats[q.topic].wrong++;
+        topicStats[q.topic].questions.push(q.id);
+      }
+    });
+    const total = activeQuestions.length;
+    return { correct, incorrect, skipped, total, sectionScores, topicStats, percent: Math.round((correct / total) * 100) };
+  }
+  function submitQuiz(autoSubmitted=false) {
+    state.status = 'submitted';
+    state.submittedAt = Date.now();
+    state.autoSubmitted = Boolean(autoSubmitted);
+    saveState();
+    stopTimer();
+    showResults();
+  }
+  function buildShareText(result) {
+    const lines = [
+      'BO CDA 205 — Machine Learning Techniques practice',
+      `Student: ${state.name}`,
+      `Score: ${result.correct}/${result.total} (${result.percent}%)`,
+      `Correct: ${result.correct} | Incorrect: ${result.incorrect} | Unanswered: ${result.skipped}`,
+      `Mode: ${state.mode === 'exam' ? 'Exam Simulation' : 'Learning Mode'} | Time: ${formatDuration(elapsedSeconds())}`,
+      '', 'Section-wise marks:'
+    ];
+    result.sectionScores.forEach(section => lines.push(`${section.id}. ${section.short}: ${section.correct}/${section.total}`));
+    const weak = Object.values(result.topicStats).sort((a,b) => b.missed-a.missed).slice(0,5);
+    if (weak.length) {
+      lines.push('', 'Priority revision topics:');
+      weak.forEach(item => lines.push(`• ${item.title} (missed ${item.missed}; Q${item.questions.join(', Q')})`));
+    } else lines.push('', 'No missed questions in this attempt.');
+    lines.push('', 'Independent student practice resource · Campus Bonding');
+    return lines.join('\n');
+  }
+  function renderRationales(q, selected) {
+    return `<div class="option-rationales">${q.choices.map((choice, i) => {
+      const isCorrect = i === q.answer;
+      const statusClass = isCorrect ? 'right' : (selected === i ? 'wrong' : '');
+      const label = isCorrect ? 'Correct answer' : (selected === i ? 'Your incorrect choice' : 'Incorrect alternative');
+      return `<div class="why-option ${isCorrect ? 'correct-choice' : 'wrong-choice'}">
+        <strong>${String.fromCharCode(65+i)}. ${escapeHTML(choice)} <span class="review-status ${statusClass}">${label}</span></strong>
+        <p>${escapeHTML(q.whyOptions[i])}</p>
+      </div>`;
+    }).join('')}</div>`;
+  }
+  function showResults() {
+    const result = calculateResults();
+    $('startPanel').style.display = 'none';
+    $('quizLayout').style.display = 'none';
+    $('results').style.display = 'block';
+    $('resultTitle').textContent = `${state.name} · result`;
+    $('resultSub').textContent = `BO CDA 205 practice · ${state.questionIds.length} question(s) · ${state.mode === 'exam' ? 'Exam Simulation' : 'Learning Mode'} · ${formatDuration(elapsedSeconds())}${state.autoSubmitted ? ' · timer expired; attempt auto-submitted' : ''}`;
+    $('scorePercent').textContent = `${result.percent}%`;
+    $('scoreRaw').textContent = `${result.correct} / ${result.total}`;
+    $('correctCount').textContent = result.correct;
+    $('wrongCount').textContent = result.incorrect;
+    $('skipCount').textContent = result.skipped;
+    $('sectionResults').innerHTML = result.sectionScores.map(section => `
+      <div class="section-score">
+        <div class="section-score-top"><span>${section.id}. ${escapeHTML(section.short)}</span><span>${section.correct}/${section.total}</span></div>
+        <div class="section-score-track"><div class="section-score-fill" style="width:${section.total ? (section.correct/section.total)*100 : 0}%"></div></div>
+      </div>`).join('');
+    const weaknesses = Object.values(result.topicStats).sort((a,b) => b.missed-a.missed || a.title.localeCompare(b.title));
+    if (!weaknesses.length) {
+      $('revisionPlan').innerHTML = '<div class="all-good"><strong>Excellent work.</strong><br>No question was missed. Use the answer explanations to strengthen the reasoning, then take a fresh mixed attempt later for retention.</div>';
+    } else {
+      const topTopics = weaknesses.slice(0,3);
+      $('revisionPlan').innerHTML = `
+        <div class="revision-focus"><strong>Your highest-priority repair list</strong><br>${topTopics.map((item,i)=>`${i+1}. ${escapeHTML(item.title)} — ${item.missed} missed`).join('<br>')}<br><br>Start with the first topic, revise the exact action below, then use “Retry missed questions only”.</div>
+        ${weaknesses.map(item => `
+        <div class="weak-item">
+          <strong>${escapeHTML(item.title)} · ${item.missed} missed</strong>
+          <p>${escapeHTML(item.action)}</p>
+          <small>Questions: ${item.questions.join(', ')}${item.wrong ? ` · incorrect: ${item.wrong}` : ''}${item.skipped ? ` · unanswered: ${item.skipped}` : ''}<br><b>Revise from:</b> ${escapeHTML(item.reading)}</small>
+        </div>`).join('')}`;
+    }
+    $('retryMissedBtn').disabled = result.incorrect + result.skipped === 0;
+    $('answerReview').innerHTML = activeQuestions.map(q => {
+      const selected = state.answers[q.id];
+      const skipped = selected === undefined;
+      const correct = !skipped && selected === q.answer;
+      const selectedText = skipped ? 'Not answered' : q.choices[selected];
+      const marker = correct ? '✓' : skipped ? '–' : '×';
+      const statusText = correct ? 'Correct' : skipped ? 'Unanswered' : 'Incorrect';
+      return `<details class="review-item ${correct ? 'correct' : skipped ? '' : 'incorrect'}" ${!correct ? 'open' : ''}>
+        <summary><span class="review-mark">${marker}</span><span>Q${q.id} · ${escapeHTML(statusText)} · ${escapeHTML(q.topic)} — ${escapeHTML(q.prompt)}</span></summary>
+        <div class="review-body">
+          <p><strong>Your response:</strong> ${escapeHTML(selectedText)}</p>
+          <p><strong>Correct answer:</strong> <span class="review-answer">${String.fromCharCode(65 + q.answer)}. ${escapeHTML(q.choices[q.answer])}</span></p>
+          <p><strong>Why the correct answer is true:</strong> ${escapeHTML(q.explanation)}</p>
+          <p><strong>Why each option is right or wrong:</strong></p>
+          ${renderRationales(q, selected)}
+          ${!correct ? `<p><strong>Exact topic to revise:</strong> ${escapeHTML(q.revision.title)}</p><p><strong>Do this now:</strong> ${escapeHTML(q.revision.action)}</p><p><strong>Reading pointer:</strong> ${escapeHTML(q.revision.reading)}</p>` : `<p><strong>Retention check:</strong> Explain aloud why the three distractors are wrong before moving on.</p>`}
+        </div>
+      </details>`;
+    }).join('');
+    finalShareText = buildShareText(result);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function retryMissedQuestions() {
+    const missed = activeQuestions.filter(q => state.answers[q.id] !== q.answer);
+    if (!missed.length) return;
+    if (!confirm(`Create a focused ${missed.length}-question retry from only your incorrect and unanswered questions? It will open in Learning Mode with explanations after each answer.`)) return;
+    stopTimer();
+    activeQuestions = missed;
+    state = {
+      name: state.name, current: 0, answers: {}, flagged: {}, startedAt: Date.now(), status: 'in-progress', submittedAt: null,
+      mode: 'learn', durationSeconds: 0, questionIds: missed.map(q => q.id), autoSubmitted: false
+    };
+    saveState();
+    showQuiz();
+  }
+  function downloadMistakeLog() {
+    const rows = [['Question','Section','Topic','Your answer','Correct answer','Exact revision topic','Revision action','Reading pointer']];
+    activeQuestions.forEach(q => {
+      const selected = state.answers[q.id];
+      if (selected !== q.answer) rows.push([
+        q.id, q.section, q.topic, selected === undefined ? 'Unanswered' : q.choices[selected], q.choices[q.answer],
+        q.revision.title, q.revision.action, q.revision.reading
+      ]);
+    });
+    const csv = rows.map(row => row.map(value => `"${String(value).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `CDA205-${state.name.replace(/[^a-z0-9-_]+/gi,'_') || 'student'}-mistake-log.csv`;
+    document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(link.href);
+  }
+  async function copyResult() {
+    try {
+      await navigator.clipboard.writeText(finalShareText);
+      $('copyBtn').textContent = 'Copied ✓';
+      setTimeout(() => $('copyBtn').textContent = 'Copy result text', 1800);
+    } catch (error) {
+      const field = document.createElement('textarea');
+      field.value = finalShareText; field.style.position = 'fixed'; field.style.opacity = '0';
+      document.body.appendChild(field); field.select();
+      try { document.execCommand('copy'); $('copyBtn').textContent = 'Copied ✓'; }
+      catch (copyError) { alert('Copy was blocked by the browser. You can select and copy the result text from the share preview.'); }
+      field.remove();
+    }
+  }
+  async function shareResult() {
+    if (navigator.share) {
+      try { await navigator.share({ title: 'CDA 205 quiz result', text: finalShareText }); }
+      catch (error) { /* A user-initiated share cancellation is not an error for the quiz. */ }
+    } else {
+      copyResult();
+    }
+  }
+  function shareWhatsApp() {
+    const url = `https://wa.me/?text=${encodeURIComponent(finalShareText)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+  function beginNewAttempt() {
+    if (!confirm('Start a new attempt? The completed result in this browser will be replaced.')) return;
+    stopTimer();
+    localStorage.removeItem(STORAGE_KEY);
+    activeQuestions = QUESTIONS;
+    state = { name: '', current: 0, answers: {}, flagged: {}, startedAt: null, status: 'new', submittedAt: null, mode: 'learn', durationSeconds: 0, questionIds: QUESTIONS.map(q => q.id) };
+    $('results').style.display = 'none';
+    $('quizLayout').style.display = 'none';
+    $('startPanel').style.display = 'block';
+    $('resumeBox').style.display = 'none';
+    $('studentName').value = '';
+    $('studentName').focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  $('startBtn').addEventListener('click', startFresh);
+  $('studentName').addEventListener('keydown', event => { if (event.key === 'Enter') startFresh(); });
+  $('studentName').addEventListener('input', () => $('studentName').setCustomValidity(''));
+  $('resumeBtn').addEventListener('click', resumeSaved);
+  $('discardBtn').addEventListener('click', discardSaved);
+  $('prevBtn').addEventListener('click', goPrevious);
+  $('nextBtn').addEventListener('click', goNext);
+  $('clearBtn').addEventListener('click', () => { delete state.answers[activeQuestions[state.current].id]; saveState(); renderQuestion(); });
+  $('flagBtn').addEventListener('click', toggleFlag);
+  $('finishBtn').addEventListener('click', requestSubmit);
+  $('topFinishBtn').addEventListener('click', requestSubmit);
+  $('shareBtn').addEventListener('click', shareResult);
+  $('whatsappBtn').addEventListener('click', shareWhatsApp);
+  $('copyBtn').addEventListener('click', copyResult);
+  $('printBtn').addEventListener('click', () => window.print());
+  $('newAttemptBtn').addEventListener('click', beginNewAttempt);
+  $('retryMissedBtn').addEventListener('click', retryMissedQuestions);
+  $('mistakeCsvBtn').addEventListener('click', downloadMistakeLog);
+
+  const saved = loadSavedState();
+  if (saved && saved.status === 'in-progress') {
+    $('resumeText').textContent = `An unfinished attempt for ${saved.name || 'this student'} was found. Resume it or discard it before starting again.`;
+    $('resumeBox').style.display = 'block';
+    $('studentName').value = saved.name || '';
+  } else if (saved && saved.status === 'submitted') {
+    state = saved;
+    activeQuestions = resolveQuestionSet(state);
+    showResults();
+  }
+})();
+</script>
+</body>
+</html>
