@@ -167,13 +167,34 @@
         }
 
         .rahul-meetup {
-            margin: 0 0 28px;
-            padding: 19px;
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 160px minmax(0, 1fr);
+            align-items: center;
+            gap: 24px;
+            width: min(100%, 960px);
+            justify-self: center;
+            margin: 0;
+            padding: 22px;
             border: 1px solid #cfe0ff;
-            border-left: 5px solid var(--blue);
-            border-radius: 16px;
+            border-radius: 20px;
             background: linear-gradient(135deg, #f3f7ff, #fff);
-            box-shadow: 0 8px 22px rgba(36, 99, 235, .08);
+            box-shadow: 0 14px 34px rgba(20, 43, 74, .10);
+        }
+
+        .rahul-meetup__photo {
+            display: block;
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border: 4px solid #fff;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 6px 18px rgba(20, 43, 74, .16);
+        }
+
+        .rahul-meetup__content {
+            min-width: 0;
         }
 
         .rahul-meetup__eyebrow {
@@ -431,6 +452,21 @@
         @media (max-width: 520px) {
             body {
                 padding: 10px;
+            }
+
+            .rahul-meetup {
+                grid-template-columns: 88px minmax(0, 1fr);
+                gap: 14px;
+                padding: 16px;
+            }
+
+            .rahul-meetup__photo {
+                width: 88px;
+                height: 88px;
+            }
+
+            .rahul-meetup h2 {
+                font-size: 18px;
             }
 
             .poster {
@@ -880,6 +916,26 @@
 <body>
 
     <div class="site-layout">
+    <section class="rahul-meetup" aria-labelledby="rahul-meetup-title">
+        <img
+            class="rahul-meetup__photo"
+            src="dr%20rahul.png"
+            alt="Professor Rahul"
+            width="160"
+            height="160"
+        >
+        <div class="rahul-meetup__content">
+            <p class="rahul-meetup__eyebrow">Campus meet-up · This evening</p>
+            <h2 id="rahul-meetup-title">Meet Professor Rahul</h2>
+            <p class="rahul-meetup__course">CDA 207 · Finance &amp; Economics</p>
+            <p class="rahul-meetup__details">
+                Interested in meeting Professor Rahul on campus this evening?
+                Stay tuned—we'll share the confirmed location and exact time soon.
+            </p>
+            <span class="rahul-meetup__status">Location and timing to be announced</span>
+        </div>
+    </section>
+
     <main class="poster">
 
         <div class="topline"></div>
@@ -931,21 +987,6 @@
                 <span class="chip">Hybrid Programs</span>
 
             </div>
-
-            <section class="rahul-meetup" aria-labelledby="rahul-meetup-title">
-                <p class="rahul-meetup__eyebrow">Campus meet-up · This evening</p>
-                <h2 id="rahul-meetup-title">Meet Professor Rahul</h2>
-                <p class="rahul-meetup__course">CDA 207 · Finance &amp; Economics</p>
-                <p class="rahul-meetup__details">
-                    Interested in meeting Professor Rahul on campus this evening?
-                    Stay tuned—we'll share the confirmed location and exact time soon.
-                </p>
-                <span class="rahul-meetup__status">Location and timing to be announced</span>
-            </section>
-
-
-
-
 
             <!-- COMMUNITY FEATURES -->
 
