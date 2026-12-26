@@ -1,0 +1,158 @@
+diff --git a/index.html b/index.html
+--- a/index.html
++++ b/index.html
+@@ -6,8 +6,154 @@
+             }
+         }
+ 
++        /* TEMPORARY PROF. RAHUL VISIT CARD */
++        .rahul-visit-card {
++            position: relative;
++            display: grid;
++            grid-template-columns: 76px minmax(0, 1fr);
++            align-items: center;
++            gap: 16px;
++            margin: 0 0 28px;
++            padding: 17px;
++            overflow: hidden;
++            border: 1px solid #cbdcff;
++            border-radius: 18px;
++            background: linear-gradient(112deg, #f1f6ff 0%, #fff 58%, #eef8f2 100%);
++            box-shadow: 0 10px 26px rgba(36, 99, 235, .09);
++        }
++        .rahul-visit-card::before {
++            content: "";
++            position: absolute;
++            inset: 0 auto 0 0;
++            width: 5px;
++            background: linear-gradient(180deg, #2463eb, #16a36a);
++        }
++        .rahul-visit-card__photo {
++            width: 76px;
++            height: 76px;
++            display: block;
++            object-fit: cover;
++            object-position: center;
++            border: 2px solid #fff;
++            border-radius: 15px;
++            background: #eaf0fb;
++            box-shadow: 0 4px 14px rgba(20, 43, 74, .16);
++        }
++        .rahul-visit-card__body { min-width: 0; }
++        .rahul-visit-card__topline {
++            display: flex;
++            flex-wrap: wrap;
++            align-items: center;
++            gap: 8px;
++            margin-bottom: 6px;
++        }
++        .rahul-visit-card__eyebrow {
++            margin: 0;
++            color: #2459b8;
++            font-size: 10px;
++            font-weight: 900;
++            letter-spacing: .13em;
++            text-transform: uppercase;
++        }
++        .rahul-visit-card__badge {
++            display: inline-flex;
++            align-items: center;
++            gap: 5px;
++            padding: 5px 8px;
++            border-radius: 999px;
++            background: #e8f7ee;
++            color: #137344;
++            font-size: 9px;
++            font-weight: 900;
++            letter-spacing: .08em;
++        }
++        .rahul-visit-card h2 {
++            margin: 0 0 6px;
++            color: var(--navy);
++            font-size: clamp(17px, 2.1vw, 22px);
++            line-height: 1.2;
++            letter-spacing: -.025em;
++        }
++        .rahul-visit-card__copy {
++            margin: 0;
++            color: #53647b;
++            font-size: 13px;
++            line-height: 1.55;
++        }
++        .rahul-visit-card__action {
++            display: inline-flex;
++            align-items: center;
++            justify-content: center;
++            gap: 8px;
++            min-height: 40px;
++            margin-top: 12px;
++            padding: 10px 14px;
++            border-radius: 11px;
++            background: #128c53;
++            color: #fff;
++            font-size: 12px;
++            font-weight: 850;
++            text-decoration: none;
++            transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
++        }
++        .rahul-visit-card__action:hover {
++            transform: translateY(-2px);
++            background: #0d7544;
++            box-shadow: 0 7px 16px rgba(18, 140, 83, .2);
++        }
++        .rahul-visit-card__action:focus-visible {
++            outline: 3px solid #94b8ff;
++            outline-offset: 3px;
++        }
++        @media (max-width: 520px) {
++            .rahul-visit-card {
++                grid-template-columns: 62px minmax(0, 1fr);
++                gap: 12px;
++                padding: 14px;
++            }
++            .rahul-visit-card__photo {
++                width: 62px;
++                height: 62px;
++                border-radius: 13px;
++            }
++            .rahul-visit-card h2 { font-size: 17px; }
++            .rahul-visit-card__copy { font-size: 12px; }
++            .rahul-visit-card__action { width: 100%; }
++        }
++
+     </style>
+ <body>
++            <!-- TEMPORARY CAMPUS ANNOUNCEMENT: remove this article after the visit. -->
++            <article class="rahul-visit-card" aria-labelledby="rahul-visit-title">
++                <img
++                    class="rahul-visit-card__photo"
++                    src="dr%20rahul.png"
++                    alt="Prof. Rahul"
++                    width="76"
++                    height="76"
++                    loading="lazy"
++                >
++                <div class="rahul-visit-card__body">
++                    <div class="rahul-visit-card__topline">
++                        <p class="rahul-visit-card__eyebrow">A campus update</p>
++                        <span class="rahul-visit-card__badge"><span aria-hidden="true">●</span> TODAY · THIS EVENING</span>
++                    </div>
++                    <h2 id="rahul-visit-title">Meet Prof. Rahul Sir</h2>
++                    <p class="rahul-visit-card__copy">
++                        Prof. Rahul Sir is visiting IIT Patna this evening. Want to meet him or know the location?
++                        Stay active in the Campus Bonding WhatsApp group. Location details will be shared there.
++                    </p>
++                    <a
++                        class="rahul-visit-card__action"
++                        href="https://chat.whatsapp.com/FwtUxWAtuXR1V7ddNbc3k1"
++                        target="_blank"
++                        rel="noopener noreferrer"
++                    >
++                        Stay Active in the Group <span aria-hidden="true">↗</span>
++                    </a>
++                </div>
++            </article>
++
+             <!-- COMMUNITY FEATURES -->
+ </body>
+ </html>
