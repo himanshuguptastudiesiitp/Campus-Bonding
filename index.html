@@ -133,29 +133,6 @@
             margin-bottom: 28px;
         }
 
-        .xenith-banner {
-            display: block;
-            margin: 0 0 28px;
-            overflow: hidden;
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            box-shadow: 0 9px 25px rgba(20, 43, 74, .08);
-        }
-
-        .xenith-banner img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        .xenith-banner__hint {
-            margin: 0 0 10px;
-            color: var(--navy);
-            font-size: 14px;
-            font-weight: 600;
-            text-align: center;
-        }
-
         .chip {
             border: 1px solid var(--line);
             border-radius: 999px;
@@ -682,129 +659,6 @@
             margin: 0;
         }
 
-        .ideathon-media {
-            flex: 0 0 auto;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            align-items: stretch;
-            gap: 14px;
-            min-width: 0;
-        }
-
-        .instagram-reel,
-        .xenith-feature {
-            min-width: 0;
-            overflow: hidden;
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            background: #fff;
-            box-shadow: 0 9px 25px rgba(20, 43, 74, .07);
-        }
-
-        .instagram-reel {
-            display: flex;
-            flex-direction: column;
-            padding: 14px;
-        }
-
-        .instagram-reel__title,
-        .xenith-feature__title {
-            margin: 0 0 10px;
-            color: var(--navy);
-            font-size: 13px;
-            font-weight: 850;
-            line-height: 1.4;
-        }
-
-        .instagram-reel__link {
-            flex: 1;
-            min-height: 176px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 22px;
-            border: 1px solid #e2e8f1;
-            border-radius: 12px;
-            background: linear-gradient(145deg, #f8faff, #f2f5fb);
-            color: var(--navy);
-            text-align: center;
-            text-decoration: none;
-            transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
-        }
-
-        .instagram-reel__link:hover {
-            transform: translateY(-2px);
-            border-color: #c8d6f1;
-            box-shadow: 0 8px 18px rgba(20, 43, 74, .08);
-        }
-
-        .instagram-reel__link:focus-visible {
-            outline: 3px solid #9bb9ff;
-            outline-offset: 3px;
-        }
-
-        .instagram-reel__play {
-            width: 46px;
-            height: 46px;
-            display: grid;
-            place-items: center;
-            border-radius: 50%;
-            background: var(--ideathon-blue);
-            color: #fff;
-            font-size: 18px;
-            box-shadow: 0 6px 15px rgb(40 100 232 / 22%);
-        }
-
-        .instagram-reel__link-copy {
-            display: grid;
-            gap: 5px;
-        }
-
-        .instagram-reel__link-copy strong {
-            font-size: 14px;
-        }
-
-        .instagram-reel__link-copy span {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.45;
-        }
-
-        .instagram-reel__link-arrow {
-            font-size: 13px;
-            font-weight: 800;
-        }
-
-        .xenith-feature {
-            padding: 14px;
-        }
-
-        .xenith-feature__hint {
-            margin: 0 0 10px;
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        .xenith-feature .xenith-banner {
-            display: block;
-            width: 100%;
-            margin: 0;
-            overflow: hidden;
-            aspect-ratio: 1905 / 912;
-            border: 1px solid var(--line);
-            border-radius: 12px;
-        }
-
-        .xenith-feature .xenith-banner img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
         @media (max-width: 900px) {
             .site-layout {
                 grid-template-columns: minmax(0, 1fr);
@@ -816,13 +670,6 @@
                 grid-column: 1;
             }
         }
-
-        @media (max-width: 620px) {
-            .ideathon-media {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-
     </style>
 </head>
 
@@ -1155,47 +1002,6 @@
             </div>
         </section>
 
-    <div class="ideathon-media">
-        <section class="instagram-reel" aria-labelledby="instagram-reel-title">
-            <h3 class="instagram-reel__title" id="instagram-reel-title">Ideathon reel</h3>
-            <a
-                class="instagram-reel__link"
-                href="https://www.instagram.com/reel/Dge9f_7BZuX/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Watch the Ideathon reel on Instagram (opens in a new tab)"
-            >
-                <span class="instagram-reel__play" aria-hidden="true">&#9654;</span>
-                <span class="instagram-reel__link-copy">
-                    <strong>Watch the event reel</strong>
-                    <span>Opens directly on Instagram when you're ready.</span>
-                </span>
-                <span class="instagram-reel__link-arrow" aria-hidden="true">Open reel &#8599;</span>
-            </a>
-        </section>
-
-        <section class="xenith-feature" aria-labelledby="xenith-feature-title">
-            <h3 class="xenith-feature__title" id="xenith-feature-title">Explore Xenith</h3>
-            <p class="xenith-feature__hint">Click the image to discover events, quests, workshops, and competitions.</p>
-
-                    <a
-                        class="xenith-banner"
-                        href="https://xenith.stciitphybrid.in/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Visit the Xenith website"
-                    >
-                        <img
-                            src="Xenith.png"
-                            alt="Xenith — explore quests, workshops, and competitions"
-                            width="1905"
-                            height="912"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                    </a>
-        </section>
-    </div>
 </div>
 
     </div>
